@@ -45,20 +45,20 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Outfit:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700;800;900&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
     
 
     <!-- Vendor CSS Files (CDN) -->
     <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
-    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
-    <link href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css" rel="stylesheet" integrity="sha384-eKrJLy2KlZuvuza/yNmSyFUE2Qb5aehRlXikp6XUOxXVw5pOQBb5n1C0UOcCnAJb" crossorigin="anonymous">
+<link href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css" rel="stylesheet" integrity="sha384-eKrJLy2KlZuvuza/yNmSyFUE2Qb5aehRlXikp6XUOxXVw5pOQBb5n1C0UOcCnAJb" crossorigin="anonymous">
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous">
 
     <!-- Main Stylesheet -->
     <link href="style.css" rel="stylesheet" />
     <link rel="stylesheet" href="home.css">
-    <!-- Theme Flash Prevention -->
+    <link href="editorial.css?v=25" rel="stylesheet" />
+<!-- Theme Flash Prevention -->
     <script id="theme-flash-prevention">
         (function() {
             const savedTheme = localStorage.getItem('theme') || 'dark';
@@ -102,37 +102,34 @@
         (function() {
             const preloader = document.getElementById('preloader');
             if (!preloader) return;
-            
-            function hidePreloader() {
+
+            function finishPreloader() {
+                preloader.classList.add('hidden');
                 setTimeout(function() {
-                    preloader.classList.add('hidden');
-                    setTimeout(function() {
-                        preloader.remove();
-                        if (typeof window.initFacebookPopup === 'function') {
-                            window.initFacebookPopup();
-                        }
-                    }, 600);
-                }, 800);
+                    if (preloader.parentNode) preloader.remove();
+                }, 320);
             }
-            
-            if (document.readyState === 'complete') {
-                hidePreloader();
+
+            // Skip preloader delay on repeat visits inside the same session
+            if (sessionStorage.getItem('sf_seen_loader') === '1') {
+                preloader.remove();
+                return;
+            }
+            sessionStorage.setItem('sf_seen_loader', '1');
+
+            if (document.readyState === 'interactive' || document.readyState === 'complete') {
+                setTimeout(finishPreloader, 180);
             } else {
-                window.addEventListener('load', hidePreloader);
+                document.addEventListener('DOMContentLoaded', function() {
+                    setTimeout(finishPreloader, 220);
+                });
             }
-            
-            // Fallback safety timeout
+
             setTimeout(function() {
-                if (preloader && !preloader.classList.contains('hidden')) {
-                    preloader.classList.add('hidden');
-                    setTimeout(function() {
-                        preloader.remove();
-                        if (typeof window.initFacebookPopup === 'function') {
-                            window.initFacebookPopup();
-                        }
-                    }, 600);
+                if (preloader && preloader.parentNode && !preloader.classList.contains('hidden')) {
+                    finishPreloader();
                 }
-            }, 5000);
+            }, 1400);
         })();
     </script>
 
@@ -140,232 +137,342 @@
     <!-- Custom Cursor Glow Element -->
     <div class="pointer-glow" id="pointerGlow"></div>
 
-    <!-- TOP UTILITY BAR -->
-    <div class="topbar py-1">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-8 topbar-left">
-                    <span class="small text-white opacity-75 d-none d-md-inline"><i class="bi bi-info-circle me-1"></i>
-                        ভারতের ছাত্র ফেডারেশন (পশ্চিমবঙ্গ রাজ্য কমিটি) অফিসিয়াল ওয়েবসাইট</span>
+    <!-- SFI WB — Floating Glassmorphic Pill Navbar (sficec.in-inspired) -->
+    <nav id="sfNav" class="sf-nav" aria-label="Primary Navigation">
+        <div class="sf-nav-bar">
+            <!-- Brand Lockup -->
+            <a href="index.html" class="sf-brand" aria-label="SFI West Bengal Home">
+                <span class="sf-brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="50,14 60,39 87,39 65,55 73,81 50,65 27,81 35,55 13,39 40,39" />
+                    </svg>
+                </span>
+                <span class="sf-brand-text">
+                    <span class="sf-brand-title">SFI WEST BENGAL</span>
+                    <span class="sf-brand-sub">Students' Federation of India</span>
+                </span>
+            </a>
+
+            <!-- Desktop Center Navigation Links + Sliding Pill Highlight -->
+            <ul class="sf-nav-links" role="menubar">
+                <span class="sf-nl-hl" aria-hidden="true"></span>
+                <li class="sf-nav-item" role="none">
+                    <button type="button" class="sf-nav-link" data-sf-mega="org" aria-expanded="false" aria-controls="sfMegaPanelOrg">
+                        সংগঠন <i class="bi bi-chevron-down sf-nav-caret" aria-hidden="true"></i>
+                    </button>
+                </li>
+                <li class="sf-nav-item" role="none">
+                    <a href="press.html" class="sf-nav-link" role="menuitem">প্রেস বিবৃতি</a>
+                </li>
+                <li class="sf-nav-item" role="none">
+                    <button type="button" class="sf-nav-link" data-sf-mega="media" aria-expanded="false" aria-controls="sfMegaPanelMedia">
+                        মিডিয়া ও দস্তাবেজ <i class="bi bi-chevron-down sf-nav-caret" aria-hidden="true"></i>
+                    </button>
+                </li>
+                <li class="sf-nav-item" role="none">
+                    <a href="admission-helpdesk.html" class="sf-nav-link" role="menuitem">হেল্পডেস্ক</a>
+                </li>
+                <li class="sf-nav-item" role="none">
+                    <a href="donate.html" class="sf-nav-link" role="menuitem">অনুদান</a>
+                </li>
+                <li class="sf-nav-item" role="none">
+                    <a href="contact.html" class="sf-nav-link" role="menuitem">যোগাযোগ</a>
+                </li>
+            </ul>
+
+            <!-- Right Actions -->
+            <div class="sf-nav-actions">
+                <a href="search.html" class="sf-icon-btn" aria-label="Search" title="Search">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                </a>
+                <button type="button" id="themeToggle" class="sf-icon-btn" data-sf-theme-toggle aria-label="Toggle Theme" title="থিম পরিবর্তন করুন">
+                    <i class="bi bi-sun-fill" id="themeIcon" aria-hidden="true"></i>
+                </button>
+                <a href="join.html" class="sf-join-btn sf-join-desktop">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> যোগ দিন
+                </a>
+                <button type="button" id="sfBurger" class="sf-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sfMobileMenu">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Expanding Desktop Mega-Menu Panel -->
+        <div class="sf-mega-wrap">
+            <div class="sf-mega-clip">
+                <div class="sf-mega-inner">
+                    <!-- Organization Panel -->
+                    <div class="sf-mega-panel" id="sfMegaPanelOrg" data-sf-panel="org">
+                        <a href="about.html" class="sf-mega-link">
+                            <span class="sf-mega-num">01</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">আমাদের কথা</span>
+                                <span class="sf-mega-desc">ইতিহাস, আদর্শ ও সংগ্রামের ধারা</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="state-committee.html" class="sf-mega-link">
+                            <span class="sf-mega-num">02</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">রাজ্য কমিটি</span>
+                                <span class="sf-mega-desc">সদস্যদের পূর্ণাঙ্গ তালিকা</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="martyrs.html" class="sf-mega-link">
+                            <span class="sf-mega-num">03</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">শহীদ স্মরণ</span>
+                                <span class="sf-mega-desc">ছাত্র আন্দোলনের অমর শহীদরা</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                    <!-- Media & Documents Panel -->
+                    <div class="sf-mega-panel" id="sfMegaPanelMedia" data-sf-panel="media">
+                        <a href="programme.html" class="sf-mega-link">
+                            <span class="sf-mega-num">01</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">সংগঠনের কর্মসূচি</span>
+                                <span class="sf-mega-desc">Programme &amp; Policy</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="constitution.html" class="sf-mega-link">
+                            <span class="sf-mega-num">02</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">সংগঠনের গঠনতন্ত্র</span>
+                                <span class="sf-mega-desc">SFI Constitution</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="publications.html" class="sf-mega-link">
+                            <span class="sf-mega-num">03</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">প্রকাশনা ও ভাষ্য</span>
+                                <span class="sf-mega-desc">প্রবন্ধ, পত্রিকা ও দলিল</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="gallery.html" class="sf-mega-link">
+                            <span class="sf-mega-num">04</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">ফটো গ্যালারি</span>
+                                <span class="sf-mega-desc">রাজপথের মুহূর্তসমূহ</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                    <!-- Featured Promo Card -->
+                    <a href="https://chhatrasangram.org/" target="_blank" rel="noopener" class="sf-mega-promo">
+                        <img src="assets/images/conference.webp" alt="Chhatra Sangram" loading="lazy" decoding="async">
+                        <div class="sf-mega-promo-body">
+                            <span class="sf-mega-promo-tag">Featured Journal</span>
+                            <p class="sf-mega-promo-title">ছাত্রসংগ্রাম পত্রিকা পড়ুন ↗</p>
+                        </div>
+                    </a>
                 </div>
-                <div class="col-12 col-md-4 topbar-right text-end">
-                    <div class="social-links d-inline-block">
-                        <a href="search.html" class="text-white opacity-75 hover-opacity-100 me-3"
-                            aria-label="Search"><i class="bi bi-search"></i></a>
-                        <a href="https://www.facebook.com/sfiwb/" target="_blank"
-                            class="text-white opacity-75 hover-opacity-100 me-3" aria-label="Facebook"><i
-                                class="bi bi-facebook"></i></a>
-                        <a href="https://x.com/sfi_westbengal" target="_blank"
-                            class="text-white opacity-75 hover-opacity-100 me-3" aria-label="Twitter"><i
-                                class="bi bi-twitter-x"></i></a>
-                        <a href="https://www.instagram.com/sfiwb/" target="_blank"
-                            class="text-white opacity-75 hover-opacity-100 me-3" aria-label="Instagram"><i
-                                class="bi bi-instagram"></i></a>
-                        <a href="https://www.youtube.com/@sfiwestbengal" target="_blank"
-                            class="text-white opacity-75 hover-opacity-100" aria-label="YouTube"><i
-                                class="bi bi-youtube"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Full-Screen Numbered Mobile & Tablet Overlay Menu -->
+    <div id="sfMobileMenu" class="sf-mmenu" aria-hidden="true" role="dialog" aria-label="Mobile Navigation">
+        <ul class="sf-mmenu-list">
+            <li class="sf-mmenu-item">
+                <button type="button" class="sf-mmenu-row sf-mmenu-toggle">
+                    <span class="sf-mmenu-num">01</span>
+                    <span>সংগঠন</span>
+                    <span class="sf-mmenu-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="sf-mmenu-sub">
+                    <div class="sf-mmenu-sub-inner">
+                        <a href="about.html">আমাদের কথা</a>
+                        <a href="state-committee.html">পশ্চিমবঙ্গ রাজ্য কমিটি</a>
+                        <a href="martyrs.html">শহীদ স্মরণ</a>
                     </div>
                 </div>
+            </li>
+            <li class="sf-mmenu-item">
+                <a href="press.html" class="sf-mmenu-row">
+                    <span class="sf-mmenu-num">02</span>
+                    <span>প্রেস বিবৃতি</span>
+                </a>
+            </li>
+            <li class="sf-mmenu-item">
+                <button type="button" class="sf-mmenu-row sf-mmenu-toggle">
+                    <span class="sf-mmenu-num">03</span>
+                    <span>মিডিয়া ও দস্তাবেজ</span>
+                    <span class="sf-mmenu-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="sf-mmenu-sub">
+                    <div class="sf-mmenu-sub-inner">
+                        <a href="programme.html">সংগঠনের কর্মসূচি</a>
+                        <a href="constitution.html">সংগঠনের গঠনতন্ত্র</a>
+                        <a href="publications.html">প্রকাশনা ও ভাষ্য</a>
+                        <a href="gallery.html">ফটো গ্যালারি</a>
+                    </div>
+                </div>
+            </li>
+            <li class="sf-mmenu-item">
+                <a href="admission-helpdesk.html" class="sf-mmenu-row">
+                    <span class="sf-mmenu-num">04</span>
+                    <span>ভর্তি হেল্পডেস্ক</span>
+                </a>
+            </li>
+            <li class="sf-mmenu-item">
+                <a href="donate.html" class="sf-mmenu-row">
+                    <span class="sf-mmenu-num">05</span>
+                    <span>অনুদান</span>
+                </a>
+            </li>
+            <li class="sf-mmenu-item">
+                <a href="contact.html" class="sf-mmenu-row">
+                    <span class="sf-mmenu-num">06</span>
+                    <span>যোগাযোগ</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sf-mmenu-foot">
+            <div class="sf-mmenu-cta-row">
+                <a href="join.html" class="sf-join-btn justify-content-center">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> যোগ দিন
+                </a>
+                <a href="https://chhatrasangram.org/" target="_blank" rel="noopener" class="sf-mmenu-outline-btn">
+                    ছাত্রসংগ্রাম ↗
+                </a>
+            </div>
+            <div class="sf-mmenu-socials">
+                <div class="sf-mmenu-social-icons">
+                    <a href="https://www.facebook.com/sfiwb/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://x.com/sfi_westbengal" target="_blank" rel="noopener" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+                    <a href="https://www.instagram.com/sfiwb/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.youtube.com/@sfiwestbengal" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                </div>
+                <span class="small" style="color: var(--sf-text-muted);">স্বাধীনতা • গণতন্ত্র • সমাজতন্ত্র</span>
             </div>
         </div>
     </div>
 
-    <!-- HEADER / NAVIGATION -->
-    <header id="header" class="header d-flex align-items-center fixed-top">
-        <div class="container position-relative align-items-center justify-content-between">
-            <div class="row w-100 align-items-center">
-                <!-- Logo Image Toggler -->
-                <div class="col-10 col-xl-4">
-                    <a href="index.html" class="logo d-flex align-items-center me-auto">
-                        <img id="siteLogoImg" width="415" height="52" src="assets/SFI-WB-WEB-LOGO-DARK.webp" alt="SFI WB State Committee Logo"
-                            class="img-fluid logo-img">
-                    </a>
-                </div>
 
-                <!-- Navigation menu (Cleaned, simplified, and inline theme toggler) -->
-                <div class="col-2 col-xl-8 text-end p-0">
-                    <nav id="navmenu" class="navmenu" lang="bn">
-                        <ul>
-                            <li class="dropdown"><a href="about.html">সংগঠন <i
-                                        class="bi bi-chevron-down toggle-dropdown"></i></a>
-                                <ul>
-                                    <li><a href="about.html">আমাদের কথা</a></li>
-                                    <li><a href="state-secretariat.html">রাজ্য সম্পাদকমণ্ডলী</a></li>
-                                    <li><a href="state-committee.html">পশ্চিমবঙ্গ রাজ্য কমিটি সদস্যদের তালিকা</a></li>
-                                    <li class="dropdown"><a href="#">ডকুমেন্টস <i
-                                                class="bi bi-chevron-down toggle-dropdown"></i></a>
-                                        <ul>
-                                            <li><a href="programme.html">সংগঠনের কর্মসূচি</a></li>
-                                            <li><a href="constitution.html">সংগঠনের গঠনতন্ত্র</a></li>
-                                            <li><a href="booklets.html">সংগঠনের পুস্তিকা</a></li>
-                                        </ul>
-                                    </li>
-                                    <li><a href="gallery.html">ফটো গ্যালারি</a></li>
-                                    <li><a href="links.html">প্রাসঙ্গিক লিংক</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="press.html">প্রেস বিবৃতি</a></li>
-                            <li class="dropdown"><a href="#">সোশ্যাল স্ট্রীম <i
-                                        class="bi bi-chevron-down toggle-dropdown"></i></a>
-                                <ul>
-                                    <li><a href="https://www.youtube.com/@sfiwestbengal" target="_blank">ইউটিউব
-                                            চ্যানেল</a></li>
-                                    <li><a href="https://www.facebook.com/sfiwb/" target="_blank">ফেসবুক
-                                            পেজ</a></li>
-                                    <li><a href="https://x.com/sfi_westbengal" target="_blank">এক্স (টুইটার)
-                                            হ্যান্ডেল</a></li>
-                                    <li><a href="https://www.instagram.com/sfiwb/" target="_blank">ইনস্টাগ্রাম
-                                            অ্যাকাউন্ট</a></li>
-                                </ul>
-                            </li>
-                            
-                            <li><a href="donate.html">অনুদান</a></li>
-                            <li><a href="contact.html">যোগাযোগ</a></li>
-                            <li><a href="https://chhatrasangram.org/" target="_blank" class="nav-highlight-cs">ছাত্রসংগ্রাম</a></li>
-                            <li><a href="admission-helpdesk.html" class="nav-highlight-helpdesk">ভর্তি হেল্পডেস্ক</a></li>
 
-                            <!-- Inline Theme Switcher inside the menu -->
-                            <li>
-                                <a href="#" id="themeToggle" class="nav-theme-toggle" aria-label="Toggle Theme">
-                                    <i class="fas fa-sun text-warning" id="themeIcon"></i>
-                                    <span class="theme-toggle-label d-xl-none" id="themeLabel">থিম পরিবর্তন করুন</span>
-                                </a>
-                            </li>
-                                                    <!-- Mobile Menu Footer (Social links & credits) -->
-                            <li class="mobile-menu-footer d-xl-none text-center mt-4 pt-4 border-top border-secondary border-opacity-25">
-                                <div class="mobile-social-links mb-3">
-                                    <a href="https://www.facebook.com/sfiwb/" target="_blank" class="mobile-social-icon facebook"><i class="bi bi-facebook"></i></a>
-                                    <a href="https://x.com/sfi_westbengal" target="_blank" class="mobile-social-icon twitter"><i class="bi bi-twitter-x"></i></a>
-                                    <a href="https://www.instagram.com/sfiwb/" target="_blank" class="mobile-social-icon instagram"><i class="bi bi-instagram"></i></a>
-                                    <a href="https://www.youtube.com/@sfiwestbengal" target="_blank" class="mobile-social-icon youtube"><i class="bi bi-youtube"></i></a>
-                                </div>
-                                <div class="mobile-credits small text-muted">
-                                    Made with ❤️ by <br>
-                                    <a href="https://sdepabitra.me" target="_blank" class="text-danger hover-underline fw-bold">Pabitra Banerjee</a> &amp; 
-                                    <a href="https://mbwebbers.dev" target="_blank" class="text-danger hover-underline fw-bold">MB WEBBER'S</a>
-                                </div>
-                            </li>
-                        </ul>
-                        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-                    </nav>
-                </div>
-            </div>
-        </div>
-    </header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
     <main class="main">
 
-        <!-- HERO SECTION WITH SPLIT-SCREEN LAYOUT & GRID BACKDROP -->
-        <section id="hero" class="hero section">
-            <div class="hero-spotlight" id="heroSpotlight"></div>
-            <div class="neon-blob blob-1"></div>
-            <div class="neon-blob blob-2"></div>
-            <canvas id="hero-network-canvas" class="hero-network-canvas"></canvas>
-            <div class="container position-relative z-3">
-                <div class="row align-items-center gy-5">
-                    <!-- Left Column: Slogan, badges, buttons -->
-                    <div class="col-lg-6 text-start" data-aos="fade-right" data-aos-delay="100">
-                        <div class="hero-badge-wrapper mb-3">
-                            <span class="hero-badge"><i class="fas fa-star me-2"></i>STUDENTS' FEDERATION OF
-                                INDIA</span>
-                        </div>
-                        <h1 class="hero-slogan mb-3">
-                            <span class="glitch-line" data-text="★ স্বাধীনতা">★ স্বাধীনতা</span>
-                            <span class="glitch-line" data-text="★ গণতন্ত্র">★ গণতন্ত্র</span>
-                            <span class="glitch-line" data-text="★ সমাজতন্ত্র">★ সমাজতন্ত্র</span>
-                        </h1>
-                        <h2 class="hero-tagline fs-4 text-accent fw-bold mb-3">
-                            Students' Federation of India — West Bengal State Committee
-                        </h2>
-                        <p class="hero-subtext opacity-90 text-light-body mb-4">
-                            দেশের ছাত্র আন্দোলনকে শক্তিশালী করতে এবং সবার জন্য শিক্ষা ও রুটি-রুজির অধিকার সুনিশীল করার
-                            ঐতিহাসিক লড়াইতে শামিল হোন।
-                        </p>
-                        <div class="hero-btns">
-                            <a href="about.html"
-                                class="btn btn-neon-red px-4 py-3 fw-semibold text-uppercase transition-all">আমাদের
-                                সম্পর্কে <i class="fas fa-arrow-right ms-1"></i></a>
-                            <a href="join.html"
-                                class="btn btn-glass px-4 py-3 fw-semibold text-uppercase transition-all text-white">যোগ
-                                দিন <i class="fas fa-user-plus ms-1"></i></a>
-                        </div>
+        <!-- FULL-BLEED SCROLL-PINNED MOTION HERO (sficec.in-inspired) -->
+        <section id="sfHero" class="sf-hero" aria-label="SFI West Bengal Featured Movement">
+            <div class="sf-hero-pin">
+            <!-- Scroll & Mouse Parallax Background Slides -->
+            <div class="sf-hero-slides" aria-hidden="true">
+                <div class="sf-hero-slide is-active">
+                    <img src="assets/Hero/independence.jpg" alt="Independence - Student Movement" fetchpriority="high" decoding="async">
+                </div>
+                <div class="sf-hero-slide">
+                    <img src="assets/Hero/democracy.jpg" alt="Democracy - SFI West Bengal" decoding="async">
+                </div>
+                <div class="sf-hero-slide">
+                    <img src="assets/Hero/socialism.jpg" alt="Socialism - Study &amp; Struggle" decoding="async">
+                </div>
+            </div>
+            <div class="sf-hero-scrim" aria-hidden="true"></div>
+
+            <!-- Main Hero Editorial Stack -->
+            <div class="sf-hero-inner">
+                <div class="sf-hero-copy">
+                    <div class="sf-hero-meta">
+                        <span class="sf-hero-idx" id="sfHeroIdx">01 / 03</span>
+                        <span class="sf-hero-rule" aria-hidden="true"></span>
+                        <span class="sf-hero-kicker" id="sfHeroKicker">STUDENTS' FEDERATION OF INDIA · WEST BENGAL</span>
                     </div>
 
-                    <!-- Right Column: Visual glassmorphic card with SFI flag SVG & Revolutionary Bubbles -->
-                    <div class="col-lg-6 position-relative d-flex justify-content-center align-items-center hero-visual-col" data-aos="fade-left"
-                        data-aos-delay="200">
-                        
-                        <!-- Floating Bubbles Container -->
-                        <div class="hero-bubbles-container" id="heroBubblesContainer"></div>
-                        
-                        <div class="hero-visual-card glass-card">
-                            <div class="visual-card-glow"></div>
-                            <div class="flag-visual-container position-relative">
-                                <canvas id="wavingFlagCanvas"></canvas>
-                            </div>
-                            <div class="visual-card-info mt-3">
-                                    <div class="info-item d-flex align-items-center mb-2 justify-content-center">
-                                        <span
-                                            class="badge bg-danger bg-opacity-10 text-accent border border-danger border-opacity-25 px-3 py-1 me-2 rounded-pill"><i
-                                                class="fas fa-shield-alt me-1"></i> স্বাধীনতা</span>
-                                        <span
-                                            class="badge bg-danger bg-opacity-10 text-accent border border-danger border-opacity-25 px-3 py-1 me-2 rounded-pill"><i
-                                                class="fas fa-users me-1"></i> গণতন্ত্র</span>
-                                        <span
-                                            class="badge bg-danger bg-opacity-10 text-accent border border-danger border-opacity-25 px-3 py-1 rounded-pill"><i
-                                                class="fas fa-hand-fist me-1"></i> সমাজতন্ত্র</span>
-                                    </div>
-                                    <p class="small text-muted mb-0 mt-3 text-center">ভারতের ছাত্র ফেডারেশন — প্রগতিশীল
-                                        ছাত্র আন্দোলনের অগ্রসেনানী</p>
-                                </div>
-                            </div>
+                    <div class="sf-hero-title-wrap">
+                        <h1 class="sf-hero-title" id="sfHeroTitle">স্বাধীনতা</h1>
+                    </div>
+                    <span class="sf-hero-en" id="sfHeroEn">INDEPENDENCE</span>
 
-                        <!-- Biography Detail Card -->
-                        <div class="rev-info-card" id="revInfoCard">
-                            <button class="rev-info-close" id="closeRevInfo" aria-label="Close Profile">&times;</button>
-                            <div class="rev-info-header">
-                                <div class="rev-info-avatar-wrap">
-                                    <img src="" alt="" id="revInfoAvatar" class="rev-info-avatar">
-                                </div>
-                                <div class="rev-info-titles">
-                                    <h4 id="revInfoNameBn" class="rev-info-name-bn"></h4>
-                                    <span id="revInfoNameEn" class="rev-info-name-en"></span>
-                                </div>
-                            </div>
-                            <div class="rev-info-body">
-                                <p id="revInfoSub" class="rev-info-sub text-accent"></p>
-                                <p id="revInfoDesc" class="rev-info-desc"></p>
-                            </div>
-                            <div class="rev-info-footer">
-                                <a href="" id="revInfoLink" class="btn btn-danger w-100 rev-info-btn">বিশদ জানতে ক্লিক করুন</a>
-                            </div>
-                        </div>
+                    <div class="sf-hero-divider" aria-hidden="true"></div>
+                    <p class="sf-hero-desc" id="sfHeroDesc">
+                        বৈষম্যহীন, ধর্মনিরপেক্ষ ও গণতান্ত্রিক ভারত গড়ার লক্ষ্যে বাংলার ছাত্র সমাজের ঐক্যবদ্ধ ঐতিহাসিক লড়াই — ১৯৭০ থেকে আজও।
+                    </p>
 
-                        <!-- History Detail Card -->
-                        <div class="rev-info-card" id="historyInfoCard">
-                            <button class="rev-info-close" id="closeHistoryInfo" aria-label="Close Profile">&times;</button>
-                            <div class="rev-info-header">
-                                <div class="rev-info-avatar-wrap" style="background-color: var(--accent-color); display: flex; align-items: center; justify-content: center; box-shadow: 0 0 12px var(--accent-glow);">
-                                    <span style="font-size: 1.8rem; color: #fff; font-weight: bold; font-family: sans-serif; line-height: 1;">☭</span>
-                                </div>
-                                <div class="rev-info-titles">
-                                    <h4 id="historyInfoTitleBn" class="rev-info-name-bn">ইতিহাসের পাতা থেকে</h4>
-                                    <span id="historyInfoTitleEn" class="rev-info-name-en">Pages of History</span>
-                                </div>
-                            </div>
-                            <div class="rev-info-body">
-                                <p id="historyInfoSub" class="rev-info-sub text-accent" style="font-size: 0.95rem; font-weight: 700; margin-bottom: 10px;"></p>
-                                <p id="historyInfoDesc" class="rev-info-desc" style="font-size: 0.88rem; line-height: 1.5; color: var(--text-light-body);"></p>
-                            </div>
-                            <div class="rev-info-footer">
-                                <a href="" id="historyInfoLink" class="btn btn-danger w-100 rev-info-btn">বিশদ জানতে ক্লিক করুন</a>
-                            </div>
-                        </div>
-
-                        <!-- Shards & Stars Burst Canvas -->
-                        <canvas id="bubble-burst-canvas" class="bubble-burst-canvas"></canvas>
+                    <div class="sf-hero-ctas">
+                        <a href="about.html" class="sf-btn-primary" id="sfHeroCta">
+                            আমাদের সম্পর্কে <i class="bi bi-arrow-right"></i>
+                        </a>
+                        <a href="join.html" class="sf-btn-ghost">
+                            <i class="bi bi-star-fill text-danger"></i> সংগঠনে যোগ দিন
+                        </a>
                     </div>
                 </div>
+
+                <!-- Right-Side Vertical Social Rail -->
+                <div class="sf-hero-socials" aria-label="Social Media Links">
+                    <a href="https://www.instagram.com/sfiwb/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.facebook.com/sfiwb/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://x.com/sfi_westbengal" target="_blank" rel="noopener" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+                    <a href="https://www.youtube.com/@sfiwestbengal" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                    <a href="https://wa.me/918910044138" target="_blank" rel="noopener" aria-label="WhatsApp"><i class="bi bi-whatsapp"></i></a>
+                </div>
+            </div>
+
+            <!-- Bottom 3-Column Interactive Tab Switcher -->
+            <div class="sf-hero-rail" role="tablist" aria-label="Hero Slides">
+                <button type="button" class="sf-hero-tab is-active" role="tab" aria-selected="true">
+                    <span class="sf-hero-tab-num">01</span>
+                    <span>
+                        <span class="sf-hero-tab-label">স্বাধীনতা</span>
+                        <span class="sf-hero-tab-sub">Independence</span>
+                    </span>
+                    <span class="sf-hero-tab-prog" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="sf-hero-tab" role="tab" aria-selected="false">
+                    <span class="sf-hero-tab-num">02</span>
+                    <span>
+                        <span class="sf-hero-tab-label">গণতন্ত্র</span>
+                        <span class="sf-hero-tab-sub">Democracy</span>
+                    </span>
+                    <span class="sf-hero-tab-prog" aria-hidden="true"></span>
+                </button>
+                <button type="button" class="sf-hero-tab" role="tab" aria-selected="false">
+                    <span class="sf-hero-tab-num">03</span>
+                    <span>
+                        <span class="sf-hero-tab-label">সমাজতন্ত্র</span>
+                        <span class="sf-hero-tab-sub">Socialism</span>
+                    </span>
+                    <span class="sf-hero-tab-prog" aria-hidden="true"></span>
+                </button>
+            </div>
             </div>
         </section>
 
@@ -386,7 +493,7 @@
                         <div class="glass-card leader-card p-4 rounded-4 shadow-lg border d-flex flex-column w-100 position-relative overflow-hidden">
                             <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
                             <div class="leader-avatar-wrapper rounded-4 overflow-hidden mb-4 position-relative">
-                                <img src="assets/Leadership/debanjan-dey.jpg" alt="Debanjan Dey" class="w-100 h-100 object-fit-cover leader-img">
+                                <img src="assets/Leadership/debanjan-dey.jpg" alt="Debanjan Dey" class="w-100 h-100 object-fit-cover leader-img" decoding="async">
                                 <div class="leader-badge-role bg-danger text-white px-3 py-1 rounded-pill small position-absolute bottom-0 start-50 translate-middle-x mb-3 shadow">রাজ্য সম্পাদক</div>
                             </div>
                             <h3 class="fw-bold text-header mb-1 text-center" style="font-size: 1.4rem;">দেবাঞ্জন দে</h3>
@@ -416,7 +523,7 @@
                         <div class="glass-card leader-card p-4 rounded-4 shadow-lg border d-flex flex-column w-100 position-relative overflow-hidden">
                             <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
                             <div class="leader-avatar-wrapper rounded-4 overflow-hidden mb-4 position-relative">
-                                <img src="assets/Leadership/pranay-karjee.jpg" alt="Pranay Karjee" class="w-100 h-100 object-fit-cover leader-img">
+                                <img src="assets/Leadership/pranay-karjee.jpg" alt="Pranay Karjee" class="w-100 h-100 object-fit-cover leader-img" decoding="async">
                                 <div class="leader-badge-role bg-danger text-white px-3 py-1 rounded-pill small position-absolute bottom-0 start-50 translate-middle-x mb-3 shadow">রাজ্য সভাপতি</div>
                             </div>
                             <h3 class="fw-bold text-header mb-1 text-center" style="font-size: 1.4rem;">প্রণয় কার্য্যী</h3>
@@ -446,7 +553,7 @@
                         <div class="glass-card leader-card p-4 rounded-4 shadow-lg border d-flex flex-column w-100 position-relative overflow-hidden">
                             <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
                             <div class="leader-avatar-wrapper rounded-4 overflow-hidden mb-4 position-relative">
-                                <img src="assets/Leadership/souvik-das-bakshi.jpg" alt="Souvik Das Bakshi" class="w-100 h-100 object-fit-cover leader-img">
+                                <img src="assets/Leadership/souvik-das-bakshi.jpg" alt="Souvik Das Bakshi" class="w-100 h-100 object-fit-cover leader-img" decoding="async">
                                 <div class="leader-badge-role bg-danger text-white px-3 py-1 rounded-pill small position-absolute bottom-0 start-50 translate-middle-x mb-3 shadow">ছাত্রসংগ্ৰাম পত্রিকা সম্পাদক</div>
                             </div>
                             <h3 class="fw-bold text-header mb-1 text-center" style="font-size: 1.4rem;">সৌভিক দাসবক্সী</h3>
@@ -475,210 +582,259 @@
             </div>
         </section>
 
-        <!-- STUDENT RIGHTS CARD DECK SECTION -->
-        <section id="rights" class="rights-section py-5">
-            <div class="container" data-aos="fade-up" data-aos-delay="100">
-                
-                <!-- Section Title -->
-                <div class="container section-title text-center mb-5" data-aos="fade-up">
-                    <h2>ছাত্র অধিকার</h2>
-                    <div class="mt-2 text-header">ক্যাম্পাসে শিক্ষার্থীদের <span class="text-danger">মৌলিক আইনি অধিকার</span> সমূহ</div>
+        <!-- STUDENT RIGHTS HORIZONTAL SCROLL SECTION -->
+        <section id="rights" class="rights-section sf-rights-hsec">
+            <div class="sf-rights-pin">
+                <div class="container sf-rights-head">
+                    <div class="section-title sf-rights-title-wrap">
+                        <h2>ছাত্র অধিকার</h2>
+                        <div class="mt-2 text-header">ক্যাম্পাসে শিক্ষার্থীদের <span class="text-danger">মৌলিক আইনি অধিকার</span> সমূহ</div>
+                    </div>
                 </div>
 
-                <div class="row g-4 justify-content-center">
-                    
-                    <!-- Card 1: Freedom of Expression (মত প্রকাশের স্বাধীনতা) -->
-                    <div class="col-lg-4 col-md-6 rights-card-container accent-red" data-aos="zoom-in" data-aos-delay="200">
-                        <div class="rights-card-inner">
-                            <!-- Front -->
-                            <div class="rights-card-front">
-                                <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
-                                <div class="rights-icon-wrapper">
-                                    <i class="bi bi-chat-left-quote-fill"></i>
+                <div class="sf-rights-viewport" id="sfRightsViewport">
+                    <div class="sf-rights-track" id="sfRightsTrack">
+
+                        <!-- Card 1: Freedom of Expression (মত প্রকাশের স্বাধীনতা) -->
+                        <div class="rights-card-container sf-rights-item accent-red">
+                            <div class="rights-card-inner">
+                                <!-- Front -->
+                                <div class="rights-card-front">
+                                    <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
+                                    <span class="sf-rights-idx" aria-hidden="true">01</span>
+                                    <div class="rights-icon-wrapper">
+                                        <i class="bi bi-chat-left-quote-fill"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="rights-title">মত প্রকাশের স্বাধীনতা</h3>
+                                        <p class="rights-desc">ক্যাম্পাসে সুস্থ বিতর্ক, স্বাধীন প্রকাশনা ও পোস্টারিং এবং মুক্ত প্রগতিশীল প্রাঙ্গণ গড়ে তোলার আইনি গ্যারান্টি।</p>
+                                    </div>
+                                    <span class="rights-flip-indicator"><i class="bi bi-arrow-repeat"></i> ট্যাপ করে উল্টান</span>
                                 </div>
-                                <div>
-                                    <h3 class="rights-title">মত প্রকাশের স্বাধীনতা</h3>
-                                    <p class="rights-desc">ক্যাম্পাসে সুস্থ বিতর্ক, স্বাধীন প্রকাশনা ও পোস্টারিং এবং মুক্ত প্রগতিশীল প্রাঙ্গণ গড়ে তোলার আইনি গ্যারান্টি।</p>
+                                <!-- Back -->
+                                <div class="rights-card-back">
+                                    <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
+                                    <div class="rights-back-header">
+                                        <i class="bi bi-chat-left-quote-fill rights-back-icon"></i>
+                                        <h3 class="rights-back-title">আইনি অধিকার সমূহ:</h3>
+                                    </div>
+                                    <ul class="rights-back-list">
+                                        <li>ভারতীয় সংবিধানের ১৯(১)(অ) অনুচ্ছেদ অনুযায়ী প্রতিটি শিক্ষার্থীর স্বাধীন মতামত ও রাজনৈতিক দৃষ্টিভঙ্গি প্রকাশের মৌলিক অধিকার রয়েছে।</li>
+                                        <li>শান্তিপূর্ণভাবে হ্যান্ডবিল বিলি, পোস্টার লাগানো বা সাহিত্যপত্র প্রকাশের অধিকারে বিশ্ববিদ্যালয় প্রশাসন অন্যায় বাধা দিতে পারে না।</li>
+                                        <li>শিক্ষার্থীদের বাকস্বাধীনতার অধিকারকে যেকোনো দমনপীড়নের হাত থেকে রক্ষায় এসএফআই সদাপ্রস্তুত।</li>
+                                    </ul>
+                                    <a href="contact.html" class="btn btn-sm btn-outline-danger w-100">অধিকার লঙ্ঘনে জানান</a>
                                 </div>
-                                <span class="rights-flip-indicator"><i class="bi bi-arrow-repeat"></i> ট্যাপ করে উল্টান</span>
-                            </div>
-                            <!-- Back -->
-                            <div class="rights-card-back">
-                                <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
-                                <div class="rights-back-header">
-                                    <i class="bi bi-chat-left-quote-fill rights-back-icon"></i>
-                                    <h3 class="rights-back-title">আইনি অধিকার সমূহ:</h3>
-                                </div>
-                                <ul class="rights-back-list">
-                                    <li>ভারতীয় সংবিধানের ১৯(১)(অ) অনুচ্ছেদ অনুযায়ী প্রতিটি শিক্ষার্থীর স্বাধীন মতামত ও রাজনৈতিক দৃষ্টিভঙ্গি প্রকাশের মৌলিক অধিকার রয়েছে।</li>
-                                    <li>শান্তিপূর্ণভাবে হ্যান্ডবিল বিলি, পোস্টার লাগানো বা সাহিত্যপত্র প্রকাশের অধিকারে বিশ্ববিদ্যালয় প্রশাসন অন্যায় বাধা দিতে পারে না।</li>
-                                    <li>শিক্ষার্থীদের বাকস্বাধীনতার অধিকারকে যেকোনো দমনপীড়নের হাত থেকে রক্ষায় এসএফআই সদাপ্রস্তুত।</li>
-                                </ul>
-                                <a href="contact.html" class="btn btn-sm btn-outline-danger w-100">অধিকার লঙ্ঘনে জানান</a>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Card 2: Anti-Ragging Rights (র‌্যাগিং বিরোধী অধিকার) -->
-                    <div class="col-lg-4 col-md-6 rights-card-container accent-orange" data-aos="zoom-in" data-aos-delay="300">
-                        <div class="rights-card-inner">
-                            <!-- Front -->
-                            <div class="rights-card-front">
-                                <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
-                                <div class="rights-icon-wrapper">
-                                    <i class="bi bi-shield-fill-exclamation"></i>
+                        <!-- Card 2: Anti-Ragging Rights (র‌্যাগিং বিরোধী অধিকার) -->
+                        <div class="rights-card-container sf-rights-item accent-orange">
+                            <div class="rights-card-inner">
+                                <!-- Front -->
+                                <div class="rights-card-front">
+                                    <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
+                                    <span class="sf-rights-idx" aria-hidden="true">02</span>
+                                    <div class="rights-icon-wrapper">
+                                        <i class="bi bi-shield-fill-exclamation"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="rights-title">র‌্যাগিং বিরোধী অধিকার</h3>
+                                        <p class="rights-desc">শারীরিক ও মানসিক নির্যাতন মুক্ত ও সম্পূর্ণ নিরাপদ ক্যাম্পাস এবং ইউজিসি হেল্পলাইন সহায়তার আইনি নিরাপত্তা।</p>
+                                    </div>
+                                    <span class="rights-flip-indicator"><i class="bi bi-arrow-repeat"></i> ট্যাপ করে উল্টান</span>
                                 </div>
-                                <div>
-                                    <h3 class="rights-title">র‌্যাগিং বিরোধী অধিকার</h3>
-                                    <p class="rights-desc">শারীরিক ও মানসিক নির্যাতন মুক্ত ও সম্পূর্ণ নিরাপদ ক্যাম্পাস এবং ইউজিসি হেল্পলাইন সহায়তার আইনি নিরাপত্তা।</p>
+                                <!-- Back -->
+                                <div class="rights-card-back">
+                                    <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
+                                    <div class="rights-back-header">
+                                        <i class="bi bi-shield-fill-exclamation rights-back-icon"></i>
+                                        <h3 class="rights-back-title">আইনি অধিকার সমূহ:</h3>
+                                    </div>
+                                    <ul class="rights-back-list">
+                                        <li>ইউজিসি (UGC) রেগুলেশন ২০০৯ এবং সুপ্রিম কোর্টের রাঘবন কমিটির নির্দেশিকা অনুযায়ী র‌্যাগিং একটি জামিন অযোগ্য ফৌজদারি অপরাধ।</li>
+                                        <li>অভিযোগ জমার পর কলেজ কর্তৃক ২৪ ঘণ্টার মধ্যে পদক্ষেপ না নিলে সেটি ফৌজদারি দায়িত্বে অবহেলার শামিল।</li>
+                                        <li>র‌্যাগিংয়ের শিকার হলে ন্যাশনাল হেল্পলাইন ১৮০০-১৮০-৫৫২২ (টোল-ফ্রি) নম্বরে অথবা নিকটবর্তী এসএফআই ইউনিটে যোগাযোগ করুন।</li>
+                                    </ul>
+                                    <a href="admission-helpdesk.html" class="btn btn-sm btn-outline-danger w-100">সহায়তা হেল্পডেস্ক</a>
                                 </div>
-                                <span class="rights-flip-indicator"><i class="bi bi-arrow-repeat"></i> ট্যাপ করে উল্টান</span>
-                            </div>
-                            <!-- Back -->
-                            <div class="rights-card-back">
-                                <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
-                                <div class="rights-back-header">
-                                    <i class="bi bi-shield-fill-exclamation rights-back-icon"></i>
-                                    <h3 class="rights-back-title">আইনি অধিকার সমূহ:</h3>
-                                </div>
-                                <ul class="rights-back-list">
-                                    <li>ইউজিসি (UGC) রেগুলেশন ২০০৯ এবং সুপ্রিম কোর্টের রাঘবন কমিটির নির্দেশিকা অনুযায়ী র‌্যাগিং একটি জামিন অযোগ্য ফৌজদারি অপরাধ।</li>
-                                    <li>অভিযোগ জমার পর কলেজ কর্তৃক ২৪ ঘণ্টার মধ্যে পদক্ষেপ না নিলে সেটি ফৌজদারি দায়িত্বে অবহেলার শামিল।</li>
-                                    <li>র‌্যাগিংয়ের শিকার হলে ন্যাশনাল হেল্পলাইন ১৮০০-১৮০-৫৫২২ (টোল-ফ্রি) নম্বরে অথবা নিকটবর্তী এসএফআই ইউনিটে যোগাযোগ করুন।</li>
-                                </ul>
-                                <a href="admission-helpdesk.html" class="btn btn-sm btn-outline-danger w-100">সহায়তা হেল্পডেস্ক</a>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Card 3: POSH Rights (যৌন হেনস্থা বিরোধী অধিকার) -->
-                    <div class="col-lg-4 col-md-6 rights-card-container accent-purple" data-aos="zoom-in" data-aos-delay="400">
-                        <div class="rights-card-inner">
-                            <!-- Front -->
-                            <div class="rights-card-front">
-                                <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
-                                <div class="rights-icon-wrapper">
-                                    <i class="bi bi-heart-pulse-fill"></i>
+                        <!-- Card 3: POSH Rights (যৌন হেনস্থা বিরোধী অধিকার) -->
+                        <div class="rights-card-container sf-rights-item accent-purple">
+                            <div class="rights-card-inner">
+                                <!-- Front -->
+                                <div class="rights-card-front">
+                                    <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
+                                    <span class="sf-rights-idx" aria-hidden="true">03</span>
+                                    <div class="rights-icon-wrapper">
+                                        <i class="bi bi-heart-pulse-fill"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="rights-title">যৌন হেনস্থা বিরোধী অধিকার</h3>
+                                        <p class="rights-desc">শিক্ষাঙ্গনে ও ছাত্রাবাসে লিঙ্গভিত্তিক বৈষম্য মুক্ত পরিবেশ এবং কমপ্লেনস কমিটির (ICC) আইনগত গ্যারান্টি।</p>
+                                    </div>
+                                    <span class="rights-flip-indicator"><i class="bi bi-arrow-repeat"></i> ট্যাপ করে উল্টান</span>
                                 </div>
-                                <div>
-                                    <h3 class="rights-title">যৌন হেনস্থা বিরোধী অধিকার</h3>
-                                    <p class="rights-desc">শিক্ষাঙ্গনে ও ছাত্রাবাসে লিঙ্গভিত্তিক বৈষম্য মুক্ত পরিবেশ এবং কমপ্লেনস কমিটির (ICC) আইনগত গ্যারান্টি।</p>
+                                <!-- Back -->
+                                <div class="rights-card-back">
+                                    <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
+                                    <div class="rights-back-header">
+                                        <i class="bi bi-heart-pulse-fill rights-back-icon"></i>
+                                        <h3 class="rights-back-title">আইনি অধিকার সমূহ:</h3>
+                                    </div>
+                                    <ul class="rights-back-list">
+                                        <li>POSH Act ২০১৩ অনুযায়ী প্রতিটি কলেজে ন্যূনতম ৫০% নারী সদস্যদের নিয়ে 'ইন্টারনাল কমপ্লেনস কমিটি' (ICC) থাকা আইনি বাধ্যবাধকতা।</li>
+                                        <li>যৌন হেনস্থা, লিঙ্গ বৈষম্য বা যেকোনো অশোভন আচরণের বিরুদ্ধে আইসিসি-তে সরাসরি লিখিত অভিযোগ দায়েরের অধিকার রয়েছে।</li>
+                                        <li>ছাত্রীদের জন্য ক্যাম্পাসে ভয়হীন, মুক্ত ও সমানাধিকারের উপযোগী পরিবেশ নিশ্চিত করতে এসএফআই আপোষহীন।</li>
+                                    </ul>
+                                    <a href="contact.html" class="btn btn-sm btn-outline-danger w-100">আইনি সহায়তার জন্য যোগাযোগ</a>
                                 </div>
-                                <span class="rights-flip-indicator"><i class="bi bi-arrow-repeat"></i> ট্যাপ করে উল্টান</span>
-                            </div>
-                            <!-- Back -->
-                            <div class="rights-card-back">
-                                <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
-                                <div class="rights-back-header">
-                                    <i class="bi bi-heart-pulse-fill rights-back-icon"></i>
-                                    <h3 class="rights-back-title">আইনি অধিকার সমূহ:</h3>
-                                </div>
-                                <ul class="rights-back-list">
-                                    <li>POSH Act ২০১৩ অনুযায়ী প্রতিটি কলেজে ন্যূনতম ৫০% নারী সদস্যদের নিয়ে 'ইন্টারনাল কমপ্লেনস কমিটি' (ICC) থাকা আইনি বাধ্যবাধকতা।</li>
-                                    <li>যৌন হেনস্থা, লিঙ্গ বৈষম্য বা যেকোনো অশোভন আচরণের বিরুদ্ধে আইসিসি-তে সরাসরি লিখিত অভিযোগ দায়েরের অধিকার রয়েছে।</li>
-                                    <li>ছাত্রীদের জন্য ক্যাম্পাসে ভয়হীন, মুক্ত ও সমানাধিকারের উপযোগী পরিবেশ নিশ্চিত করতে এসএফআই আপোষহীন।</li>
-                                </ul>
-                                <a href="contact.html" class="btn btn-sm btn-outline-danger w-100">আইনি সহায়তার জন্য যোগাযোগ</a>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Card 4: Right to Student Union (গণতান্ত্রিক ছাত্র সংসদের অধিকার) -->
-                    <div class="col-lg-4 col-md-6 rights-card-container accent-blue" data-aos="zoom-in" data-aos-delay="500">
-                        <div class="rights-card-inner">
-                            <!-- Front -->
-                            <div class="rights-card-front">
-                                <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
-                                <div class="rights-icon-wrapper">
-                                    <i class="bi bi-people-fill"></i>
+                        <!-- Card 4: Right to Student Union (গণতান্ত্রিক ছাত্র সংসদের অধিকার) -->
+                        <div class="rights-card-container sf-rights-item accent-blue">
+                            <div class="rights-card-inner">
+                                <!-- Front -->
+                                <div class="rights-card-front">
+                                    <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
+                                    <span class="sf-rights-idx" aria-hidden="true">04</span>
+                                    <div class="rights-icon-wrapper">
+                                        <i class="bi bi-people-fill"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="rights-title">গণতান্ত্রিক সংগঠনের অধিকার</h3>
+                                        <p class="rights-desc">ক্যাম্পাসে গণতান্ত্রিক পদ্ধতিতে স্বাধীন সংগঠন গড়া, প্রতিনিধিত্ব করা এবং অবাধ ইউনিয়ন নির্বাচন করার অধিকার।</p>
+                                    </div>
+                                    <span class="rights-flip-indicator"><i class="bi bi-arrow-repeat"></i> ট্যাপ করে উল্টান</span>
                                 </div>
-                                <div>
-                                    <h3 class="rights-title">গণতান্ত্রিক সংগঠনের অধিকার</h3>
-                                    <p class="rights-desc">ক্যাম্পাসে গণতান্ত্রিক পদ্ধতিতে স্বাধীন সংগঠন গড়া, প্রতিনিধিত্ব করা এবং অবাধ ইউনিয়ন নির্বাচন করার অধিকার।</p>
+                                <!-- Back -->
+                                <div class="rights-card-back">
+                                    <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
+                                    <div class="rights-back-header">
+                                        <i class="bi bi-people-fill rights-back-icon"></i>
+                                        <h3 class="rights-back-title">আইনি অধিকার সমূহ:</h3>
+                                    </div>
+                                    <ul class="rights-back-list">
+                                        <li>সংবিধানের ১৯(১)(গ) অনুচ্ছেদ অনুযায়ী শান্তিপূর্ণ সংগঠন গড়ার এবং দাবি আদায়ের লক্ষ্যে সমবেত হওয়ার মৌলিক অধিকার রয়েছে।</li>
+                                        <li>লিংডোহ কমিটির সুপারিশ অনুযায়ী নিয়মিত গণতান্ত্রিক ছাত্র সংসদ নির্বাচন করা কলেজ কর্তৃপক্ষের দায়িত্ব ও বাধ্যবাধকতা।</li>
+                                        <li>ক্যাম্পাসে ছাত্র স্বার্থরক্ষা ও গণতান্ত্রিক পরিবেশ কায়েম করতে প্রতিনিয়ত লড়াই করে এসএফআই।</li>
+                                    </ul>
+                                    <a href="join.html" class="btn btn-sm btn-outline-danger w-100">এসএফআই-তে যোগ দিন</a>
                                 </div>
-                                <span class="rights-flip-indicator"><i class="bi bi-arrow-repeat"></i> ট্যাপ করে উল্টান</span>
-                            </div>
-                            <!-- Back -->
-                            <div class="rights-card-back">
-                                <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
-                                <div class="rights-back-header">
-                                    <i class="bi bi-people-fill rights-back-icon"></i>
-                                    <h3 class="rights-back-title">আইনি অধিকার সমূহ:</h3>
-                                </div>
-                                <ul class="rights-back-list">
-                                    <li>সংবিধানের ১৯(১)(গ) অনুচ্ছেদ অনুযায়ী শান্তিপূর্ণ সংগঠন গড়ার এবং দাবি আদায়ের লক্ষ্যে সমবেত হওয়ার মৌলিক অধিকার রয়েছে।</li>
-                                    <li>লিংডোহ কমিটির সুপারিশ অনুযায়ী নিয়মিত গণতান্ত্রিক ছাত্র সংসদ নির্বাচন করা কলেজ কর্তৃপক্ষের দায়িত্ব ও বাধ্যবাধকতা।</li>
-                                    <li>ক্যাম্পাসে ছাত্র স্বার্থরক্ষা ও গণতান্ত্রিক পরিবেশ কায়েম করতে প্রতিনিয়ত লড়াই করে এসএফআই।</li>
-                                </ul>
-                                <a href="join.html" class="btn btn-sm btn-outline-danger w-100">এসএফআই-তে যোগ দিন</a>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Card 5: Right to Equal Education (সমান শিক্ষার অধিকার) -->
-                    <div class="col-lg-4 col-md-6 rights-card-container accent-green" data-aos="zoom-in" data-aos-delay="600">
-                        <div class="rights-card-inner">
-                            <!-- Front -->
-                            <div class="rights-card-front">
-                                <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
-                                <div class="rights-icon-wrapper">
-                                    <i class="bi bi-book-half"></i>
+                        <!-- Card 5: Right to Equal Education (সমান শিক্ষার অধিকার) -->
+                        <div class="rights-card-container sf-rights-item accent-green">
+                            <div class="rights-card-inner">
+                                <!-- Front -->
+                                <div class="rights-card-front">
+                                    <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
+                                    <span class="sf-rights-idx" aria-hidden="true">05</span>
+                                    <div class="rights-icon-wrapper">
+                                        <i class="bi bi-book-half"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="rights-title">অবৈতনিক ও সমান শিক্ষা</h3>
+                                        <p class="rights-desc">অন্যায় ফি বৃদ্ধি ও বাণিজ্যিকীকরণের বিরুদ্ধে প্রতিরোধ এবং ভর্তির ক্ষেত্রে পূর্ণ মেধা-স্বচ্ছতার আইনি অধিকার।</p>
+                                    </div>
+                                    <span class="rights-flip-indicator"><i class="bi bi-arrow-repeat"></i> ট্যাপ করে উল্টান</span>
                                 </div>
-                                <div>
-                                    <h3 class="rights-title">অবৈতনিক ও সমান শিক্ষা</h3>
-                                    <p class="rights-desc">অন্যায় ফি বৃদ্ধি ও বাণিজ্যিকীকরণের বিরুদ্ধে প্রতিরোধ এবং ভর্তির ক্ষেত্রে পূর্ণ মেধা-স্বচ্ছতার আইনি অধিকার।</p>
+                                <!-- Back -->
+                                <div class="rights-card-back">
+                                    <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
+                                    <div class="rights-back-header">
+                                        <i class="bi bi-book-half rights-back-icon"></i>
+                                        <h3 class="rights-back-title">আইনি অধিকার সমূহ:</h3>
+                                    </div>
+                                    <ul class="rights-back-list">
+                                        <li>সংবিধানের ২১-ক অনুচ্ছেদ এবং RTE আইন অনুযায়ী বৈষম্যহীন ও ধর্মনিরপেক্ষ শিক্ষালাভ প্রতিটি শিক্ষার্থীর জন্মগত অধিকার।</li>
+                                        <li>ভর্তিতে অস্বচ্ছতা, ডোনেশন ও অন্যায় ফি বৃদ্ধির বিরুদ্ধে আইনি প্রতিবাদ ও ক্যাম্পাসে আন্দোলনের পূর্ণ অধিকার রয়েছে।</li>
+                                        <li>শিক্ষার বাণিজ্যিকীকরণ রুখে সবার জন্য সুলভ ও বিজ্ঞানভিত্তিক শিক্ষার দাবিতে বদ্ধপরিকর এসএফআই।</li>
+                                    </ul>
+                                    <a href="programme.html" class="btn btn-sm btn-outline-danger w-100">সংগঠনের কর্মসূচি পড়ুন</a>
                                 </div>
-                                <span class="rights-flip-indicator"><i class="bi bi-arrow-repeat"></i> ট্যাপ করে উল্টান</span>
-                            </div>
-                            <!-- Back -->
-                            <div class="rights-card-back">
-                                <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
-                                <div class="rights-back-header">
-                                    <i class="bi bi-book-half rights-back-icon"></i>
-                                    <h3 class="rights-back-title">আইনি অধিকার সমূহ:</h3>
-                                </div>
-                                <ul class="rights-back-list">
-                                    <li>সংবিধানের ২১-ক অনুচ্ছেদ এবং RTE আইন অনুযায়ী বৈষম্যহীন ও ধর্মনিরপেক্ষ শিক্ষালাভ প্রতিটি শিক্ষার্থীর জন্মগত অধিকার।</li>
-                                    <li>ভর্তিতে অস্বচ্ছতা, ডোনেশন ও অন্যায় ফি বৃদ্ধির বিরুদ্ধে আইনি প্রতিবাদ ও ক্যাম্পাসে আন্দোলনের পূর্ণ অধিকার রয়েছে।</li>
-                                    <li>শিক্ষার বাণিজ্যিকীকরণ রুখে সবার জন্য সুলভ ও বিজ্ঞানভিত্তিক শিক্ষার দাবিতে বদ্ধপরিকর এসএফআই।</li>
-                                </ul>
-                                <a href="booklets.html" class="btn btn-sm btn-outline-danger w-100">আদর্শ ও পুস্তিকা পড়ুন</a>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Card 6: Transparent Evaluation (মূল্যায়নের স্বচ্ছতার অধিকার) -->
-                    <div class="col-lg-4 col-md-6 rights-card-container accent-teal" data-aos="zoom-in" data-aos-delay="700">
-                        <div class="rights-card-inner">
-                            <!-- Front -->
-                            <div class="rights-card-front">
-                                <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
-                                <div class="rights-icon-wrapper">
-                                    <i class="bi bi-journal-check"></i>
+                        <!-- Card 6: Transparent Evaluation (মূল্যায়নের স্বচ্ছতার অধিকার) -->
+                        <div class="rights-card-container sf-rights-item accent-teal">
+                            <div class="rights-card-inner">
+                                <!-- Front -->
+                                <div class="rights-card-front">
+                                    <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
+                                    <span class="sf-rights-idx" aria-hidden="true">06</span>
+                                    <div class="rights-icon-wrapper">
+                                        <i class="bi bi-journal-check"></i>
+                                    </div>
+                                    <div>
+                                        <h3 class="rights-title">স্বচ্ছ পরীক্ষা ও মূল্যায়ন</h3>
+                                        <p class="rights-desc">পরীক্ষার খাতা পুনর্মূল্যায়ন ও আরটিআই (RTI) করে উত্তরপত্র নিজের চোখে দেখার আইনি অধিকার।</p>
+                                    </div>
+                                    <span class="rights-flip-indicator"><i class="bi bi-arrow-repeat"></i> ট্যাপ করে উল্টান</span>
                                 </div>
-                                <div>
-                                    <h3 class="rights-title">স্বচ্ছ পরীক্ষা ও মূল্যায়ন</h3>
-                                    <p class="rights-desc">পরীক্ষার খাতা পুনর্মূল্যায়ন ও আরটিআই (RTI) করে উত্তরপত্র নিজের চোখে দেখার আইনি অধিকার।</p>
+                                <!-- Back -->
+                                <div class="rights-card-back">
+                                    <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
+                                    <div class="rights-back-header">
+                                        <i class="bi bi-journal-check rights-back-icon"></i>
+                                        <h3 class="rights-back-title">আইনি অধিকার সমূহ:</h3>
+                                    </div>
+                                    <ul class="rights-back-list">
+                                        <li>আরটিআই (RTI Act ২০০৫) আইন এবং সুপ্রিম কোর্টের যুগান্তকারী নির্দেশ অনুযায়ী খাতা ও মূল্যায়ন দেখার অধিকার সুনিশ্চিত।</li>
+                                        <li>ফলাফল প্রকাশে অযৌক্তিক বিলম্ব হলে বা খাতা পুনর্মূল্যায়ন প্রক্রিয়ায় অস্বচ্ছতা থাকলে সরাসরি অভিযোগ করার অধিকার রয়েছে।</li>
+                                        <li>পরীক্ষাব্যবস্থার স্বচ্ছতা ও ত্রুটিহীন ফলাফল প্রকাশের জন্য শিক্ষা প্রশাসনে আন্দোলন করে এসএফআই।</li>
+                                    </ul>
+                                    <a href="admission-helpdesk.html" class="btn btn-sm btn-outline-danger w-100">সাহায্য ডেস্কের তথ্য</a>
                                 </div>
-                                <span class="rights-flip-indicator"><i class="bi bi-arrow-repeat"></i> ট্যাপ করে উল্টান</span>
-                            </div>
-                            <!-- Back -->
-                            <div class="rights-card-back">
-                                <svg class="card-border-svg" viewBox="0 0 100 100" preserveAspectRatio="none"><rect x="0" y="0" width="100" height="100" rx="4" ry="4" class="border-rect"/></svg>
-                                <div class="rights-back-header">
-                                    <i class="bi bi-journal-check rights-back-icon"></i>
-                                    <h3 class="rights-back-title">আইনি অধিকার সমূহ:</h3>
-                                </div>
-                                <ul class="rights-back-list">
-                                    <li>আরটিআই (RTI Act ২০০৫) আইন এবং সুপ্রিম কোর্টের যুগান্তকারী নির্দেশ অনুযায়ী খাতা ও মূল্যায়ন দেখার অধিকার সুনিশ্চিত।</li>
-                                    <li>ফলাফল প্রকাশে অযৌক্তিক বিলম্ব হলে বা খাতা পুনর্মূল্যায়ন প্রক্রিয়ায় অস্বচ্ছতা থাকলে সরাসরি অভিযোগ করার অধিকার রয়েছে।</li>
-                                    <li>পরীক্ষাব্যবস্থার স্বচ্ছতা ও ত্রুটিহীন ফলাফল প্রকাশের জন্য শিক্ষা প্রশাসনে আন্দোলন করে এসএফআই।</li>
-                                </ul>
-                                <a href="admission-helpdesk.html" class="btn btn-sm btn-outline-danger w-100">সাহায্য ডেস্কের তথ্য</a>
                             </div>
                         </div>
-                    </div>
 
+                        <!-- Card 7: Final Contact Us Call-to-Action Card -->
+                        <article class="sf-rights-item sf-rights-cta-card">
+                            <span class="sf-rights-idx" aria-hidden="true">07</span>
+                            <div class="sf-rights-cta-icon" aria-hidden="true">
+                                <i class="bi bi-headset"></i>
+                            </div>
+                            <span class="sf-rights-cta-eyebrow">আইনি ও সাংগঠনিক সহায়তা</span>
+                            <h3 class="sf-rights-cta-title">অধিকার লঙ্ঘনের শিকার?</h3>
+                            <p class="sf-rights-cta-desc">র‌্যাগিং, যৌন হেনস্থা, অন্যায় ফি বৃদ্ধি বা পরীক্ষার অস্বচ্ছতার বিরুদ্ধে এসএফআই সর্বদা আপনার পাশে রয়েছে। সরাসরি আমাদের সাথে যোগাযোগ করুন।</p>
+                            <div class="sf-rights-cta-actions">
+                                <a href="contact.html" class="sf-rights-cta-btn">
+                                    <span>আমাদের সাথে যোগাযোগ করুন</span>
+                                    <i class="bi bi-arrow-right"></i>
+                                </a>
+                                <a href="admission-helpdesk.html" class="sf-rights-cta-link">
+                                    সহায়তা হেল্পডেস্ক <i class="bi bi-arrow-up-right"></i>
+                                </a>
+                            </div>
+                        </article>
+
+                    </div>
+                </div>
+
+                <div class="container sf-rights-foot">
+                    <div class="sf-rights-progress" aria-hidden="true">
+                        <span class="sf-rights-progress-bar" id="sfRightsProgressBar"></span>
+                    </div>
+                    <div class="sf-rights-controls" aria-label="Rights deck controls">
+                        <span class="sf-rights-counter" id="sfRightsCounter" aria-live="polite">01 / 07</span>
+                        <div class="sf-rights-nav-btns">
+                            <button type="button" class="sf-rights-btn" id="sfRightsPrev" aria-label="পূর্ববর্তী অধিকার কার্ড">
+                                <i class="bi bi-arrow-left"></i>
+                            </button>
+                            <button type="button" class="sf-rights-btn" id="sfRightsNext" aria-label="পরবর্তী অধিকার কার্ড">
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="sf-rights-hint">
+                        <span>স্ক্রল বা তীরচিহ্ন দিয়ে ডানদিকে দেখুন</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
                 </div>
             </div>
         </section>
@@ -699,26 +855,21 @@
                         <div class="steps-content glass-card p-4 h-100 d-flex flex-column justify-content-between">
                             <div>
                                 <span class="badge bg-danger mb-3 px-3 py-1 text-uppercase">Featured Statement</span>
-                                <h3 class="fw-bold text-header mb-3">এসআইআর রায়: গণতন্ত্রের ওপর এক চরম আঘাত | SIR
-                                    Verdict: Body Blow to Democracy</h3>
+                                <h3 class="fw-bold text-header mb-3">পাঁচ দফা দাবিতে এসএফআই পশ্চিমবঙ্গ রাজ্য কমিটির ঐতিহাসিক বিকাশ ভবন অভিযান</h3>
                                 <div
                                     class="ratio ratio-21x9 mb-3 rounded overflow-hidden border border-secondary border-opacity-25">
-                                    <img src="assets/images/protest.webp" alt="Featured Press Image"
+                                    <img src="assets/images/fb/bikash-bhavan-march.webp" alt="Bikash Bhavan Abhijan"
                                         class="img-fluid w-100 object-fit-cover">
                                 </div>
-                                <p class="text-body leading-relaxed mb-3">আবেদনকারীরা একটি মৌলিক প্রশ্নের উত্তর
-                                    খুঁজছিলেন: ভোট দেওয়ার অধিকার—যা গণতন্ত্রে নাগরিকদের অংশগ্রহণের সবচেয়ে প্রাথমিক
-                                    হাতিয়ার—তাকে কি আমলাতান্ত্রিক খামখেয়ালি সন্দেহ এবং ঢালাও নথি পরীক্ষার অধীন করা যায়?
-                                </p>
+                                <p class="text-body leading-relaxed mb-3">ক্লাসরুমে ছাত্র ফেরানো, অবাধ ছাত্র সংসদ নির্বাচন ও পাঁচ দফা দাবিতে এসএফআই পশ্চিমবঙ্গ রাজ্য কমিটির ডাকে ঐতিহাসিক বিকাশ ভবন অভিযান ও প্রতিবাদ কর্মসূচি।</p>
                                 <div class="small text-muted mb-2"><i class="bi bi-clock me-1"></i>
-                                    <strong>প্রকাশ:</strong> ২৮-মে-২০২৬
+                                    <strong>প্রকাশ:</strong> ১৫-ডিসেম্বর-২০২৬
                                 </div>
                                 <div class="tags mb-3">
                                     <span
-                                        class="badge bg-dark bg-opacity-50 text-light-body border border-secondary border-opacity-25 me-1">supreme
-                                        court</span>
+                                        class="badge bg-dark bg-opacity-50 text-light-body border border-secondary border-opacity-25 me-1">bikash-bhavan</span>
                                     <span
-                                        class="badge bg-dark bg-opacity-50 text-light-body border border-secondary border-opacity-25">sir</span>
+                                        class="badge bg-dark bg-opacity-50 text-light-body border border-secondary border-opacity-25">5-point-demands</span>
                                 </div>
                             </div>
                             <div class="border-top border-secondary border-opacity-25 pt-3 d-flex gap-2">
@@ -743,7 +894,7 @@
                                 <div class="step-content flex-grow-1">
                                     <h4 class="fw-semibold text-header mb-1" style="font-size: 1.1rem;"><a href="press.html"
                                             class="text-header hover-text-danger">রাজ্য ও কেন্দ্রের জনবিরোধী শিক্ষানীতির
-                                            বিরুদ্ধে ব্যাপক ছাত্র আন্দোলনের ডাক</a></h5>
+                                            বিরুদ্ধে ব্যাপক ছাত্র আন্দোলনের ডাক</a></h4>
                                     <p class="small text-body mb-1">এসএফআই পশ্চিমবঙ্গ রাজ্য কমিটির যৌথ সভায় সাধারণ
                                         শিক্ষা অধিকার রক্ষা ও অবৈতনিক শিক্ষার দাবিতে রাজপথে বৃহত্তর ছাত্র আন্দোলনের
                                         রণকৌশল নির্ধারণ করা হয়েছে। শিক্ষাক্ষেত্রে সাম্প্রদায়িকতা রুখতে ছাত্র সমাজ
@@ -764,7 +915,7 @@
                                 <div class="step-content flex-grow-1">
                                     <h4 class="fw-semibold text-header mb-1" style="font-size: 1.1rem;"><a href="press.html"
                                             class="text-header hover-text-danger">এসএফআই কেন্দ্রীয় কমিটির বিবৃতি | SFI
-                                            Central Committee Communique</a></h5>
+                                            Central Committee Communique</a></h4>
                                     <p class="small text-body mb-1">দেশব্যাপী NEET পরীক্ষায় নজিরবিহীন দুর্নীতি ও
                                         প্রশ্নফাঁসের বিরুদ্ধে এসএফআই কেন্দ্রীয় কমিটি দেশজুড়ে ছাত্র ধর্মঘট ও প্রতিবাদের
                                         ডাক দিয়েছে। মেধা ও শিক্ষার বাণিজ্যিকীকরণের বিরুদ্ধে এই লড়াই অব্যাহত থাকবে।</p>
@@ -783,7 +934,7 @@
                                 <div class="step-content flex-grow-1">
                                     <h4 class="fw-semibold text-header mb-1" style="font-size: 1.1rem;"><a href="press.html"
                                             class="text-header hover-text-danger">কিউবার প্রতি সংহতি প্রস্তাব |
-                                            Solidarity with Cuba</a></h5>
+                                            Solidarity with Cuba</a></h4>
                                     <p class="small text-body mb-1">ভারতের ছাত্র ফেডারেশন (এসএফআই) কিউবার ওপর মার্কিন
                                         সাম্রাজ্যবাদী অর্থনৈতিক অবরোধের তীব্র নিন্দা জানাচ্ছে এবং কিউবার লড়াকু ছাত্র
                                         সমাজ ও জনগণের সঙ্গে দৃঢ় সংহতি প্রকাশ করছে।</p>
@@ -843,75 +994,90 @@
                     </script>
                     <div class="swiper-wrapper">
 
-                        <!-- Card 1: Relief Camp -->
+                        <!-- Card 1: Bikash Bhavan Abhijan -->
                         <div class="swiper-slide">
                             <div
                                 class="testimonial-item glass-card p-3 h-100 d-flex flex-column justify-content-between">
                                 <div>
                                     <div
                                         class="ratio ratio-16x9 rounded overflow-hidden mb-3 border border-secondary border-opacity-25">
-                                        <img src="assets/images/relief.webp" alt="ত্রাণ শিবির"
-                                            class="img-fluid object-fit-cover" loading="lazy">
+                                        <img src="assets/images/fb/bikash-bhavan-gate.webp" alt="পাঁচ দফা দাবিতে বিকাশ ভবন অভিযান"
+                                            class="img-fluid object-fit-cover" loading="lazy" decoding="async">
                                     </div>
                                     <h3 class="fw-bold text-header mb-2" style="font-size: 1.25rem;"><a href="gallery.html"
-                                            class="text-header hover-text-danger">ত্রাণ শিবির</a></h5>
-                                    <p class="text-body small mb-3">দুর্যোগ ও প্রাকৃতিক বিপর্যয়ের সময় সাধারণ মানুষের
-                                        পাশে দাঁড়াতে ছাত্রসমাজের অগ্রণী ভূমিকা। ত্রাণ বণ্টন ও স্বাস্থ্য শিবিরের মাধ্যমে
-                                        সেবামূলক আন্দোলন পরিচালনা।</p>
+                                            class="text-header hover-text-danger">বিকাশ ভবন অভিযান</a></h3>
+                                    <p class="text-body small mb-3">পাঁচ দফা ছাত্রদাবি ও ছাত্র সংসদ নির্বাচনের দাবিতে এসএফআই পশ্চিমবঙ্গ রাজ্য কমিটির নেতৃত্বে বিকাশ ভবন অভিযান ও অবস্থান।</p>
                                 </div>
                                 <div
                                     class="testimonial-footer border-top border-secondary border-opacity-25 pt-2 d-flex justify-content-between align-items-center">
-                                    <span class="small text-muted"><i class="bi bi-clock me-1"></i> মে-২০২৬</span>
+                                    <span class="small text-muted"><i class="bi bi-clock me-1"></i> ১৫ ডিসেম্বর ২০২৬</span>
                                     <a href="gallery.html" class="btn btn-glass btn-sm fw-semibold">ফটো গ্যালারি</a>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Card 2: Study Circle -->
+                        <!-- Card 2: MLA Delegation -->
                         <div class="swiper-slide">
                             <div
                                 class="testimonial-item glass-card p-3 h-100 d-flex flex-column justify-content-between">
                                 <div>
                                     <div
                                         class="ratio ratio-16x9 rounded overflow-hidden mb-3 border border-secondary border-opacity-25">
-                                        <img src="assets/images/study.webp" alt="পাঠচক্র"
-                                            class="img-fluid object-fit-cover" loading="lazy">
+                                        <img src="assets/images/fb/mla-delegation.webp" alt="বিধানসভায় ছাত্রদাবি পেশ"
+                                            class="img-fluid object-fit-cover" loading="lazy" decoding="async">
                                     </div>
-                                    <h3 class="fw-bold text-header mb-2" style="font-size: 1.25rem;"><a href="gallery.html"
-                                            class="text-header hover-text-danger">পাঠচক্র</a></h5>
-                                    <p class="text-body small mb-3">ছাত্রদের মধ্যে প্রগতিশীল মূল্যবোধ ও চেতনার প্রসারে
-                                        নিয়মিত পাঠচক্র ও আলোচনা সভার আয়োজন। যুক্তিবাদ, সমাজবিজ্ঞান ও ইতিহাসের আলোয় ছাত্র
-                                        সমাজকে শিক্ষিত করা।</p>
+                                    <h3 class="fw-bold text-header mb-2" style="font-size: 1.25rem;"><a href="press.html"
+                                            class="text-header hover-text-danger">বিধানসভায় ছাত্রদাবি উত্থাপন</a></h3>
+                                    <p class="text-body small mb-3">রাজ্যের ছাত্রছাত্রীদের দাবিদাওয়া ও বিকাশ ভবন অভিযানের প্রশ্নপত্র নিয়ে বামপন্থী বিধায়ক মোস্তাফিজুর রহমান রানার সাথে এসএফআই প্রতিনিধি দলের আলোচনা।</p>
                                 </div>
                                 <div
                                     class="testimonial-footer border-top border-secondary border-opacity-25 pt-2 d-flex justify-content-between align-items-center">
-                                    <span class="small text-muted"><i class="bi bi-clock me-1"></i> জুন-২০২৬</span>
+                                    <span class="small text-muted"><i class="bi bi-clock me-1"></i> ১৬ ডিসেম্বর ২০২৬</span>
+                                    <a href="press.html" class="btn btn-glass btn-sm fw-semibold">বিস্তারিত বিবৃতি</a>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Card 3: Kalyani Book Fair -->
+                        <div class="swiper-slide">
+                            <div
+                                class="testimonial-item glass-card p-3 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div
+                                        class="ratio ratio-16x9 rounded overflow-hidden mb-3 border border-secondary border-opacity-25">
+                                        <img src="assets/images/fb/kalyani-book-fair-sanket.webp" alt="কল্যাণী বইমেলায় ছাত্রসংগ্রাম স্টল"
+                                            class="img-fluid object-fit-cover" loading="lazy" decoding="async">
+                                    </div>
+                                    <h3 class="fw-bold text-header mb-2" style="font-size: 1.25rem;"><a href="gallery.html"
+                                            class="text-header hover-text-danger">কল্যাণী বইমেলায় ছাত্রসংগ্রাম</a></h3>
+                                    <p class="text-body small mb-3">নদীয়ার কল্যাণী বইমেলায় ছাত্রসংগ্রামের স্টল ও ‘সংকেত’ পত্রিকার প্রকাশ — প্রগতিশীল সাহিত্য ও ছাত্র আন্দোলনের বই নিয়ে পাঠকদের ভিড়।</p>
+                                </div>
+                                <div
+                                    class="testimonial-footer border-top border-secondary border-opacity-25 pt-2 d-flex justify-content-between align-items-center">
+                                    <span class="small text-muted"><i class="bi bi-clock me-1"></i> ১৮ ডিসেম্বর ২০২৬</span>
                                     <a href="gallery.html" class="btn btn-glass btn-sm fw-semibold">ফটো গ্যালারি</a>
                                 </div>
                             </div>
                         </div>
 
-                        <!-- Card 3: Student Martyrs -->
+                        <!-- Card 4: Swapan Koley Tribute -->
                         <div class="swiper-slide">
                             <div
                                 class="testimonial-item glass-card p-3 h-100 d-flex flex-column justify-content-between">
                                 <div>
                                     <div
                                         class="ratio ratio-16x9 rounded overflow-hidden mb-3 border border-secondary border-opacity-25">
-                                        <img src="assets/images/protest.webp" alt="ছাত্র আন্দোলন"
-                                            class="img-fluid object-fit-cover" loading="lazy">
+                                        <img src="assets/images/fb/swapan-koley-tribute.webp" alt="কমরেড স্বপন কোলে লাল সেলাম"
+                                            class="img-fluid object-fit-cover" loading="lazy" decoding="async">
                                     </div>
-                                    <h3 class="fw-bold text-header mb-2" style="font-size: 1.25rem;"><a href="publications.html"
-                                            class="text-header hover-text-danger">শিক্ষার অধিকার লড়াই</a></h5>
-                                    <p class="text-body small mb-3">জাতীয় শিক্ষানীতি ও শিক্ষা সংকোচনের সিদ্ধান্তের
-                                        বিরুদ্ধে রাজ্যব্যাপী ধারাবাহিক আন্দোলন। সবার জন্য অবৈতনিক এবং বৈষম্যহীন শিক্ষার
-                                        অধিকার সুনিশ্চিত করার লড়াই।</p>
+                                    <h3 class="fw-bold text-header mb-2" style="font-size: 1.25rem;"><a href="martyrs.html"
+                                            class="text-header hover-text-danger">কমরেড স্বপন কোলে স্মরণ</a></h3>
+                                    <p class="text-body small mb-3">“চোখের পাতা বন্ধ হলে হাজার খানেক স্বপন কোলে” — ছাত্র আন্দোলনের লড়াকু শহীদ কমরেড স্বপন কোলের প্রতি এসএফআই পশ্চিমবঙ্গ রাজ্য কমিটির লাল সেলাম।</p>
                                 </div>
                                 <div
                                     class="testimonial-footer border-top border-secondary border-opacity-25 pt-2 d-flex justify-content-between align-items-center">
-                                    <span class="small text-muted"><i class="bi bi-clock me-1"></i> মে-২০২৬</span>
-                                    <a href="publications.html" class="btn btn-glass btn-sm fw-semibold">আমাদের
-                                        পুস্তিকা</a>
+                                    <span class="small text-muted"><i class="bi bi-clock me-1"></i> ১৬ ডিসেম্বর ২০২৬</span>
+                                    <a href="martyrs.html" class="btn btn-glass btn-sm fw-semibold">শহীদ স্মরণ</a>
                                 </div>
                             </div>
                         </div>
@@ -924,137 +1090,130 @@
             </div>
         </section>
 
-        <!-- COMMENTARY & ARTICLES SECTION -->
-        <section id="testimonials" class="testimonials section light-background">
-            <!-- Section Title -->
-            <div class="container section-title" data-aos="fade-up">
-                <h2>Commentary</h2>
-                <div class="mt-2 text-header">প্রাসঙ্গিক বিষয়, সংগ্রাম ও ছাত্র আন্দোলনের ওপর <span
-                        class="description-title text-danger">প্রবন্ধ এবং ভাষ্য</span></div>
-            </div>
+        <!-- COMMENTARY & ARTICLES HORIZONTAL SCROLL SECTION -->
+        <section id="testimonials" class="testimonials section light-background sf-hdeck-sec sf-comm-hsec">
+            <div class="sf-hdeck-pin sf-comm-pin">
+                <div class="container sf-hdeck-head">
+                    <div class="section-title sf-hdeck-title-wrap">
+                        <h2>Commentary</h2>
+                        <div class="mt-2 text-header">প্রাসঙ্গিক বিষয়, সংগ্রাম ও ছাত্র আন্দোলনের ওপর <span
+                                class="description-title text-danger">প্রবন্ধ এবং ভাষ্য</span></div>
+                    </div>
+                </div>
 
-            <div class="container" data-aos="fade-up" data-aos-delay="100">
-                <div class="row g-4" id="commentary-container">
+                <div class="sf-hdeck-viewport" id="sfCommViewport">
+                    <div class="sf-hdeck-track sf-comm-track" id="commentary-container">
 
-                    <!-- Article 1 -->
-                    <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="100">
-                        <div class="testimonial-item glass-card p-3 h-100 d-flex flex-column justify-content-between">
-                            <div>
-                                <div
-                                    class="ratio ratio-16x9 rounded overflow-hidden mb-3 border border-secondary border-opacity-25">
-                                    <img src="assets/images/study.webp" alt="Article image"
-                                        class="img-fluid object-fit-cover" loading="lazy">
+                        <!-- Article 1 -->
+                        <div class="sf-comm-item">
+                            <div class="testimonial-item glass-card p-3 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="ratio ratio-16x9 rounded overflow-hidden mb-3 border border-secondary border-opacity-25">
+                                        <img src="assets/images/study.webp" alt="Article image" class="img-fluid object-fit-cover" loading="lazy">
+                                    </div>
+                                    <h3 class="fw-bold text-header mb-2 sf-comm-card-title" style="font-size: 1.15rem;"><a href="publications.html" class="text-header hover-text-danger">ঋত্বিক: প্রান্তিক শ্রেনী ও কৌম অবচেতন</a></h3>
+                                    <p class="text-body small mb-3 sf-comm-card-excerpt">কখনো অনুসূয়া আকাশে ঝড় তুলে, দেবতাদের অস্বীকার করে মন্দাকিনী নদীকে পৃথিবীতে নামিয়ে আনেন। কখনো পর্বত কন্যা পার্বতী বিস্তৃত বৃক্ষ ছায়ার মাঝে আবির্ভূত হয়ে পর্বতেই বিলীন হন...</p>
                                 </div>
-                                <h3 class="fw-bold text-header mb-2" style="font-size: 1.25rem;"><a href="publications.html"
-                                        class="text-header hover-text-danger">ঋত্বিক: প্রান্তিক শ্রেনী ও কৌম অবচেতন</a>
-                                </h5>
-                                <p class="text-body small mb-3">কখনো অনুসূয়া আকাশে ঝড় তুলে, দেবতাদের অস্বীকার করে
-                                    মন্দাকিনী নদীকে পৃথিবীতে নামিয়ে আনেন। কখনো পর্বত কন্যা পার্বতী বিস্তৃত বৃক্ষ ছায়ার
-                                    মাঝে আবির্ভূত হয়ে পর্বতেই বিলীন হন...</p>
-                            </div>
-                            <div class="testimonial-footer border-top border-secondary border-opacity-25 pt-2">
-                                <div class="testimonial-author d-flex align-items-center">
-                                    <img src="assets/images/c_bhaskaran.webp" alt="Author avatar"
-                                        class="img-fluid rounded-circle me-2 border border-2 border-danger"
-                                        style="width: 40px; height: 40px; object-fit: cover;" loading="lazy">
-                                    <div>
-                                        <h4 class="fw-bold text-header mb-0 fs-6" style="font-size: 0.9rem;">স্বস্তিক সরকার</h6>
-                                        <span class="small text-muted">প্রকাশ: ০৪-নভেম্বর-২০২৫</span>
+                                <div class="testimonial-footer border-top border-secondary border-opacity-25 pt-2">
+                                    <div class="testimonial-author d-flex align-items-center">
+                                        <img src="assets/images/c_bhaskaran.webp" alt="Author avatar" class="img-fluid rounded-circle me-2 border border-2 border-danger" style="width: 38px; height: 38px; object-fit: cover;" loading="lazy">
+                                        <div>
+                                            <h4 class="fw-bold text-header mb-0 fs-6" style="font-size: 0.9rem;">স্বস্তিক সরকার</h4>
+                                            <span class="small text-muted">প্রকাশ: ০৪-নভেম্বর-২০২৫</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Article 2 -->
-                    <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="200">
-                        <div class="testimonial-item glass-card p-3 h-100 d-flex flex-column justify-content-between">
-                            <div>
-                                <div
-                                    class="ratio ratio-16x9 rounded overflow-hidden mb-3 border border-secondary border-opacity-25">
-                                    <img src="assets/images/protest.webp" alt="Article image"
-                                        class="img-fluid object-fit-cover" loading="lazy">
+                        <!-- Article 2 -->
+                        <div class="sf-comm-item">
+                            <div class="testimonial-item glass-card p-3 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="ratio ratio-16x9 rounded overflow-hidden mb-3 border border-secondary border-opacity-25">
+                                        <img src="assets/images/protest.webp" alt="Article image" class="img-fluid object-fit-cover" loading="lazy">
+                                    </div>
+                                    <h3 class="fw-bold text-header mb-2 sf-comm-card-title" style="font-size: 1.15rem;"><a href="publications.html" class="text-header hover-text-danger">মার্কসবাদের আলোয় সংস্কৃতি (তৃতীয় পর্ব)</a></h3>
+                                    <p class="text-body small mb-3 sf-comm-card-excerpt">"মহান জার্মান চেতনার" আহ্বান জানিয়ে এবং জার্মানির ছাত্র-যুবকদেরকে তাদের মহান দেশকে সমস্ত পতন এবং নৈতিক অবক্ষয়ের বিরুদ্ধে মুক্ত করার আহ্বান জানিয়ে ভয়ংকর অঙ্গীকার করানো হয়েছিল...</p>
                                 </div>
-                                <h3 class="fw-bold text-header mb-2" style="font-size: 1.25rem;"><a href="publications.html"
-                                        class="text-header hover-text-danger">মার্কসবাদের আলোয় সংস্কৃতি (তৃতীয়
-                                        পর্ব)</a></h5>
-                                <p class="text-body small mb-3">"মহান জার্মান চেতনার" আহ্বান জানিয়ে এবং জার্মানির
-                                    ছাত্র-যুবকদেরকে তাদের মহান দেশকে সমস্ত পতন এবং নৈতিক অবক্ষয়ের বিরুদ্ধে মুক্ত করার
-                                    আহ্বান জানিয়ে ভয়ংকর অঙ্গীকার করানো হয়েছিল...</p>
-                            </div>
-                            <div class="testimonial-footer border-top border-secondary border-opacity-25 pt-2">
-                                <div class="testimonial-author d-flex align-items-center">
-                                    <img src="assets/images/biman_bose.webp" alt="Author avatar"
-                                        class="img-fluid rounded-circle me-2 border border-2 border-danger"
-                                        style="width: 40px; height: 40px; object-fit: cover;" loading="lazy">
-                                    <div>
-                                        <h4 class="fw-bold text-header mb-0 fs-6" style="font-size: 0.9rem;">চন্দন মুখোপাধ্যায়</h6>
-                                        <span class="small text-muted">প্রকাশ: ২৭-মে-২০২৬</span>
+                                <div class="testimonial-footer border-top border-secondary border-opacity-25 pt-2">
+                                    <div class="testimonial-author d-flex align-items-center">
+                                        <img src="assets/images/biman_bose.webp" alt="Author avatar" class="img-fluid rounded-circle me-2 border border-2 border-danger" style="width: 38px; height: 38px; object-fit: cover;" loading="lazy">
+                                        <div>
+                                            <h4 class="fw-bold text-header mb-0 fs-6" style="font-size: 0.9rem;">চন্দন মুখোপাধ্যায়</h4>
+                                            <span class="small text-muted">প্রকাশ: ২৭-মে-২০২৬</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Article 3 -->
-                    <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="300">
-                        <div class="testimonial-item glass-card p-3 h-100 d-flex flex-column justify-content-between">
-                            <div>
-                                <div
-                                    class="ratio ratio-16x9 rounded overflow-hidden mb-3 border border-secondary border-opacity-25">
-                                    <img src="assets/images/sfi_flag.webp" alt="Article image"
-                                        class="img-fluid object-fit-cover" loading="lazy">
+                        <!-- Article 3 -->
+                        <div class="sf-comm-item">
+                            <div class="testimonial-item glass-card p-3 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="ratio ratio-16x9 rounded overflow-hidden mb-3 border border-secondary border-opacity-25">
+                                        <img src="assets/images/sfi_flag.webp" alt="Article image" class="img-fluid object-fit-cover" loading="lazy">
+                                    </div>
+                                    <h3 class="fw-bold text-header mb-2 sf-comm-card-title" style="font-size: 1.15rem;"><a href="publications.html" class="text-header hover-text-danger">ধুমকেতু’র গল্প ও নজরুল ইসলাম</a></h3>
+                                    <p class="text-body small mb-3 sf-comm-card-excerpt">কাজী নজরুল ইসলামের ধুমকেতু পত্রিকার মাধ্যমে ব্রিটিশ সাম্রাজ্যবাদের বিরুদ্ধে দেশপ্রেম ও সংগ্রামের স্ফুলিঙ্গ। প্রগতিশীল ছাত্র আন্দোলনের ঐতিহাসিক প্রেক্ষাপটে তার প্রাসঙ্গিকতা...</p>
                                 </div>
-                                <h3 class="fw-bold text-header mb-2" style="font-size: 1.25rem;"><a href="publications.html"
-                                        class="text-header hover-text-danger">ধুমকেতু’র গল্প ও নজরুল ইসলাম</a></h5>
-                                <p class="text-body small mb-3">কাজী নজরুল ইসলামের ধুমকেতু পত্রিকার মাধ্যমে ব্রিটিশ
-                                    সাম্রাজ্যবাদের বিরুদ্ধে দেশপ্রেম ও সংগ্রামের স্ফুলিঙ্গ। প্রগতিশীল ছাত্র আন্দোলনের
-                                    ঐতিহাসিক প্রেক্ষাপটে তার প্রাসঙ্গিকতা...</p>
-                            </div>
-                            <div class="testimonial-footer border-top border-secondary border-opacity-25 pt-2">
-                                <div class="testimonial-author d-flex align-items-center">
-                                    <img src="assets/images/biman_bose.webp" alt="Author avatar"
-                                        class="img-fluid rounded-circle me-2 border border-2 border-danger"
-                                        style="width: 40px; height: 40px; object-fit: cover;" loading="lazy">
-                                    <div>
-                                        <h4 class="fw-bold text-header mb-0 fs-6" style="font-size: 0.9rem;">শমীক লাহিড়ী</h6>
-                                        <span class="small text-muted">প্রকাশ: ২৪-মে-২০২৬</span>
+                                <div class="testimonial-footer border-top border-secondary border-opacity-25 pt-2">
+                                    <div class="testimonial-author d-flex align-items-center">
+                                        <img src="assets/images/biman_bose.webp" alt="Author avatar" class="img-fluid rounded-circle me-2 border border-2 border-danger" style="width: 38px; height: 38px; object-fit: cover;" loading="lazy">
+                                        <div>
+                                            <h4 class="fw-bold text-header mb-0 fs-6" style="font-size: 0.9rem;">শমীক লাহিড়ী</h4>
+                                            <span class="small text-muted">প্রকাশ: ২৪-মে-২০২৬</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
-                    <!-- Article 4 -->
-                    <div class="col-md-4 col-lg-3" data-aos="fade-up" data-aos-delay="400">
-                        <div class="testimonial-item glass-card p-3 h-100 d-flex flex-column justify-content-between">
-                            <div>
-                                <div
-                                    class="ratio ratio-16x9 rounded overflow-hidden mb-3 border border-secondary border-opacity-25">
-                                    <img src="assets/images/relief.webp" alt="Article image"
-                                        class="img-fluid object-fit-cover" loading="lazy">
+                        <!-- Article 4 -->
+                        <div class="sf-comm-item">
+                            <div class="testimonial-item glass-card p-3 h-100 d-flex flex-column justify-content-between">
+                                <div>
+                                    <div class="ratio ratio-16x9 rounded overflow-hidden mb-3 border border-secondary border-opacity-25">
+                                        <img src="assets/images/relief.webp" alt="Article image" class="img-fluid object-fit-cover" loading="lazy">
+                                    </div>
+                                    <h3 class="fw-bold text-header mb-2 sf-comm-card-title" style="font-size: 1.15rem;"><a href="publications.html" class="text-header hover-text-danger">আমরা তিমির বিলাসী নই, তিমির বিনাশী হতে চাই</a></h3>
+                                    <p class="text-body small mb-3 sf-comm-card-excerpt">যুক্তিবাদ ও বিজ্ঞানের আলোয় সমাজ থেকে কুসংস্কার ও প্রতিক্রিয়াশীল অন্ধকার দূর করার প্রত্যয়। আমাদের ছাত্র সংগঠনের মূল দর্শনে প্রগতিশীল ও বিজ্ঞানমনস্ক দৃষ্টিভঙ্গির গুরুত্ব...</p>
                                 </div>
-                                <h3 class="fw-bold text-header mb-2" style="font-size: 1.25rem;"><a href="publications.html"
-                                        class="text-header hover-text-danger">আমরা তিমির বিলাসী নই, তিমির বিনাশী হতে
-                                        চাই</a></h5>
-                                <p class="text-body small mb-3">যুক্তিবাদ ও বিজ্ঞানের আলোয় সমাজ থেকে কুসংস্কার ও
-                                    প্রতিক্রিয়াশীল অন্ধকার দূর করার প্রত্যয়। আমাদের ছাত্র সংগঠনের মূল দর্শনে প্রগতিশীল ও
-                                    বিজ্ঞানমনস্ক দৃষ্টিভঙ্গির গুরুত্ব...</p>
-                            </div>
-                            <div class="testimonial-footer border-top border-secondary border-opacity-25 pt-2">
-                                <div class="testimonial-author d-flex align-items-center">
-                                    <img src="assets/images/c_bhaskaran.webp" alt="Author avatar"
-                                        class="img-fluid rounded-circle me-2 border border-2 border-danger"
-                                        style="width: 40px; height: 40px; object-fit: cover;" loading="lazy">
-                                    <div>
-                                        <h4 class="fw-bold text-header mb-0 fs-6" style="font-size: 0.9rem;">শমীক লাহিড়ী</h6>
-                                        <span class="small text-muted">প্রকাশ: ১০-মে-২০২৬</span>
+                                <div class="testimonial-footer border-top border-secondary border-opacity-25 pt-2">
+                                    <div class="testimonial-author d-flex align-items-center">
+                                        <img src="assets/images/c_bhaskaran.webp" alt="Author avatar" class="img-fluid rounded-circle me-2 border border-2 border-danger" style="width: 38px; height: 38px; object-fit: cover;" loading="lazy">
+                                        <div>
+                                            <h4 class="fw-bold text-header mb-0 fs-6" style="font-size: 0.9rem;">শমীক লাহিড়ী</h4>
+                                            <span class="small text-muted">প্রকাশ: ১০-মে-২০২৬</span>
+                                        </div>
                                     </div>
                                 </div>
                             </div>
                         </div>
-                    </div>
 
+                    </div>
+                </div>
+
+                <div class="container sf-hdeck-foot">
+                    <div class="sf-hdeck-progress" aria-hidden="true">
+                        <span class="sf-hdeck-progress-bar" id="sfCommProgressBar"></span>
+                    </div>
+                    <div class="sf-hdeck-controls" aria-label="Commentary deck controls">
+                        <span class="sf-hdeck-counter" id="sfCommCounter" aria-live="polite">01 / 04</span>
+                        <div class="sf-hdeck-nav-btns">
+                            <button type="button" class="sf-hdeck-btn" id="sfCommPrev" aria-label="পূর্ববর্তী প্রবন্ধ">
+                                <i class="bi bi-arrow-left"></i>
+                            </button>
+                            <button type="button" class="sf-hdeck-btn" id="sfCommNext" aria-label="পরবর্তী প্রবন্ধ">
+                                <i class="bi bi-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                    <div class="sf-hdeck-hint">
+                        <span>স্ক্রল বা তীরচিহ্ন দিয়ে ডানদিকে দেখুন</span>
+                        <i class="bi bi-arrow-right"></i>
+                    </div>
                 </div>
             </div>
         </section>
@@ -1266,9 +1425,6 @@
                     <ul class="list-unstyled footer-links mb-0">
                         <li><a href="about.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> আমাদের কথা</a></li>
-                        <li><a href="state-secretariat.html" class="text-body hover-text-danger small d-block py-1"><i
-                                    class="fas fa-chevron-right me-1 text-danger small-icon"></i> রাজ্য
-                                সম্পাদকমণ্ডলী</a></li>
                         <li><a href="state-committee.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> রাজ্য কমিটি</a></li>
                         <li><a href="programme.html" class="text-body hover-text-danger small d-block py-1"><i
@@ -1276,8 +1432,6 @@
                         </li>
                         <li><a href="constitution.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> গঠনতন্ত্র</a></li>
-                        <li><a href="booklets.html" class="text-body hover-text-danger small d-block py-1"><i
-                                    class="fas fa-chevron-right me-1 text-danger small-icon"></i> পুস্তিকা</a></li>
                     </ul>
                 </div>
 
@@ -1286,8 +1440,6 @@
                     <h5 class="fw-bold text-header border-bottom border-danger border-2 pb-2 mb-3">মিডিয়া ও প্রকাশনা
                     </h5>
                     <ul class="list-unstyled footer-links mb-0">
-                        <li><a href="news.html" class="text-body hover-text-danger small d-block py-1"><i
-                                    class="fas fa-chevron-right me-1 text-danger small-icon"></i> সংবাদ ও খবর</a></li>
                         <li><a href="press.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> প্রেস বিবৃতি</a></li>
                         <li><a href="publications.html" class="text-body hover-text-danger small d-block py-1"><i
@@ -1298,8 +1450,6 @@
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> ফটো গ্যালারি</a></li>
                         <li><a href="martyrs.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> শহীদ স্মরণ</a></li>
-                        <li><a href="international.html" class="text-body hover-text-danger small d-block py-1"><i
-                                    class="fas fa-chevron-right me-1 text-danger small-icon"></i> আন্তর্জাতিক</a></li>
                     </ul>
                 </div>
 
@@ -1316,9 +1466,6 @@
                         <li><a href="join.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> যোগ দিন</a></li>
                         <li><a href="card-generator.html" class="text-body hover-text-danger small d-block py-1"><i class="fas fa-chevron-right me-1 text-danger small-icon"></i> কার্ড জেনারেটর (Card Generator)</a></li>
-                        <li><a href="links.html" class="text-body hover-text-danger small d-block py-1"><i
-                                    class="fas fa-chevron-right me-1 text-danger small-icon"></i> প্রাসঙ্গিক লিংক</a>
-                        </li>
                     </ul>
                 </div>
 
@@ -1370,11 +1517,8 @@
 
     <!-- Vendor JS Files (CDN) -->
     <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.js" integrity="sha384-T6qkM4ANslBL/pKcwNUeB0bpsiI6pkXXzwrl7Avc6FXEC/UZaXAeBpZZ2zQ3Zbez" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
-
-    <!-- Press Release Data & Handler -->
+<script defer src="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.js" integrity="sha384-T6qkM4ANslBL/pKcwNUeB0bpsiI6pkXXzwrl7Avc6FXEC/UZaXAeBpZZ2zQ3Zbez" crossorigin="anonymous"></script>
+<!-- Press Release Data & Handler -->
     <script defer src="press_data.js"></script>
     <script defer src="press_handler.js"></script>
 
@@ -1382,12 +1526,7 @@
     <script>
         document.addEventListener("DOMContentLoaded", function () {
             // AOS Init
-            AOS.init({
-                duration: 600,
-                easing: 'ease-in-out',
-                once: true,
-                mirror: false
-            });
+            if (typeof AOS !== "undefined") { if (typeof AOS !== "undefined") { if (typeof AOS !== "undefined") { if (typeof AOS !== "undefined") { AOS.init({ once: true }); } } } }
 
             // Mobile Nav Toggle
             const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
@@ -1506,7 +1645,7 @@
                             titleEn: "Meerut Conspiracy Case (1929)",
                             sub: "সাম্রাজ্যবাদ বিরোধী প্রচারের বৈশ্বিক মঞ্চ",
                             desc: "ব্রিটিশ শাসনকে উৎখাত করার ষড়যন্ত্রের অভিযোগে দেশী ও বিদেশী কমিউনিস্ট নেতাদের গ্রেফতার করা হয়। দীর্ঘ সাড়ে চার বছরের বিচারে কমিউনিস্টরা আদালত কক্ষকেই সাম্রাজ্যবাদ বিরোধী প্রচারের মূল রাজনৈতিক মঞ্চে পরিণত করেন। আইনস্টাইন, রোমা রোলাঁ ও আর জি ওয়েলস সহ বিশ্ববরেণ্য ব্যক্তিত্বরা এই বন্দীদের সমর্থনে এগিয়ে আসেন।",
-                            link: "booklets.html"
+                            link: "publications.html"
                         },
                         {
                             titleBn: "ভগৎ সিং ও সমাজতান্ত্রিক বৈপ্লবিক ধারা",
@@ -1582,8 +1721,8 @@
                     }
 
                     function animateHeroParticles() {
-                        // Pause rendering if scrolled way down to save resource
-                        if (window.scrollY > 900) {
+                        // Skip heavy canvas work when tab is hidden or hero is scrolled offscreen
+                        if (document.hidden || window.scrollY > 900) {
                             hAnimId = requestAnimationFrame(animateHeroParticles);
                             return;
                         }
@@ -2362,7 +2501,7 @@
                     sub: "কিউবান বিপ্লবের অমর নায়ক ও সমাজতান্ত্রিক আদর্শের বিশ্বপ্রতীক",
                     desc: "আর্জেন্টিনায় জন্ম নেওয়া বিশ্বখ্যাত মার্ক্সবাদী বিপ্লবী, চিকিৎসক, লেখক ও গেরিলা যুদ্ধের প্রধান রূপকার। কিউবান বিপ্লবের অন্যতম পুরোধা ব্যক্তিত্ব ও গেরিলা যুদ্ধের অন্যতম তাত্ত্বিক। শোষণের বিরুদ্ধে আন্তর্জাতিক সংহতি ও সমাজতান্ত্রিক লড়াইয়ের বিশ্বজনীন প্রতীক।",
                     img: "assets/images/rev-che.png",
-                    link: "international.html"
+                    link: "about.html"
                 },
                 {
                     id: "fidel",
@@ -2371,7 +2510,7 @@
                     sub: "কিউবার সমাজতান্ত্রিক বিপ্লবের অবিসংবাদিত রূপকার ও মহান রাষ্ট্রনায়ক",
                     desc: "কিউবার মহান সমাজতান্ত্রিক বিপ্লবী ও দীর্ঘকালের রাষ্ট্রপ্রধান। তাঁর নেতৃত্বে কিউবার কমিউনিস্ট বিপ্লব সফল হয় এবং মার্কিন সাম্রাজ্যবাদের বিরুদ্ধে তিনি আমৃত্যু প্রতিরোধ গড়ে তোলেন। শিক্ষা ও চিকিৎসায় কিউবার সমাজতান্ত্রিক মডেল আজ বিশ্বখ্যাত।",
                     img: "assets/images/rev-fidel.png",
-                    link: "international.html"
+                    link: "about.html"
                 },
                 {
                     id: "lenin",
@@ -2380,7 +2519,7 @@
                     sub: "রুশ সমাজতান্ত্রিক বলশেভিক বিপ্লবের মহানায়ক ও প্রবক্তা",
                     desc: "১৯১৭ সালের রুশ বলশেভিক বিপ্লবের মহানায়ক এবং সোভিয়েত ইউনিয়নের প্রতিষ্ঠাতা। তাঁর মার্ক্সবাদী তাত্ত্বিক রূপরেখা বিশ্বব্যাপী সমাজতান্ত্রিক আন্দোলনের ভিত্তি তৈরি করেছিল। তিনি শ্রমজীবী মানুষের সর্বহারা একনায়কতন্ত্রের ধারণাকে বাস্তবায়িত করেন।",
                     img: "assets/images/rev-lenin.png",
-                    link: "international.html"
+                    link: "about.html"
                 }
             ];
 
@@ -2584,41 +2723,42 @@
                     createBubble(i, shuffledIndices[i]);
                 }
 
-                // Dynamic physics mouse repulsion for bubbles
-                document.addEventListener('mousemove', (e) => {
-                    const mouseX = e.clientX;
-                    const mouseY = e.clientY;
-                    const slots = document.querySelectorAll('.rev-bubble-slot');
-                    
-                    slots.forEach(slot => {
-                        const bubble = slot.querySelector('.rev-bubble');
-                        if (!bubble || bubble.classList.contains('burst-pop')) return;
-                        
-                        const rect = bubble.getBoundingClientRect();
-                        const bx = rect.left + rect.width / 2;
-                        const by = rect.top + rect.height / 2;
-                        
-                        const dx = bx - mouseX;
-                        const dy = by - mouseY;
-                        const dist = Math.hypot(dx, dy);
-                        
-                        let tx = 0;
-                        let ty = 0;
-                        if (dist < 180) {
-                            const force = (180 - dist) / 180;
-                            const strength = 32; // push strength in px
-                            const angle = Math.atan2(dy, dx);
-                            tx = Math.cos(angle) * force * strength;
-                            ty = Math.sin(angle) * force * strength;
-                        }
-                        
-                        const isHovered = bubble.dataset.hovered === 'true';
-                        const scale = isHovered ? 1.15 : 1.0;
-                        
-                        bubble.style.transform = `translate(${tx}px, ${ty}px) scale(${scale})`;
-                        bubble.style.transition = 'transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1)';
-                    });
-                });
+                // Dynamic physics mouse repulsion for bubbles (desktop only, rAF-throttled)
+                if (window.matchMedia('(hover: hover) and (pointer: fine)').matches) {
+                    let bubbleRaf = false;
+                    let lastBX = -999, lastBY = -999;
+                    document.addEventListener('mousemove', (e) => {
+                        if (window.scrollY > 900) return;
+                        lastBX = e.clientX;
+                        lastBY = e.clientY;
+                        if (bubbleRaf) return;
+                        bubbleRaf = true;
+                        requestAnimationFrame(() => {
+                            const slots = document.querySelectorAll('.rev-bubble-slot');
+                            slots.forEach(slot => {
+                                const bubble = slot.querySelector('.rev-bubble');
+                                if (!bubble || bubble.classList.contains('burst-pop')) return;
+                                const rect = bubble.getBoundingClientRect();
+                                const bx = rect.left + rect.width / 2;
+                                const by = rect.top + rect.height / 2;
+                                const dx = bx - lastBX;
+                                const dy = by - lastBY;
+                                const dist = Math.hypot(dx, dy);
+                                let tx = 0, ty = 0;
+                                if (dist < 180) {
+                                    const force = (180 - dist) / 180;
+                                    const angle = Math.atan2(dy, dx);
+                                    tx = Math.cos(angle) * force * 32;
+                                    ty = Math.sin(angle) * force * 32;
+                                }
+                                const scale = bubble.dataset.hovered === 'true' ? 1.15 : 1.0;
+                                bubble.style.transform = `translate3d(${tx}px, ${ty}px, 0) scale(${scale})`;
+                                bubble.style.transition = 'transform 0.28s cubic-bezier(0.25, 0.8, 0.25, 1)';
+                            });
+                            bubbleRaf = false;
+                        });
+                    }, { passive: true });
+                }
 
                 const closeBtn = document.getElementById('closeRevInfo');
                 if (closeBtn) {
@@ -2643,7 +2783,7 @@
     <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js" integrity="sha384-Qgqc/HETq5lqJnRDqWnV1AZGw3pgMYNUVaqLLN1W/55XuWK94epwbCQrOvdoh1Zo" crossorigin="anonymous"></script>
     <script defer src="forms_handler.js"></script>
     <!-- Dynamic Commentary Fetcher -->
-    <script defer src="commentary_fetcher.js"></script>
+    <script defer src="commentary_fetcher.js?v=4"></script>
 
     <!-- Facebook Page Pop-up Modal -->
     <div id="fbPopup" class="fb-popup-overlay" style="display: none;">
@@ -2670,6 +2810,7 @@
             </div>
         </div>
     </div>
+    <script defer src="motion.js?v=25"></script>
 </body>
 
 </html>

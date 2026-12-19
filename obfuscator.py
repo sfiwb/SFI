@@ -5,8 +5,8 @@ import re
 import random
 import string
 
-# Paths
-WORKSPACE_DIR = r"c:\Users\rocks\OneDrive\Desktop\SFI"
+# Paths (resolved dynamically so it works on any machine & CI)
+WORKSPACE_DIR = os.path.dirname(os.path.abspath(__file__))
 BACKUP_DIR = os.path.join(WORKSPACE_DIR, "backup_original_code")
 
 # Files to exclude from obfuscation

@@ -43,20 +43,20 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Outfit:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700;800;900&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
     
 
     <!-- Vendor CSS Files (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" / integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" / integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
-    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" / integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
-    <link href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css" rel="stylesheet" / integrity="sha384-eKrJLy2KlZuvuza/yNmSyFUE2Qb5aehRlXikp6XUOxXVw5pOQBb5n1C0UOcCnAJb" crossorigin="anonymous">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" / integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+<link href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css" rel="stylesheet" integrity="sha384-eKrJLy2KlZuvuza/yNmSyFUE2Qb5aehRlXikp6XUOxXVw5pOQBb5n1C0UOcCnAJb" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous">
 
     <!-- Main Stylesheets -->
     <link href="style.css" rel="stylesheet" />
     <link href="home.css" rel="stylesheet" />
-    <style>
+    <link href="editorial.css?v=25" rel="stylesheet" />
+<style>
         .const-hero {
             background: linear-gradient(135deg, #0c0d10 0%, #1a0a0a 100%);
             padding: 100px 0 60px;
@@ -340,259 +340,774 @@
     </script>
 
     <div class="pointer-glow" id="pointerGlow"></div>
-    <div class="topbar py-1">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-8 topbar-left">
-                    <span class="small text-white opacity-75 d-none d-md-inline"><i class="bi bi-info-circle me-1"></i>
-                        ভারতের ছাত্র ফেডারেশন (পশ্চিমবঙ্গ রাজ্য কমিটি) অফিসিয়াল ওয়েবসাইট</span>
+    <!-- SFI WB — Floating Glassmorphic Pill Navbar (sficec.in-inspired) -->
+    <nav id="sfNav" class="sf-nav" aria-label="Primary Navigation">
+        <div class="sf-nav-bar">
+            <!-- Brand Lockup -->
+            <a href="index.html" class="sf-brand" aria-label="SFI West Bengal Home">
+                <span class="sf-brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="50,14 60,39 87,39 65,55 73,81 50,65 27,81 35,55 13,39 40,39" />
+                    </svg>
+                </span>
+                <span class="sf-brand-text">
+                    <span class="sf-brand-title">SFI WEST BENGAL</span>
+                    <span class="sf-brand-sub">Students' Federation of India</span>
+                </span>
+            </a>
+
+            <!-- Desktop Center Navigation Links + Sliding Pill Highlight -->
+            <ul class="sf-nav-links" role="menubar">
+                <span class="sf-nl-hl" aria-hidden="true"></span>
+                <li class="sf-nav-item" role="none">
+                    <button type="button" class="sf-nav-link" data-sf-mega="org" aria-expanded="false" aria-controls="sfMegaPanelOrg">
+                        সংগঠন <i class="bi bi-chevron-down sf-nav-caret" aria-hidden="true"></i>
+                    </button>
+                </li>
+                <li class="sf-nav-item" role="none">
+                    <a href="press.html" class="sf-nav-link" role="menuitem">প্রেস বিবৃতি</a>
+                </li>
+                <li class="sf-nav-item" role="none">
+                    <button type="button" class="sf-nav-link" data-sf-mega="media" aria-expanded="false" aria-controls="sfMegaPanelMedia">
+                        মিডিয়া ও দস্তাবেজ <i class="bi bi-chevron-down sf-nav-caret" aria-hidden="true"></i>
+                    </button>
+                </li>
+                <li class="sf-nav-item" role="none">
+                    <a href="admission-helpdesk.html" class="sf-nav-link" role="menuitem">হেল্পডেস্ক</a>
+                </li>
+                <li class="sf-nav-item" role="none">
+                    <a href="donate.html" class="sf-nav-link" role="menuitem">অনুদান</a>
+                </li>
+                <li class="sf-nav-item" role="none">
+                    <a href="contact.html" class="sf-nav-link" role="menuitem">যোগাযোগ</a>
+                </li>
+            </ul>
+
+            <!-- Right Actions -->
+            <div class="sf-nav-actions">
+                <a href="search.html" class="sf-icon-btn" aria-label="Search" title="Search">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                </a>
+                <button type="button" id="themeToggle" class="sf-icon-btn" data-sf-theme-toggle aria-label="Toggle Theme" title="থিম পরিবর্তন করুন">
+                    <i class="bi bi-sun-fill" id="themeIcon" aria-hidden="true"></i>
+                </button>
+                <a href="join.html" class="sf-join-btn sf-join-desktop">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> যোগ দিন
+                </a>
+                <button type="button" id="sfBurger" class="sf-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sfMobileMenu">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Expanding Desktop Mega-Menu Panel -->
+        <div class="sf-mega-wrap">
+            <div class="sf-mega-clip">
+                <div class="sf-mega-inner">
+                    <!-- Organization Panel -->
+                    <div class="sf-mega-panel" id="sfMegaPanelOrg" data-sf-panel="org">
+                        <a href="about.html" class="sf-mega-link">
+                            <span class="sf-mega-num">01</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">আমাদের কথা</span>
+                                <span class="sf-mega-desc">ইতিহাস, আদর্শ ও সংগ্রামের ধারা</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="state-committee.html" class="sf-mega-link">
+                            <span class="sf-mega-num">02</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">রাজ্য কমিটি</span>
+                                <span class="sf-mega-desc">সদস্যদের পূর্ণাঙ্গ তালিকা</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="martyrs.html" class="sf-mega-link">
+                            <span class="sf-mega-num">03</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">শহীদ স্মরণ</span>
+                                <span class="sf-mega-desc">ছাত্র আন্দোলনের অমর শহীদরা</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                    <!-- Media & Documents Panel -->
+                    <div class="sf-mega-panel" id="sfMegaPanelMedia" data-sf-panel="media">
+                        <a href="programme.html" class="sf-mega-link">
+                            <span class="sf-mega-num">01</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">সংগঠনের কর্মসূচি</span>
+                                <span class="sf-mega-desc">Programme &amp; Policy</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="constitution.html" class="sf-mega-link">
+                            <span class="sf-mega-num">02</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">সংগঠনের গঠনতন্ত্র</span>
+                                <span class="sf-mega-desc">SFI Constitution</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="publications.html" class="sf-mega-link">
+                            <span class="sf-mega-num">03</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">প্রকাশনা ও ভাষ্য</span>
+                                <span class="sf-mega-desc">প্রবন্ধ, পত্রিকা ও দলিল</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="gallery.html" class="sf-mega-link">
+                            <span class="sf-mega-num">04</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">ফটো গ্যালারি</span>
+                                <span class="sf-mega-desc">রাজপথের মুহূর্তসমূহ</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                    <!-- Featured Promo Card -->
+                    <a href="https://chhatrasangram.org/" target="_blank" rel="noopener" class="sf-mega-promo">
+                        <img src="assets/images/conference.webp" alt="Chhatra Sangram" loading="lazy" decoding="async">
+                        <div class="sf-mega-promo-body">
+                            <span class="sf-mega-promo-tag">Featured Journal</span>
+                            <p class="sf-mega-promo-title">ছাত্রসংগ্রাম পত্রিকা পড়ুন ↗</p>
+                        </div>
+                    </a>
                 </div>
-                <div class="col-12 col-md-4 topbar-right text-end">
-                    <div class="social-links d-inline-block">
-                        <a aria-label="Search" class="text-white opacity-75 hover-opacity-100 me-3"
-                            href="search.html"><i class="bi bi-search"></i></a>
-                        <a aria-label="Facebook" class="text-white opacity-75 hover-opacity-100 me-3"
-                            href="https://www.facebook.com/sfiwb/" target="_blank"><i
-                                class="bi bi-facebook"></i></a>
-                        <a aria-label="Twitter" class="text-white opacity-75 hover-opacity-100 me-3"
-                            href="https://x.com/sfi_westbengal" target="_blank"><i
-                                class="bi bi-twitter-x"></i></a>
-                        <a aria-label="Instagram" class="text-white opacity-75 hover-opacity-100 me-3"
-                            href="https://www.instagram.com/sfiwb/" target="_blank"><i
-                                class="bi bi-instagram"></i></a>
-                        <a aria-label="YouTube" class="text-white opacity-75 hover-opacity-100"
-                            href="https://www.youtube.com/@sfiwestbengal" target="_blank"><i
-                                class="bi bi-youtube"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Full-Screen Numbered Mobile & Tablet Overlay Menu -->
+    <div id="sfMobileMenu" class="sf-mmenu" aria-hidden="true" role="dialog" aria-label="Mobile Navigation">
+        <ul class="sf-mmenu-list">
+            <li class="sf-mmenu-item">
+                <button type="button" class="sf-mmenu-row sf-mmenu-toggle">
+                    <span class="sf-mmenu-num">01</span>
+                    <span>সংগঠন</span>
+                    <span class="sf-mmenu-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="sf-mmenu-sub">
+                    <div class="sf-mmenu-sub-inner">
+                        <a href="about.html">আমাদের কথা</a>
+                        <a href="state-committee.html">পশ্চিমবঙ্গ রাজ্য কমিটি</a>
+                        <a href="martyrs.html">শহীদ স্মরণ</a>
                     </div>
                 </div>
+            </li>
+            <li class="sf-mmenu-item">
+                <a href="press.html" class="sf-mmenu-row">
+                    <span class="sf-mmenu-num">02</span>
+                    <span>প্রেস বিবৃতি</span>
+                </a>
+            </li>
+            <li class="sf-mmenu-item">
+                <button type="button" class="sf-mmenu-row sf-mmenu-toggle">
+                    <span class="sf-mmenu-num">03</span>
+                    <span>মিডিয়া ও দস্তাবেজ</span>
+                    <span class="sf-mmenu-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="sf-mmenu-sub">
+                    <div class="sf-mmenu-sub-inner">
+                        <a href="programme.html">সংগঠনের কর্মসূচি</a>
+                        <a href="constitution.html">সংগঠনের গঠনতন্ত্র</a>
+                        <a href="publications.html">প্রকাশনা ও ভাষ্য</a>
+                        <a href="gallery.html">ফটো গ্যালারি</a>
+                    </div>
+                </div>
+            </li>
+            <li class="sf-mmenu-item">
+                <a href="admission-helpdesk.html" class="sf-mmenu-row">
+                    <span class="sf-mmenu-num">04</span>
+                    <span>ভর্তি হেল্পডেস্ক</span>
+                </a>
+            </li>
+            <li class="sf-mmenu-item">
+                <a href="donate.html" class="sf-mmenu-row">
+                    <span class="sf-mmenu-num">05</span>
+                    <span>অনুদান</span>
+                </a>
+            </li>
+            <li class="sf-mmenu-item">
+                <a href="contact.html" class="sf-mmenu-row">
+                    <span class="sf-mmenu-num">06</span>
+                    <span>যোগাযোগ</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sf-mmenu-foot">
+            <div class="sf-mmenu-cta-row">
+                <a href="join.html" class="sf-join-btn justify-content-center">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> যোগ দিন
+                </a>
+                <a href="https://chhatrasangram.org/" target="_blank" rel="noopener" class="sf-mmenu-outline-btn">
+                    ছাত্রসংগ্রাম ↗
+                </a>
+            </div>
+            <div class="sf-mmenu-socials">
+                <div class="sf-mmenu-social-icons">
+                    <a href="https://www.facebook.com/sfiwb/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://x.com/sfi_westbengal" target="_blank" rel="noopener" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+                    <a href="https://www.instagram.com/sfiwb/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.youtube.com/@sfiwestbengal" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                </div>
+                <span class="small" style="color: var(--sf-text-muted);">স্বাধীনতা • গণতন্ত্র • সমাজতন্ত্র</span>
             </div>
         </div>
     </div>
-    <header class="header d-flex align-items-center fixed-top" id="header">
-        <div class="container position-relative align-items-center justify-content-between">
-            <div class="row w-100 align-items-center">
-                <!-- Logo Image Toggler -->
-                <div class="col-10 col-xl-4">
-                    <a class="logo d-flex align-items-center me-auto" href="index.html">
-                        <img id="siteLogoImg" width="415" height="52" alt="SFI WB State Committee Logo" class="img-fluid logo-img" 
-                            src="assets/SFI-WB-WEB-LOGO-DARK.webp" />
-                    </a>
-                </div>
-                <!-- Navigation menu (Cleaned, simplified, and inline theme toggler) -->
-                <div class="col-2 col-xl-8 text-end p-0">
-                    <nav id="navmenu" class="navmenu" lang="bn">
-                        <ul>
-                            <li class="dropdown"><a href="about.html">সংগঠন <i
-                                        class="bi bi-chevron-down toggle-dropdown"></i></a>
-                                <ul>
-                                    <li><a href="about.html">আমাদের কথা</a></li>
-                                    <li><a href="state-secretariat.html">রাজ্য সম্পাদকমণ্ডলী</a></li>
-                                    <li><a href="state-committee.html">পশ্চিমবঙ্গ রাজ্য কমিটি সদস্যদের তালিকা</a></li>
-                                    <li class="dropdown"><a href="#">ডকুমেন্টস <i
-                                                class="bi bi-chevron-down toggle-dropdown"></i></a>
-                                        <ul>
-                                            <li><a href="programme.html">সংগঠনের কর্মসূচি</a></li>
-                                            <li><a href="constitution.html">সংগঠনের গঠনতন্ত্র</a></li>
-                                            <li><a href="booklets.html">সংগঠনের পুস্তিকা</a></li>
-                                        </ul>
-                                    </li>
-                                    <li><a href="gallery.html">ফটো গ্যালারি</a></li>
-                                    <li><a href="links.html">প্রাসঙ্গিক লিংক</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="press.html">প্রেস বিবৃতি</a></li>
-                            <li class="dropdown"><a href="#">সোশ্যাল স্ট্রীম <i
-                                        class="bi bi-chevron-down toggle-dropdown"></i></a>
-                                <ul>
-                                    <li><a href="https://www.youtube.com/@sfiwestbengal" target="_blank">ইউটিউব
-                                            চ্যানেল</a></li>
-                                    <li><a href="https://www.facebook.com/sfiwb/" target="_blank">ফেসবুক
-                                            পেজ</a></li>
-                                    <li><a href="https://x.com/sfi_westbengal" target="_blank">এক্স (টুইটার)
-                                            হ্যান্ডেল</a></li>
-                                    <li><a href="https://www.instagram.com/sfiwb/" target="_blank">ইনস্টাগ্রাম
-                                            অ্যাকাউন্ট</a></li>
-                                </ul>
-                            </li>
-                            
-                            <li><a href="donate.html">অনুদান</a></li>
-                            <li><a href="contact.html">যোগাযোগ</a></li>
-                            <li><a href="https://chhatrasangram.org/" target="_blank" class="nav-highlight-cs">ছাত্রসংগ্রাম</a></li>
-                            <li><a href="admission-helpdesk.html" class="nav-highlight-helpdesk">ভর্তি হেল্পডেস্ক</a></li>
 
-                            <!-- Inline Theme Switcher inside the menu -->
-                            <li>
-                                <a href="#" id="themeToggle" class="nav-theme-toggle" aria-label="Toggle Theme">
-                                    <i class="fas fa-sun text-warning" id="themeIcon"></i>
-                                    <span class="theme-toggle-label d-xl-none" id="themeLabel">থিম পরিবর্তন করুন</span>
-                                </a>
-                            </li>
-                                                    <!-- Mobile Menu Footer (Social links & credits) -->
-                            <li class="mobile-menu-footer d-xl-none text-center mt-4 pt-4 border-top border-secondary border-opacity-25">
-                                <div class="mobile-social-links mb-3">
-                                    <a href="https://www.facebook.com/sfiwb/" target="_blank" class="mobile-social-icon facebook"><i class="bi bi-facebook"></i></a>
-                                    <a href="https://x.com/sfi_westbengal" target="_blank" class="mobile-social-icon twitter"><i class="bi bi-twitter-x"></i></a>
-                                    <a href="https://www.instagram.com/sfiwb/" target="_blank" class="mobile-social-icon instagram"><i class="bi bi-instagram"></i></a>
-                                    <a href="https://www.youtube.com/@sfiwestbengal" target="_blank" class="mobile-social-icon youtube"><i class="bi bi-youtube"></i></a>
-                                </div>
-                                <div class="mobile-credits small text-muted">
-                                    Made with ❤️ by <br>
-                                    <a href="https://sdepabitra.me" target="_blank" class="text-danger hover-underline fw-bold">Pabitra Banerjee</a> &amp; 
-                                    <a href="https://mbwebbers.dev" target="_blank" class="text-danger hover-underline fw-bold">MB WEBBER'S</a>
-                                </div>
-                            </li>
-                        </ul>
-                        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-                    </nav>
-                </div>
-            </div>
-        </div>
-    </header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <!-- Particle Canvas -->
     <!-- Theme Toggle Floating -->
     <!-- Header / Navbar -->
-    <main>
-        <section class="const-hero">
+            <main>
+        <section class="sf-doc-hero">
             <div class="container">
-                <h1>📋 এসএফআইয়ের গঠনতন্ত্র</h1>
-                <p>ভারতের ছাত্র ফেডারেশনের সাংগঠনিক কাঠামো ও নিয়মাবলী</p>
-            </div>
-        </section>
-        <section class="const-section">
-            <div class="container">
-                <div class="const-intro">
-                    <p>এসএফআইয়ের গঠনতন্ত্র সংগঠনের গণতান্ত্রিক কেন্দ্রিকতার নীতির উপর ভিত্তি করে প্রণীত। নিম্নলিখিত
-                        অধ্যায়সমূহে সদস্যপদ, কমিটি গঠন এবং সাংগঠনিক কার্যপ্রণালীর বিস্তারিত বিবরণ দেওয়া হয়েছে।</p>
-                </div>
-                <div class="accordion" id="constitution-accordion">
-                    <!-- Chapter 1 -->
-                    <div class="accordion-item open">
-                        <div class="accordion-header" onclick="toggleAccordion(this)">
-                            <div class="accordion-title">
-                                <div class="accordion-num">১</div>
-                                <h3>সদস্যপদ শর্তাবলী</h3>
-                            </div>
-                            <span class="accordion-arrow">▼</span>
+                <div class="sf-doc-hero-inner">
+                    <div class="sf-doc-eyebrow">কর্মসূচি ও গঠনতন্ত্র · দ্বিতীয় অংশ</div>
+                    <h1 class="sf-doc-h1">
+                        এসএফআইয়ের
+                        <span class="sf-red-accent">গঠনতন্ত্র</span>
+                    </h1>
+                    <p class="sf-doc-lead">
+                        যে নিয়মাবলীর ভিত্তিতে আমরা সংগঠিত হই। ১৯৭০ সালে তিরুবনন্তপুরমে গৃহীত, এবং ২০২২ সালে হায়দ্রাবাদ সর্বভারতীয় সম্মেলনে সর্বশেষ সংশোধিত ও হালনাগাদ।
+                    </p>
+                    <div class="sf-doc-actions">
+                        <a href="#constitution-reader" class="sf-btn-primary">
+                            <i class="bi bi-book-half"></i> পড়া শুরু করুন
+                        </a>
+                        <a href="assets/constitution.pdf" download class="sf-doc-btn-outline">
+                            <i class="bi bi-file-earmark-arrow-down text-danger"></i> গঠনতন্ত্র পিডিএফ ডাউনলোড
+                        </a>
+                        <a href="programme.html" class="sf-doc-btn-outline">
+                            <i class="bi bi-journal-text text-danger"></i> ← প্রথম অংশ: কর্মসূচি
+                        </a>
+                    </div>
+                    <div class="sf-doc-stats">
+                        <div>
+                            <span class="sf-doc-stat-label">অধ্যায়</span>
+                            <span class="sf-doc-stat-val">১০</span>
                         </div>
-                        <div class="accordion-body">
-                            <div class="accordion-content">
-                                <p>এসএফআইয়ের সদস্যপদ লাভের জন্য নিম্নলিখিত শর্তাবলী পালন করতে হবে:</p>
-                                <ul>
-                                    <li>বয়স ন্যূনতম ১৪ বছর এবং সর্বোচ্চ ২৮ বছর হতে হবে</li>
-                                    <li>যেকোনো স্বীকৃত শিক্ষা প্রতিষ্ঠানের নিয়মিত ছাত্র বা গবেষক হতে হবে</li>
-                                    <li>এসএফআইয়ের কর্মসূচি ও গঠনতন্ত্র মেনে চলার অঙ্গীকার করতে হবে</li>
-                                    <li>মাসিক চাঁদা নিয়মিত পরিশোধ করতে হবে</li>
-                                    <li>কোনো সাম্প্রদায়িক বা বিভাজনকারী সংগঠনের সদস্য থাকা চলবে না</li>
-                                    <li>শাখা কমিটির সুপারিশ ও জেলা কমিটির অনুমোদন আবশ্যক</li>
-                                </ul>
-                            </div>
+                        <div>
+                            <span class="sf-doc-stat-label">অধ্যায়ের ক্রম</span>
+                            <span class="sf-doc-stat-val">০৪–১৩</span>
+                        </div>
+                        <div>
+                            <span class="sf-doc-stat-label">পাঠের সময়</span>
+                            <span class="sf-doc-stat-val">১৮ মিনিট</span>
                         </div>
                     </div>
-                    <!-- Chapter 2 -->
-                    <div class="accordion-item">
-                        <div class="accordion-header" onclick="toggleAccordion(this)">
-                            <div class="accordion-title">
-                                <div class="accordion-num">২</div>
-                                <h3>কেন্দ্রীয় কমিটি</h3>
-                            </div>
-                            <span class="accordion-arrow">▼</span>
-                        </div>
-                        <div class="accordion-body">
-                            <div class="accordion-content">
-                                <p>কেন্দ্রীয় কমিটি সর্বভারতীয় সম্মেলনে নির্বাচিত প্রতিনিধিদের নিয়ে গঠিত:</p>
-                                <ul>
-                                    <li>প্রতি তিন বছর অন্তর সর্বভারতীয় সম্মেলনে কেন্দ্রীয় কমিটি নির্বাচিত হয়</li>
-                                    <li>কেন্দ্রীয় কমিটি সাধারণ সম্পাদক, সভাপতি ও কোষাধ্যক্ষ নির্বাচন করে</li>
-                                    <li>কেন্দ্রীয় কমিটি জাতীয় নীতি ও কর্মসূচি নির্ধারণ করে</li>
-                                    <li>বছরে অন্তত দুইবার কেন্দ্রীয় কমিটির পূর্ণ অধিবেশন অনুষ্ঠিত হয়</li>
-                                    <li>কেন্দ্রীয় কমিটির কোরাম মোট সদস্যের দুই-তৃতীয়াংশ</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Chapter 3 -->
-                    <div class="accordion-item">
-                        <div class="accordion-header" onclick="toggleAccordion(this)">
-                            <div class="accordion-title">
-                                <div class="accordion-num">৩</div>
-                                <h3>রাজ্য কমিটি</h3>
-                            </div>
-                            <span class="accordion-arrow">▼</span>
-                        </div>
-                        <div class="accordion-body">
-                            <div class="accordion-content">
-                                <p>পশ্চিমবঙ্গ রাজ্য কমিটি রাজ্য সম্মেলনে নির্বাচিত প্রতিনিধিদের নিয়ে গঠিত:</p>
-                                <ul>
-                                    <li>প্রতি দুই বছর অন্তর রাজ্য সম্মেলনে রাজ্য কমিটি গঠিত হয়</li>
-                                    <li>রাজ্য কমিটি রাজ্য সম্পাদক, সভাপতি ও অন্যান্য পদাধিকারী নির্বাচন করে</li>
-                                    <li>জেলা কমিটিগুলির তত্ত্বাবধান ও নির্দেশনা প্রদান করে</li>
-                                    <li>রাজ্য পর্যায়ের আন্দোলন কর্মসূচি নির্ধারণ করে</li>
-                                    <li>কেন্দ্রীয় কমিটির নির্দেশ বাস্তবায়ন নিশ্চিত করে</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Chapter 4 -->
-                    <div class="accordion-item">
-                        <div class="accordion-header" onclick="toggleAccordion(this)">
-                            <div class="accordion-title">
-                                <div class="accordion-num">৪</div>
-                                <h3>জেলা সমিতি</h3>
-                            </div>
-                            <span class="accordion-arrow">▼</span>
-                        </div>
-                        <div class="accordion-body">
-                            <div class="accordion-content">
-                                <p>জেলা সমিতি রাজ্য কমিটি ও স্থানীয় শাখার মধ্যে সংযোগকারী স্তর হিসেবে কাজ করে:</p>
-                                <ul>
-                                    <li>জেলার সকল শাখা ও স্থানীয় কমিটির প্রতিনিধিদের নিয়ে জেলা সমিতি গঠিত</li>
-                                    <li>প্রতি বছর জেলা সম্মেলনে জেলা কমিটি নির্বাচিত হয়</li>
-                                    <li>জেলা পর্যায়ের ছাত্র আন্দোলন সমন্বয় করে</li>
-                                    <li>নতুন শাখা গঠন ও সদস্য সংগ্রহে সহায়তা করে</li>
-                                    <li>জেলার বিভিন্ন শিক্ষা প্রতিষ্ঠানে সাংগঠনিক কার্যক্রম পরিচালনা করে</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                    <!-- Chapter 5 -->
-                    <div class="accordion-item">
-                        <div class="accordion-header" onclick="toggleAccordion(this)">
-                            <div class="accordion-title">
-                                <div class="accordion-num">৫</div>
-                                <h3>শাখা কমিটি</h3>
-                            </div>
-                            <span class="accordion-arrow">▼</span>
-                        </div>
-                        <div class="accordion-body">
-                            <div class="accordion-content">
-                                <p>শাখা কমিটি হলো এসএফআইয়ের সর্বনিম্ন ও মূল সাংগঠনিক একক:</p>
-                                <ul>
-                                    <li>ন্যূনতম ৫ জন সদস্য নিয়ে একটি শাখা গঠন করা যায়</li>
-                                    <li>শাখা কমিটি সভাপতি, সম্পাদক ও কোষাধ্যক্ষ নির্বাচন করে</li>
-                                    <li>প্রতি মাসে অন্তত একটি সাধারণ সভা আয়োজন বাধ্যতামূলক</li>
-                                    <li>সদস্যদের রাজনৈতিক শিক্ষা, পাঠচক্র ও সাংস্কৃতিক অনুষ্ঠান পরিচালনা করে</li>
-                                    <li>জেলা কমিটির কাছে মাসিক রিপোর্ট পেশ করতে হবে</li>
-                                    <li>শাখার সকল সিদ্ধান্ত গণতান্ত্রিক প্রক্রিয়ায় ভোটের মাধ্যমে গৃহীত হয়</li>
-                                </ul>
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="download-banner">
-                    <h3>📄 সম্পূর্ণ গঠনতন্ত্র পড়ুন</h3>
-                    <p>এসএফআইয়ের পূর্ণাঙ্গ গঠনতন্ত্র পিডিএফ আকারে ডাউনলোড করুন।</p>
-                    <a class="btn-download" download="" href="assets/docs/sfi-constitution.pdf">
-                        <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                            stroke-width="2" viewbox="0 0 24 24">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" x2="12" y1="15" y2="3"></line>
-                        </svg>
-                        গঠনতন্ত্র পিডিএফ ডাউনলোড করুন
-                    </a>
                 </div>
             </div>
         </section>
+
+        <section id="constitution-reader" class="sf-reader-section">
+            <div class="container">
+                <div class="sf-reader-layout">
+                    <aside class="sf-chapter-aside" aria-label="Constitution Chapters">
+                        <span class="sf-aside-label">দ্বিতীয় অংশ · গঠনতন্ত্র</span>
+                        <nav class="sf-aside-nav">
+                            <a href="#chap-04" class="sf-aside-link"><span class="sf-aside-num">০৪</span><span>নাম ও লক্ষ্য</span></a>
+                            <a href="#chap-05" class="sf-aside-link"><span class="sf-aside-num">০৫</span><span>পতাকা</span></a>
+                            <a href="#chap-06" class="sf-aside-link"><span class="sf-aside-num">০৬</span><span>অনুমোদন</span></a>
+                            <a href="#chap-07" class="sf-aside-link"><span class="sf-aside-num">০৭</span><span>সদস্যপদ, অধিকার ও কর্তব্য</span></a>
+                            <a href="#chap-08" class="sf-aside-link"><span class="sf-aside-num">০৮</span><span>শৃঙ্খলাভঙ্গের ব্যবস্থা</span></a>
+                            <a href="#chap-09" class="sf-aside-link"><span class="sf-aside-num">০৯</span><span>সংগঠনের কাঠামো</span></a>
+                            <a href="#chap-10" class="sf-aside-link"><span class="sf-aside-num">১০</span><span>কার্যনির্বাহী কমিটি</span></a>
+                            <a href="#chap-11" class="sf-aside-link"><span class="sf-aside-num">১১</span><span>সম্পাদকমণ্ডলী</span></a>
+                            <a href="#chap-12" class="sf-aside-link"><span class="sf-aside-num">১২</span><span>গঠনতন্ত্রের পরিবর্তন</span></a>
+                            <a href="#chap-13" class="sf-aside-link"><span class="sf-aside-num">১৩</span><span>অধীনস্থ নিয়মাবলী</span></a>
+                        </nav>
+                        <div class="sf-aside-divider"></div>
+                        <span class="sf-aside-label">অন্যান্য অংশ ও দলিল</span>
+                        <nav class="sf-aside-nav">
+                            <a href="#doc-reader" class="sf-aside-link">
+                                <span class="sf-aside-num"><i class="bi bi-file-earmark-pdf"></i></span>
+                                <span>মূল পিডিএফ দেখুন</span>
+                            </a>
+                            <a href="programme.html" class="sf-aside-link">
+                                <span class="sf-aside-num">০১–০৩</span>
+                                <span>← প্রথম অংশ: কর্মসূচি</span>
+                            </a>
+                        </nav>
+                    </aside>
+
+                    <div class="sf-article-stream">
+                        <article class="sf-chapter-block" id="chap-04">
+                            <div class="sf-chapter-head">
+                                <span class="sf-chapter-big-num">০৪</span>
+                                <h2 class="sf-chapter-title">নাম ও লক্ষ্য</h2>
+                                <div class="sf-chapter-submeta">অধ্যায় ৪ / ১৩ · ১১টি ধারা · ৩ মিনিট পাঠ</div>
+                            </div>
+                            <div class="sf-clauses">
+                                <div class="sf-clause-row" id="c4-1">
+                                    <a href="#c4-1" class="sf-clause-num">৪.০</a>
+                                    <p class="sf-clause-text">এই সংগঠনের নাম হবে স্টুডেন্টস ফেডারেশন অফ ইন্ডিয়া (ভারতের ছাত্র ফেডারেশন — এসএফআই)।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c4-2">
+                                    <a href="#c4-2" class="sf-clause-num">৪.১</a>
+                                    <p class="sf-clause-text">ছাত্রসমাজের উন্নতি ও কল্যাণের লক্ষ্যে একটি শক্তিশালী ও সুসংহত ছাত্র আন্দোলন গড়ে তুলতে দেশের বিদ্যালয়, মহাবিদ্যালয়, বিশ্ববিদ্যালয় ও অন্যান্য শিক্ষাপ্রতিষ্ঠানের ছাত্রছাত্রীদের এবং বিদেশে অধ্যয়নরত ভারতীয় ছাত্রছাত্রীদের নিজের পতাকাতলে সংগঠিত করা।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c4-3">
+                                    <a href="#c4-3" class="sf-clause-num">৪.২</a>
+                                    <p class="sf-clause-text">ঔপনিবেশিকতার অভিশপ্ত উত্তরাধিকারের অবসান ঘটানো এবং আমাদের জনগণের জন্য একটি সমৃদ্ধ ও প্রগতিশীল ভবিষ্যৎ সুনিশ্চিত করতে আমাদের দেশে একটি স্বাধীন, গণতান্ত্রিক ও সমাজতান্ত্রিক সমাজ গড়ে তোলার সংগ্রামে সক্রিয় আগ্রহ ও ভূমিকা গ্রহণ করা।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c4-4">
+                                    <a href="#c4-4" class="sf-clause-num">৪.৩</a>
+                                    <p class="sf-clause-text">ব্যাপক ভূমি সংস্কার বাস্তবায়ন, আন্তর্জাতিক লগ্নী পুঁজি এবং দেশীয় একচেটিয়া পুঁজিবাদের নাগপাশ থেকে মুক্তির মাধ্যমে সবার জন্য শিক্ষা ও কাজ সুনিশ্চিত করে একটি গণতান্ত্রিক, বিজ্ঞানসম্মত ও প্রগতিশীল শিক্ষাব্যবস্থা প্রতিষ্ঠা করা।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c4-5">
+                                    <a href="#c4-5" class="sf-clause-num">৪.৪</a>
+                                    <p class="sf-clause-text">তাৎক্ষণিক দাবি ও লক্ষ্য অর্জনের জন্য শ্রমিক, কৃষক ও অন্যান্য প্রগতিশীল শক্তির বৃহত্তর গণতান্ত্রিক আন্দোলনের সংগ্রামে ছাত্রসমাজকে সংগঠিত করা এবং তাদের সহযোগিতা ও সমর্থন কামনা করা।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c4-6">
+                                    <a href="#c4-6" class="sf-clause-num">৪.৫</a>
+                                    <p class="sf-clause-text">ছাত্রসমাজের গণতান্ত্রিক অধিকার অর্জন করা—গণতান্ত্রিক ও স্বাধীন মতপ্রকাশ এবং আচরণের অধিকার; ছাত্র সংসদ ও সংগঠন গড়ার অধিকার এবং সমবেত হওয়ার অধিকার; সকল শিক্ষাপ্রতিষ্ঠানের পরিচালনায় এবং ছাত্রজীবনের শিক্ষামূলক ও অন্যান্য সমস্ত বিষয়ের সাথে যুক্ত সংস্থাসমূহে অংশগ্রহণের অধিকার।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c4-7">
+                                    <a href="#c4-7" class="sf-clause-num">৪.৬</a>
+                                    <p class="sf-clause-text">মাধ্যমিক স্তর পর্যন্ত অবৈতনিক, সর্বজনীন ও বাধ্যতামূলক শিক্ষা এবং উচ্চমাধ্যমিক (+২) স্তর পর্যন্ত সমস্ত বিদ্যালয়ের ফি বিলোপের জন্য এবং সকল শিক্ষার্থীর নাগালের মধ্যে পর্যাপ্ত ও পরিপূর্ণ শিক্ষাসুবিধা, হোস্টেল, বৃত্তি, খেলাধুলা এবং সাংস্কৃতিক ও সামাজিক কার্যক্রমের দাবিতে কাজ করা। প্রাথমিক স্তর পর্যন্ত শিক্ষা যাতে মাতৃভাষায় প্রদান করা হয় তা সুনিশ্চিত করা।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c4-8">
+                                    <a href="#c4-8" class="sf-clause-num">৪.৭</a>
+                                    <p class="sf-clause-text">শিক্ষা সমাপ্তির পর কর্মসংস্থানের নিশ্চয়তা অথবা কর্মসংস্থান না হওয়া পর্যন্ত বেকার ভাতার দাবিতে সংগ্রাম করা এবং কাজের অধিকারকে সাংবিধানিকভাবে স্বীকৃত মৌলিক অধিকার হিসেবে প্রতিষ্ঠার জন্য লড়াই করা।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c4-9">
+                                    <a href="#c4-9" class="sf-clause-num">৪.৮</a>
+                                    <p class="sf-clause-text">ধর্ম, বর্ণ, ভাষা, জাতি, অঞ্চল বা লিঙ্গভিত্তিক যেকোনো ধরনের নিপীড়ন বা বৈষম্যের প্রতিটি প্রকাশের বিরুদ্ধে লড়াই করা এবং ধর্মনিরপেক্ষতা, সাম্প্রদায়িক সম্প্রীতি, সৌহার্দ্য ও সকলের সমতার জন্য কাজ করা।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c4-10">
+                                    <a href="#c4-10" class="sf-clause-num">৪.৯</a>
+                                    <p class="sf-clause-text">মুক্তি, জাতীয় স্বাধীনতা ও সমাজতন্ত্রের জন্য সংগ্রামরত বিশ্বের সকল প্রগতিশীল শক্তির প্রতি উষ্ণ সংহতি জ্ঞাপন করা।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c4-11">
+                                    <a href="#c4-11" class="sf-clause-num">৪.১০</a>
+                                    <p class="sf-clause-text">ধর্মনিরপেক্ষতা, গণতন্ত্র ও সমাজতন্ত্রের জন্য কাজ করতে প্রতিশ্রুতিবদ্ধ অন্যান্য সকল ছাত্র সংগঠনের সাথে ভ্রাতৃত্বপূর্ণ ও বন্ধুত্বপূর্ণ সম্পর্ক গড়ে তোলা এবং ছাত্রসমাজের গণতান্ত্রিক অধিকার—স্বাধীন মতপ্রকাশ ও আচরণের অধিকার, ছাত্র সংসদ ও সংগঠন গড়া এবং সমবেত হওয়ার অধিকার ও শিক্ষাপ্রতিষ্ঠানের পরিচালনায় অংশগ্রহণের অধিকার—অর্জনের লক্ষ্যে সুনির্দিষ্ট ইস্যু ও দাবির ভিত্তিতে অন্যান্য ছাত্র সংগঠনের সাথে ঐক্যবদ্ধ কর্মসূচি গ্রহণ করা।</p>
+                                </div>
+                            </div>
+                            <div class="sf-chapter-star" aria-hidden="true">★</div>
+                        </article>
+
+                        <article class="sf-chapter-block" id="chap-05">
+                            <div class="sf-chapter-head">
+                                <span class="sf-chapter-big-num">০৫</span>
+                                <h2 class="sf-chapter-title">পতাকা</h2>
+                                <div class="sf-chapter-submeta">অধ্যায় ৫ / ১৩ · ১টি ধারা · ১ মিনিট পাঠ</div>
+                            </div>
+                            <div class="sf-clauses">
+                                <div class="sf-clause-row" id="c5-1">
+                                    <a href="#c5-1" class="sf-clause-num">৫.১</a>
+                                    <div>
+                                        <p class="sf-clause-text">সাদা জমিনের উপরের বাম কোণে একটি লাল পাঁচ কোণা তারা এবং তার নিচে একটার পর একটা লাল রঙে লেখা থাকবে “স্বাধীনতা, গণতন্ত্র ও সমাজতন্ত্র” (Independence, Democracy and Socialism); পতাকার দৈর্ঘ্য ও প্রস্থের অনুপাত হবে ৩:২।</p>
+                                        <div class="sf-flag-showcase" aria-label="SFI Flag 3:2 diagram">
+                                            <div class="sf-flag-3x2">
+                                                <svg class="sf-flag-star-tl" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                                                    <polygon points="50,8 61,38 94,38 67,57 78,88 50,69 22,88 33,57 6,38 39,38" fill="#d91c18" />
+                                                </svg>
+                                                <div class="sf-flag-words">
+                                                    স্বাধীনতা<br>গণতন্ত্র<br>সমাজতন্ত্র
+                                                </div>
+                                            </div>
+                                            <small class="d-block mt-2" style="color: var(--sf-text-muted);">গঠনতন্ত্রে বর্ণিত পতাকার নকশা অনুযায়ী অঙ্কিত · অনুপাত ৩:২</small>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <div class="sf-chapter-star" aria-hidden="true">★</div>
+                        </article>
+
+                        <article class="sf-chapter-block" id="chap-06">
+                            <div class="sf-chapter-head">
+                                <span class="sf-chapter-big-num">০৬</span>
+                                <h2 class="sf-chapter-title">ছাত্র সংগঠন, সদস্য ও ইউনিটের অনুমোদন</h2>
+                                <div class="sf-chapter-submeta">অধ্যায় ৬ / ১৩ · ২টি ধারা · ২ মিনিট পাঠ</div>
+                            </div>
+                            <div class="sf-clauses">
+                                <div class="sf-clause-row" id="c6-1">
+                                    <a href="#c6-1" class="sf-clause-num">৬.১</a>
+                                    <p class="sf-clause-text">ভারতের ছাত্র ফেডারেশন (এসএফআই) ভারতের কোনো রাজ্য বা রাজ্যের কোনো নির্দিষ্ট এলাকা কিংবা কোনো শিক্ষাপ্রতিষ্ঠানভিত্তিক যেকোনো ছাত্র সংগঠনকে অনুমোদন দিতে পারবে, যদি উক্ত সংগঠন এসএফআই-এর কর্মসূচি গ্রহণ করে, এসএফআই-এর গঠনতন্ত্র মেনে চলতে সম্মত হয় এবং এসএফআই-এর কেন্দ্রীয় কার্যনির্বাহী কমিটি (সিইসি) কর্তৃক নির্ধারিত ন্যূনতম সংখ্যক ছাত্র সদস্যপদ তাদের নথিভুক্ত থাকে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c6-2">
+                                    <a href="#c6-2" class="sf-clause-num">৬.২</a>
+                                    <p class="sf-clause-text">এসএফআই-এর অনুমোদন পেতে আগ্রহী প্রতিটি ইউনিটকে বিদ্যালয়ের ছাত্রছাত্রীদের ক্ষেত্রে প্রতি শিক্ষাবর্ষে ১ টাকা, অন্যান্য শিক্ষাপ্রতিষ্ঠানের ছাত্রছাত্রীদের ক্ষেত্রে প্রতি শিক্ষাবর্ষে ২ টাকা এবং বিদেশে অধ্যয়নরত ভারতীয় ছাত্রছাত্রীদের ক্ষেত্রে ২ একক (unit) সদস্যপদ ফি হিসেবে সংগ্রহ করতে হবে এবং প্রতিটি নথিভুক্ত সদস্যের সদস্যপদ ফি-এর ২০ শতাংশ অনুমোদন ফি হিসেবে এসএফআই-এর কেন্দ্রীয় কার্যনির্বাহী কমিটিকে প্রদান করতে হবে। প্রতিটি সদস্যের অনুমোদন ফি ছাড়াও সংগঠনের প্রতিটি ইউনিট এবং অনুমোদিত সংগঠনকে নিবন্ধন ফি হিসেবে প্রতি বছর ১০ টাকা এবং বিদেশি ইউনিট ও অনুমোদিত সংগঠনকে ১০ একক (unit) এসএফআই-এর কেন্দ্রীয় কার্যনির্বাহী কমিটিকে প্রদান করতে হবে।</p>
+                                </div>
+                            </div>
+                            <div class="sf-chapter-star" aria-hidden="true">★</div>
+                        </article>
+
+                        <article class="sf-chapter-block" id="chap-07">
+                            <div class="sf-chapter-head">
+                                <span class="sf-chapter-big-num">০৭</span>
+                                <h2 class="sf-chapter-title">সদস্যপদ, সদস্যদের অধিকার ও কর্তব্য</h2>
+                                <div class="sf-chapter-submeta">অধ্যায় ৭ / ১৩ · ৫টি ধারা · ২ মিনিট পাঠ</div>
+                            </div>
+                            <div class="sf-clauses">
+                                <div class="sf-clause-row" id="c7-1">
+                                    <a href="#c7-1" class="sf-clause-num">৭.১</a>
+                                    <p class="sf-clause-text">লিঙ্গ, বর্ণ, ধর্ম, ভাষা, জাতি, অঞ্চল ও মতামত নির্বিশেষে ১২ বছরের বেশি বয়সী অথবা ষষ্ঠ শ্রেণি ও তার ঊর্ধ্বে অধ্যয়নরত যেকোনো শিক্ষার্থী (যেটি আগে ঘটবে), যিনি এসএফআই-এর লক্ষ্যসমূহ মেনে নেন এবং নির্ধারিত বার্ষিক সদস্যপদ ফি প্রদান করেন, তিনি সদস্য হওয়ার যোগ্য। ভারতের সকল শিক্ষাপ্রতিষ্ঠানের শিক্ষার্থীদের ২ টাকা এবং বিদেশে অধ্যয়নরত ভারতীয় শিক্ষার্থীদের ২ একক প্রদান করতে হবে। সদস্যপদ কেবল একটি শিক্ষাবর্ষের জন্যই বৈধ থাকবে। সদস্যপদ ফি-এর এই পার্থক্য কোনোভাবেই সদস্যদের অধিকার ও কর্তব্যের পার্থক্য বোঝাবে না। শিক্ষাজীবন সমাপ্তির পরও এসএফআই-এর যেকোনো সদস্য আরও দুই বছর পর্যন্ত নিজেকে সদস্য হিসেবে নথিভুক্ত করতে পারবেন। এমনকি এই সময়কালের পরও সম্মেলন উক্ত প্রাক্তন শিক্ষার্থীদের কার্যনির্বাহী কমিটিতে বা উক্ত কমিটির পদাধিকারী হিসেবে নির্বাচিত করতে পারবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c7-2">
+                                    <a href="#c7-2" class="sf-clause-num">৭.২</a>
+                                    <p class="sf-clause-text">প্রতিটি সদস্যের নির্বাচিত করার ও নির্বাচিত হওয়ার এবং এসএফআই-এর কার্যনির্বাহী কমিটির সামনে নিজের মতামত পেশ করার অধিকার থাকবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c7-3">
+                                    <a href="#c7-3" class="sf-clause-num">৭.৩</a>
+                                    <p class="sf-clause-text">একজন সদস্যের পদত্যাগ করার অধিকার থাকবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c7-4">
+                                    <a href="#c7-4" class="sf-clause-num">৭.৪</a>
+                                    <p class="sf-clause-text">সাধারণ সম্মেলনের মাধ্যমে গৃহীত কর্মসূচি বাস্তবায়নের দায়িত্ব সকল সদস্যের থাকবে এবং এসএফআই-এর সেই লক্ষ্য ও কার্যক্রম প্রচার করার অধিকারও তাদের থাকবে। প্রতিটি সদস্যের নিয়মিত এসএফআই-এর মুখপত্র পাঠ করা উচিত এবং মুখপত্রটিকে জনপ্রিয় করে তোলার দায়িত্ব গ্রহণ করা উচিত।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c7-5">
+                                    <a href="#c7-5" class="sf-clause-num">৭.৫</a>
+                                    <p class="sf-clause-text">প্রতিটি সদস্য সংগঠনের জন্য অর্থ দান করতে পারবেন এবং তহবিল সংগ্রহ করবেন।</p>
+                                </div>
+                            </div>
+                            <div class="sf-chapter-star" aria-hidden="true">★</div>
+                        </article>
+
+                        <article class="sf-chapter-block" id="chap-08">
+                            <div class="sf-chapter-head">
+                                <span class="sf-chapter-big-num">০৮</span>
+                                <h2 class="sf-chapter-title">শৃঙ্খলাভঙ্গের ব্যবস্থা</h2>
+                                <div class="sf-chapter-submeta">অধ্যায় ৮ / ১৩ · ৪টি ধারা · ১ মিনিট পাঠ</div>
+                            </div>
+                            <div class="sf-clauses">
+                                <div class="sf-clause-row" id="c8-1">
+                                    <a href="#c8-1" class="sf-clause-num">৮.১</a>
+                                    <p class="sf-clause-text">যদি কোনো সদস্যের কার্যকলাপ সংগঠনের স্বার্থ বা গঠনতন্ত্রের পরিপন্থী হয়, তবে যে যথাযথভাবে গঠিত কমিটির অধীনে উক্ত সদস্য নথিভুক্ত রয়েছেন, সেই কমিটি তার বিরুদ্ধে শৃঙ্খলামূলক ব্যবস্থা গ্রহণ করতে পারবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c8-2">
+                                    <a href="#c8-2" class="sf-clause-num">৮.২</a>
+                                    <p class="sf-clause-text">শৃঙ্খলামূলক অভিযোগের সম্মুখীন কোনো সদস্যের ব্যবস্থা গ্রহণকারী কমিটির সামনে তার আচরণের ব্যাখ্যা দেওয়ার অধিকার থাকবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c8-3">
+                                    <a href="#c8-3" class="sf-clause-num">৮.৩</a>
+                                    <p class="sf-clause-text">কোনো সদস্যের বহিষ্কার পরবর্তী উচ্চতর কমিটি কর্তৃক অনুমোদিত হতে হবে। বহিষ্কৃত বা যেকোনো শৃঙ্খলামূলক ব্যবস্থার সম্মুখীন একজন সদস্যের উচ্চতর কমিটিগুলির কাছে এবং পরবর্তীতে কেন্দ্রীয় কার্যনির্বাহী কমিটির (সিইসি) কাছে আপিল করার অধিকার থাকবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c8-4">
+                                    <a href="#c8-4" class="sf-clause-num">৮.৪</a>
+                                    <p class="sf-clause-text">সংগঠনের স্বার্থের অনুকূল না হলে বা সংগঠনের লক্ষ্য ও উদ্দেশ্যের বিরুদ্ধে কাজ করলে কেন্দ্রীয় কার্যনির্বাহী কমিটি যেকোনো ইউনিটের অনুমোদন বাতিল করতে পারবে। রাজ্য কমিটিগুলিরও তাদের অধীনস্থ ইউনিটগুলির ক্ষেত্রে অনুরূপ ক্ষমতা থাকবে। শেষোক্ত ক্ষেত্রে ইউনিটগুলির আপিলের অধিকার কেন্দ্রীয় কার্যনির্বাহী কমিটির কাছে থাকবে। কেন্দ্রীয় কার্যনির্বাহী কমিটি কর্তৃক কোনো রাজ্য কমিটির অনুমোদন বাতিল করা হলে তা অনুমোদনের জন্য পরবর্তী সর্বভারতীয় সম্মেলনে পেশ করতে হবে।</p>
+                                </div>
+                            </div>
+                            <div class="sf-chapter-star" aria-hidden="true">★</div>
+                        </article>
+
+                        <article class="sf-chapter-block" id="chap-09">
+                            <div class="sf-chapter-head">
+                                <span class="sf-chapter-big-num">০৯</span>
+                                <h2 class="sf-chapter-title">সংগঠনের কাঠামো ও অধিকার</h2>
+                                <div class="sf-chapter-submeta">অধ্যায় ৯ / ১৩ · ৯টি ধারা · ২ মিনিট পাঠ</div>
+                            </div>
+                            <div class="sf-clauses">
+                                <div class="sf-clause-row" id="c9-1">
+                                    <a href="#c9-1" class="sf-clause-num">৯.১</a>
+                                    <p class="sf-clause-text">সংগঠনের মূল কাঠামো তিনটি স্তরে গঠিত: (১) সম্মেলনসমূহ, (২) কার্যনির্বাহী কমিটিসমূহ, এবং (৩) রাজ্য, জেলা, আঞ্চলিক/জোনাল, স্থানীয় ও শিক্ষাপ্রতিষ্ঠান ভিত্তিক অনুমোদিত শাখাসমূহ।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c9-2">
+                                    <a href="#c9-2" class="sf-clause-num">৯.২</a>
+                                    <p class="sf-clause-text">সর্বভারতীয় সম্মেলন সমগ্র সংগঠনের সর্বোচ্চ সংস্থা হবে। রাজ্য সম্মেলন সংশ্লিষ্ট রাজ্য সংগঠনের সর্বোচ্চ সংস্থা হবে; অনুরূপভাবে, যেকোনো স্তরের সংগঠনের ক্ষেত্রে সেই নির্দিষ্ট স্তরের সম্মেলনই হবে সর্বোচ্চ সংস্থা।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c9-3">
+                                    <a href="#c9-3" class="sf-clause-num">৯.৩</a>
+                                    <p class="sf-clause-text">সর্বভারতীয় সম্মেলন সাধারণত প্রতি তিন বছরের মধ্যে, রাজ্য সম্মেলন দুই বছরের মধ্যে এবং জেলা ও নিম্নতর ইউনিটগুলির সম্মেলন প্রতি বছর অনুষ্ঠিত হবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c9-4">
+                                    <a href="#c9-4" class="sf-clause-num">৯.৪</a>
+                                    <p class="sf-clause-text">এসএফআই-এর অনুমোদিত সংগঠনগুলি তাদের নিজ নিজ সম্মেলনে আনুপাতিক ভোটের মাধ্যমে সর্বভারতীয় সম্মেলনের জন্য প্রতিনিধি নির্বাচন করবে। এসএফআই-এর কোনো সম্মেলনের প্রতিনিধিরা তার অধীনস্থ নিম্নতর স্তরের সংগঠনগুলির সম্মেলন বা সাংগঠনিক কনভেনশন থেকে নির্বাচিত হবেন। সাংগঠনিক কনভেনশনের ক্ষেত্রে উচ্চতর কমিটির আগাম অনুমোদন প্রয়োজন হবে। কোনো ইউনিট থেকে সম্মেলনে প্রতিনিধির সংখ্যা উক্ত ইউনিটের সদস্যসংখ্যার একটি নির্দিষ্ট অনুপাতে নির্ধারিত হবে। সংশ্লিষ্ট স্তরের কার্যনির্বাহী কমিটি বা কমিটি তার স্তরের সম্মেলনের জন্য প্রতিনিধি ও সদস্যসংখ্যার অনুপাত এবং এ সংক্রান্ত অন্যান্য বিবরণ নির্ধারণ করবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c9-5">
+                                    <a href="#c9-5" class="sf-clause-num">৯.৫</a>
+                                    <p class="sf-clause-text">সম্মেলন আলোচ্য বিষয় ও সম্মেলনের কার্যপ্রণালী সম্পর্কিত চূড়ান্ত সিদ্ধান্ত গ্রহণ করবে এবং সম্মেলনের কাজ পরিচালনার জন্য একটি স্টিয়ারিং কমিটি ও সভাপতিমণ্ডলী নির্বাচন করবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c9-6">
+                                    <a href="#c9-6" class="sf-clause-num">৯.৬</a>
+                                    <p class="sf-clause-text">সম্মেলন বিগত সম্মেলন থেকে মধ্যবর্তী সময়কালে সংগঠনের কাজের পর্যালোচনা করবে এবং ভবিষ্যৎ কর্মসূচি গ্রহণ করবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c9-7">
+                                    <a href="#c9-7" class="sf-clause-num">৯.৭</a>
+                                    <p class="sf-clause-text">সম্পাদিত কাজের বিবরণী এবং বিদায়ী কমিটির বার্ষিক হিসাব সম্মেলনের সামনে পেশ করা হবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c9-8">
+                                    <a href="#c9-8" class="sf-clause-num">৯.৮</a>
+                                    <p class="sf-clause-text">সম্মেলন একটি কার্যনির্বাহী কমিটি নির্বাচন করবে, যার সদস্যসংখ্যা সম্মেলন কর্তৃক নির্ধারিত হবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c9-9">
+                                    <a href="#c9-9" class="sf-clause-num">৯.৯</a>
+                                    <p class="sf-clause-text">নির্বাচনে সর্বসম্মতির অভাব হলে গোপন ব্যালট ও আনুপাতিক প্রতিনিধিত্বের ভিত্তিতে ভোটগ্রহণ অনুষ্ঠিত হবে।</p>
+                                </div>
+                            </div>
+                            <div class="sf-chapter-star" aria-hidden="true">★</div>
+                        </article>
+
+                        <article class="sf-chapter-block" id="chap-10">
+                            <div class="sf-chapter-head">
+                                <span class="sf-chapter-big-num">১০</span>
+                                <h2 class="sf-chapter-title">কার্যনির্বাহী কমিটি</h2>
+                                <div class="sf-chapter-submeta">অধ্যায় ১০ / ১৩ · ১৪টি ধারা · ২ মিনিট পাঠ</div>
+                            </div>
+                            <div class="sf-clauses">
+                                <div class="sf-clause-row" id="c10-1">
+                                    <a href="#c10-1" class="sf-clause-num">১০.১</a>
+                                    <p class="sf-clause-text">দুটি সম্মেলনের মধ্যবর্তী সময়ে কার্যনির্বাহী কমিটি বা কমিটিই সর্বোচ্চ সংস্থা হিসেবে কাজ করবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c10-2">
+                                    <a href="#c10-2" class="sf-clause-num">১০.২</a>
+                                    <p class="sf-clause-text">কার্যনির্বাহী কমিটি সম্মেলনের সিদ্ধান্তসমূহ কার্যকর করবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c10-3">
+                                    <a href="#c10-3" class="sf-clause-num">১০.৩</a>
+                                    <p class="sf-clause-text">কার্যনির্বাহী কমিটি কাজ পরিচালনার জন্য গঠনতন্ত্রের সাথে সামঞ্জস্যপূর্ণ নিয়মাবলী প্রণয়ন করবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c10-4">
+                                    <a href="#c10-4" class="sf-clause-num">১০.৪</a>
+                                    <p class="sf-clause-text">কেন্দ্রীয় কার্যনির্বাহী কমিটির (সিইসি) সভা বছরে অন্তত তিনবার অনুষ্ঠিত হতে হবে এবং সভার নোটিশ অন্তত ১৫ দিন পূর্বে প্রচার করতে হবে। কেন্দ্রীয় কার্যনির্বাহী কমিটির অন্তত এক-তৃতীয়াংশ সদস্য সভার দাবি জানালে দুই মাসের মধ্যে সভা আহ্বান করতে হবে। সভায় এক-তৃতীয়াংশের বেশি সদস্য উপস্থিত থাকলে সভার সিদ্ধান্ত বৈধ বলে গণ্য হবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c10-5">
+                                    <a href="#c10-5" class="sf-clause-num">১০.৫</a>
+                                    <p class="sf-clause-text">কোনো আসন শূন্য হলে কার্যনির্বাহী কমিটি শূন্যস্থান পূরণের জন্য কো-অপ্ট করতে পারবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c10-6">
+                                    <a href="#c10-6" class="sf-clause-num">১০.৬</a>
+                                    <p class="sf-clause-text">কার্যনির্বাহী কমিটির সদস্যদের প্রতি বছর এক টাকা ফি প্রদান করতে হবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c10-7">
+                                    <a href="#c10-7" class="sf-clause-num">১০.৭</a>
+                                    <p class="sf-clause-text">কার্যনির্বাহী কমিটি তার কাজ পরিচালনার জন্য বিভিন্ন উপ-কমিটি গঠন করতে পারবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c10-8">
+                                    <a href="#c10-8" class="sf-clause-num">১০.৮</a>
+                                    <p class="sf-clause-text">নির্বাচিত হওয়ার পর কার্যনির্বাহী কমিটি একজন সভাপতি, একজন সাধারণ সম্পাদক এবং নিজেদের নির্ধারিত সংখ্যক সহ-সভাপতি ও যুগ্ম সম্পাদক নির্বাচন করবে। কেন্দ্রীয় সম্পাদকমণ্ডলীর মোট সদস্যসংখ্যা কার্যনির্বাহী কমিটির মোট সদস্যসংখ্যার এক-তৃতীয়াংশের বেশি হবে না।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c10-9">
+                                    <a href="#c10-9" class="sf-clause-num">১০.৯</a>
+                                    <p class="sf-clause-text">কার্যনির্বাহী কমিটি এসএফআই-এর মুখপত্রের জন্য সম্পাদকমণ্ডলী গঠন করবে অথবা সম্পাদকমণ্ডলী প্রয়োজনীয় দায়িত্ব গ্রহণ করবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c10-10">
+                                    <a href="#c10-10" class="sf-clause-num">১০.১০</a>
+                                    <p class="sf-clause-text">কার্যনির্বাহী কমিটি তহবিল তদারকির জন্য সম্পাদকমণ্ডলী থেকে একজন সদস্যকে দায়িত্ব দিতে পারবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c10-11">
+                                    <a href="#c10-11" class="sf-clause-num">১০.১১</a>
+                                    <p class="sf-clause-text">সকল অনুমোদিত রাজ্য ইউনিটের প্রতিনিধিত্ব কার্যনির্বাহী কমিটিতে থাকতে হবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c10-12">
+                                    <a href="#c10-12" class="sf-clause-num">১০.১২</a>
+                                    <p class="sf-clause-text">সভাপতি অথবা সভাপতির অনুপস্থিতিতে যেকোনো সহ-সভাপতি কার্যনির্বাহী কমিটির কার্যাবলী পরিচালনা করবেন।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c10-13">
+                                    <a href="#c10-13" class="sf-clause-num">১০.১৩</a>
+                                    <p class="sf-clause-text">কার্যনির্বাহী কমিটির সিদ্ধান্তক্রমে সর্বভারতীয় সম্মেলন আহ্বান করা হবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c10-14">
+                                    <a href="#c10-14" class="sf-clause-num">১০.১৪</a>
+                                    <p class="sf-clause-text">অসদাচরণ বা যেকোনো সংগঠন-বিরোধী কার্যকলাপের জন্য কার্যনির্বাহী কমিটি তার যেকোনো সদস্য বা পদাধিকারীকে অপসারণ, সাময়িক বরখাস্ত বা বহিষ্কার করার ক্ষমতাপ্রাপ্ত।</p>
+                                </div>
+                            </div>
+                            <div class="sf-chapter-star" aria-hidden="true">★</div>
+                        </article>
+
+                        <article class="sf-chapter-block" id="chap-11">
+                            <div class="sf-chapter-head">
+                                <span class="sf-chapter-big-num">১১</span>
+                                <h2 class="sf-chapter-title">সম্পাদকমণ্ডলী</h2>
+                                <div class="sf-chapter-submeta">অধ্যায় ১১ / ১৩ · ২টি ধারা · ১ মিনিট পাঠ</div>
+                            </div>
+                            <div class="sf-clauses">
+                                <div class="sf-clause-row" id="c11-1">
+                                    <a href="#c11-1" class="sf-clause-num">১১.১</a>
+                                    <p class="sf-clause-text">পদাধিকারীদের নিয়ে সম্পাদকমণ্ডলী গঠিত হবে। দুটি কার্যনির্বাহী কমিটির সভার মধ্যবর্তী সময়ে এটি সংগঠনের কার্যাবলী পরিচালনা করবে। সাধারণ সম্পাদক সম্পাদকমণ্ডলীর সাথে পরামর্শক্রমে কার্যনির্বাহী কমিটির সভা আহ্বান করবেন।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c11-2">
+                                    <a href="#c11-2" class="sf-clause-num">১১.২</a>
+                                    <p class="sf-clause-text">সংগঠনের অনুমোদিত সংস্থাসমূহ এবং রাজ্য কমিটিগুলি এসএফআই-এর গঠনতন্ত্রের বিধানাবলীর পরিপন্থী না হয়ে বা তা লঙ্ঘন না করে নিজস্ব গঠনতন্ত্র রাখতে পারবে।</p>
+                                </div>
+                            </div>
+                            <div class="sf-chapter-star" aria-hidden="true">★</div>
+                        </article>
+
+                        <article class="sf-chapter-block" id="chap-12">
+                            <div class="sf-chapter-head">
+                                <span class="sf-chapter-big-num">১২</span>
+                                <h2 class="sf-chapter-title">গঠনতন্ত্রের পরিবর্তন</h2>
+                                <div class="sf-chapter-submeta">অধ্যায় ১২ / ১৩ · ২টি ধারা · ১ মিনিট পাঠ</div>
+                            </div>
+                            <div class="sf-clauses">
+                                <div class="sf-clause-row" id="c12-1">
+                                    <a href="#c12-1" class="sf-clause-num">১২.১</a>
+                                    <p class="sf-clause-text">একমাত্র সম্মেলনই কর্মসূচি ও গঠনতন্ত্র পরিবর্তন বা সংশোধন করতে পারে। কোনো সদস্য বা ইউনিটের পক্ষ থেকে গঠনতন্ত্র সংশোধনের যেকোনো প্রস্তাবের নোটিশ সর্বভারতীয় সম্মেলনের অন্তত দুই মাস পূর্বে কেন্দ্রীয় কার্যনির্বাহী কমিটির কাছে পৌঁছাতে হবে। কেন্দ্রীয় কার্যনির্বাহী কমিটিকে সর্বভারতীয় সম্মেলনের অন্তত এক মাস পূর্বে সেগুলি রাজ্য ইউনিটগুলিতে প্রচার করতে হবে। সিইসি কর্তৃক প্রস্তাবিত সংশোধনীগুলির ক্ষেত্রেও একই পদ্ধতি অনুসরণ করতে হবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c12-2">
+                                    <a href="#c12-2" class="sf-clause-num">১২.২</a>
+                                    <p class="sf-clause-text">কর্মসূচি ও গঠনতন্ত্রে প্রস্তাবিত সমস্ত সংশোধনী সম্মেলনে উপস্থিত মোট প্রতিনিধির অন্তত দুই-তৃতীয়াংশ ভোটে গৃহীত হতে হবে।</p>
+                                </div>
+                            </div>
+                            <div class="sf-chapter-star" aria-hidden="true">★</div>
+                        </article>
+
+                        <article class="sf-chapter-block" id="chap-13">
+                            <div class="sf-chapter-head">
+                                <span class="sf-chapter-big-num">১৩</span>
+                                <h2 class="sf-chapter-title">গঠনতন্ত্রের অধীনস্থ নিয়মাবলী</h2>
+                                <div class="sf-chapter-submeta">অধ্যায় ১৩ / ১৩ · ৫টি ধারা · ৩ মিনিট পাঠ</div>
+                            </div>
+                            <div class="sf-clauses">
+                                <div class="sf-clause-row" id="c13-1">
+                                    <a href="#c13-1" class="sf-clause-num">১৩.১</a>
+                                    <p class="sf-clause-text">গঠনতন্ত্রের অধীনস্থ নিয়মাবলী কেন্দ্রীয় কার্যনির্বাহী কমিটি কর্তৃক সংশোধিত হতে পারবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c13-2">
+                                    <a href="#c13-2" class="sf-clause-num">১৩.২</a>
+                                    <p class="sf-clause-text">সদস্যদের ব্যক্তিগত অধিকার সুনিশ্চিত করার জন্য প্রাথমিক ইউনিট কমিটিগুলিকে নির্দিষ্ট নিয়মিত বিরতিতে সাধারণ সভা আয়োজন করতে হবে এবং প্রাথমিক ইউনিট কমিটিগুলিকে সাধারণ সভার মতামত বিবেচনায় নিয়ে প্রয়োজনে সংশোধন বা পরিবর্তন করতে হবে। তবে এই সাধারণ সভাগুলিকে কোনোভাবেই বার্ষিক ইউনিট সম্মেলনের বিকল্প হিসেবে গণ্য করা যাবে না।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c13-3">
+                                    <a href="#c13-3" class="sf-clause-num">১৩.৩</a>
+                                    <p class="sf-clause-text">এ ধরনের সাধারণ সভা অর্থবহভাবে আয়োজন করার জন্য একটি প্রাথমিক ইউনিট কমিটির অধীনে সদস্যসংখ্যা সীমিত রাখা প্রয়োজন। এই পদ্ধতি গ্রহণের ক্ষেত্রে এটা স্পষ্ট যে সর্বদা শিক্ষাপ্রতিষ্ঠানই ইউনিট গঠনের একমাত্র ভিত্তি হতে পারে না। অব্যবহিত উচ্চতর কমিটির সাথে পরামর্শক্রমে এ ধরনের ইউনিট গঠনের নতুন ভিত্তি নির্ধারণ করা যেতে পারে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c13-4">
+                                    <a href="#c13-4" class="sf-clause-num">১৩.৪</a>
+                                    <div>
+                                        <p class="sf-clause-text">সংগঠনের কার্যাবলীর জন্য গণতান্ত্রিক নীতি গ্রহণ করতে হলে বিভিন্ন স্তরের কমিটিগুলির অধিকার ও দায়িত্বের ক্ষেত্র নির্ধারণ করা প্রয়োজন। বিভিন্ন কমিটির অধিকারসমূহ নিম্নরূপ:</p>
+                                        <ul class="sf-clause-sublist">
+                                            <li><strong>(ক)</strong> প্রাথমিক ইউনিট কমিটির শিক্ষাপ্রতিষ্ঠান স্তরের বা তার নির্ধারিত কর্মক্ষেত্রের যেকোনো বিষয়ে সিদ্ধান্ত গ্রহণের পূর্ণ অধিকার থাকবে, তবে শর্ত থাকে যে উক্ত সিদ্ধান্তের প্রভাব যেন শিক্ষাপ্রতিষ্ঠান বা ইউনিটের কর্মক্ষেত্রের সীমা অতিক্রম না করে।</li>
+                                            <li><strong>(খ)</strong> স্থানীয় (লোকাল) কমিটির তার নিজ নিজ স্থানীয় স্তরের যেকোনো বিষয়ে সিদ্ধান্ত গ্রহণের পূর্ণ অধিকার থাকবে, তবে শর্ত থাকে যে উক্ত সিদ্ধান্তের প্রভাব যেন সংশ্লিষ্ট এলাকার সীমা অতিক্রম না করে।</li>
+                                            <li><strong>(গ)</strong> আঞ্চলিক / জোনাল কমিটিগুলির তার নিজ নিজ আঞ্চলিক/জোনাল স্তরের যেকোনো বিষয়ে সিদ্ধান্ত গ্রহণের পূর্ণ অধিকার থাকবে, তবে শর্ত থাকে যে উক্ত সিদ্ধান্তের প্রভাব যেন সংশ্লিষ্ট অঞ্চল/জোনের সীমা অতিক্রম না করে।</li>
+                                            <li><strong>(ঘ)</strong> জেলা কমিটির তার নিজ নিজ জেলা স্তরের যেকোনো বিষয়ে সিদ্ধান্ত গ্রহণের পূর্ণ অধিকার থাকবে, তবে শর্ত থাকে যে উক্ত সিদ্ধান্তের প্রভাব যেন সংশ্লিষ্ট জেলার সীমা অতিক্রম না করে।</li>
+                                            <li><strong>(ঙ)</strong> রাজ্য কমিটির তার নিজ নিজ রাজ্য স্তরের সকল বিষয়ে সিদ্ধান্ত গ্রহণের পূর্ণ অধিকার থাকবে, তবে শর্ত থাকে যে উক্ত সিদ্ধান্তের প্রভাব যেন সংশ্লিষ্ট রাজ্যের সীমা অতিক্রম না করে। রাজ্য কমিটির পত্রিকা ও মুখপত্র প্রকাশের অধিকার থাকবে। নিম্নতর কমিটিগুলি কেবল রাজ্য কমিটির সুস্পষ্ট অনুমতি সাপেক্ষেই তা করতে পারবে।</li>
+                                            <li><strong>(চ)</strong> কেন্দ্রীয় কার্যনির্বাহী কমিটির (সিইসি) জাতীয় ও আন্তর্জাতিক গুরুত্বসম্পন্ন সকল বিষয়ে সিদ্ধান্ত গ্রহণের পূর্ণ অধিকার থাকবে।</li>
+                                        </ul>
+                                    </div>
+                                </div>
+                                <div class="sf-clause-row" id="c13-5">
+                                    <a href="#c13-5" class="sf-clause-num">১৩.৫</a>
+                                    <p class="sf-clause-text">দেশের বিভিন্ন প্রান্তে ছাত্র আন্দোলনের নতুন ও বৈচিত্র্যময় পরিস্থিতির প্রেক্ষিতে কেবল অনুমোদনের পদ্ধতিই আঞ্চলিক ভিত্তিতে গড়ে ওঠা গণতান্ত্রিক ভাবাপন্ন নতুন ছাত্র কাঠামোগুলির সাথে মতবিনিময়ের সাংগঠনিক পরিসর প্রদানের জন্য সম্পূর্ণ যথেষ্ট নয়। দেশের ঐক্যবদ্ধ ও গণতান্ত্রিক ছাত্র আন্দোলনকে এগিয়ে নিয়ে যাওয়ার জন্য এই কাঠামোগুলিকে পরামর্শদাতার মর্যাদা প্রদান করা প্রয়োজন। সুনির্দিষ্ট ক্ষেত্রের মূল্যায়নের ভিত্তিতে সুস্পষ্ট সিদ্ধান্ত গ্রহণ করে সঠিক কর্মপদ্ধতি নির্ধারণ করার পূর্ণ ক্ষমতা সিইসি-এর থাকবে।</p>
+                                </div>
+                            </div>
+                            <div class="sf-chapter-star" aria-hidden="true">★</div>
+                        </article>
+
+                        <div class="sf-part-switch-bar">
+                            <a href="programme.html" class="sf-doc-btn-outline">
+                                <i class="bi bi-arrow-left"></i> প্রথম অংশ: কর্মসূচি (০১–০৩)
+                            </a>
+                            <a href="publications.html" class="sf-btn-primary">
+                                প্রকাশনা ও ভাষ্য দেখুন <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="doc-reader" class="sf-doc-reader-section">
+            <div class="container">
+                <div class="sf-doc-reader-card">
+                    <div class="sf-doc-reader-bar">
+                        <div>
+                            <span class="sf-doc-eyebrow mb-1" style="margin-bottom: 4px !important;">সরাসরি দলিল পাঠ</span>
+                            <h3 class="mb-0" style="font-size: 1.25rem;">এসএফআই গঠনতন্ত্র (সম্পূর্ণ পিডিএফ)</h3>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="assets/constitution.pdf" target="_blank" class="sf-doc-btn-outline" style="padding: 9px 16px; font-size: 0.85rem;">
+                                <i class="bi bi-box-arrow-up-right"></i> নতুন ট্যাবে খুলুন
+                            </a>
+                            <a href="assets/constitution.pdf" download class="sf-btn-primary" style="padding: 9px 18px; font-size: 0.85rem;">
+                                <i class="bi bi-download"></i> ডাউনলোড PDF
+                            </a>
+                        </div>
+                    </div>
+                    <iframe class="sf-doc-reader-frame" src="assets/constitution.pdf#view=FitH" title="এসএফআই গঠনতন্ত্র পিডিএফ"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="sf-doc-timeline-sec">
+            <div class="container">
+                <div class="sf-doc-eyebrow">গ্রহণ ও সংশোধন</div>
+                <h2 style="font-size: clamp(1.9rem, 3.8vw, 3rem); margin-bottom: 14px;">
+                    সম্মেলনের মাধ্যমে রচিত,<br><span style="color: var(--sf-red-bright);">মুষ্টিমেয় কয়েকজনের দ্বারা নয়।</span>
+                </h2>
+                <p class="sf-doc-lead" style="margin-bottom: 0;">
+                    একমাত্র সর্বভারতীয় সম্মেলনই কর্মসূচি ও গঠনতন্ত্র পরিবর্তন করতে পারে, এবং তা কেবল প্রতিনিধিদের দুই-তৃতীয়াংশ সংখ্যাগরিষ্ঠতার মাধ্যমেই সম্ভব।
+                </p>
+
+                <div class="sf-doc-timeline-grid">
+                    <div class="sf-conf-node">
+                        <span class="sf-conf-year">১৯৭০</span>
+                        <div class="sf-conf-dot" aria-hidden="true"></div>
+                        <h4 class="sf-conf-city">তিরুবনন্তপুরম</h4>
+                        <span class="sf-conf-date">২৭–৩১ ডিসেম্বর ১৯৭০</span>
+                        <p class="sf-conf-desc">প্রথম সর্বভারতীয় সম্মেলনে কর্মসূচি ও গঠনতন্ত্র গৃহীত হয়</p>
+                    </div>
+                    <div class="sf-conf-node">
+                        <span class="sf-conf-year">২০০৪</span>
+                        <div class="sf-conf-dot" aria-hidden="true"></div>
+                        <h4 class="sf-conf-city">গুয়াহাটি</h4>
+                        <span class="sf-conf-date">৭–১০ ফেব্রুয়ারি ২০০৪</span>
+                        <p class="sf-conf-desc">কর্মসূচি ও গঠনতন্ত্র সংশোধিত ও হালনাগাদ করা হয়</p>
+                    </div>
+                    <div class="sf-conf-node">
+                        <span class="sf-conf-year">২০১৬</span>
+                        <div class="sf-conf-dot" aria-hidden="true"></div>
+                        <h4 class="sf-conf-city">সীকর</h4>
+                        <span class="sf-conf-date">২১–২৫ জানুয়ারি ২০১৬</span>
+                        <p class="sf-conf-desc">গঠনতন্ত্র সংশোধিত হয়</p>
+                    </div>
+                    <div class="sf-conf-node">
+                        <span class="sf-conf-year">২০১৮</span>
+                        <div class="sf-conf-dot" aria-hidden="true"></div>
+                        <h4 class="sf-conf-city">শিমলা</h4>
+                        <span class="sf-conf-date">৩০ অক্টোবর – ২ নভেম্বর ২০১৮</span>
+                        <p class="sf-conf-desc">গঠনতন্ত্র সংশোধিত হয়</p>
+                    </div>
+                    <div class="sf-conf-node">
+                        <span class="sf-conf-year">২০২২</span>
+                        <div class="sf-conf-dot" aria-hidden="true"></div>
+                        <h4 class="sf-conf-city">হায়দ্রাবাদ</h4>
+                        <span class="sf-conf-date">১৩–১৬ ডিসেম্বর ২০২২</span>
+                        <p class="sf-conf-desc">কর্মসূচি ও গঠনতন্ত্র সংশোধিত ও হালনাগাদ করা হয়</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="sf-doc-slogan-strip">
+            স্বাধীনতা &nbsp;•&nbsp; গণতন্ত্র &nbsp;•&nbsp; সমাজতন্ত্র
+        </div>
     </main>
     <!-- ============================================================
        FOOTER - পাদটীকা
@@ -632,9 +1147,6 @@
                     <ul class="list-unstyled footer-links mb-0">
                         <li><a href="about.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> আমাদের কথা</a></li>
-                        <li><a href="state-secretariat.html" class="text-body hover-text-danger small d-block py-1"><i
-                                    class="fas fa-chevron-right me-1 text-danger small-icon"></i> রাজ্য
-                                সম্পাদকমণ্ডলী</a></li>
                         <li><a href="state-committee.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> রাজ্য কমিটি</a></li>
                         <li><a href="programme.html" class="text-body hover-text-danger small d-block py-1"><i
@@ -642,8 +1154,6 @@
                         </li>
                         <li><a href="constitution.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> গঠনতন্ত্র</a></li>
-                        <li><a href="booklets.html" class="text-body hover-text-danger small d-block py-1"><i
-                                    class="fas fa-chevron-right me-1 text-danger small-icon"></i> পুস্তিকা</a></li>
                     </ul>
                 </div>
 
@@ -652,8 +1162,6 @@
                     <h5 class="fw-bold text-header border-bottom border-danger border-2 pb-2 mb-3">মিডিয়া ও প্রকাশনা
                     </h5>
                     <ul class="list-unstyled footer-links mb-0">
-                        <li><a href="news.html" class="text-body hover-text-danger small d-block py-1"><i
-                                    class="fas fa-chevron-right me-1 text-danger small-icon"></i> সংবাদ ও খবর</a></li>
                         <li><a href="press.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> প্রেস বিবৃতি</a></li>
                         <li><a href="publications.html" class="text-body hover-text-danger small d-block py-1"><i
@@ -664,8 +1172,6 @@
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> ফটো গ্যালারি</a></li>
                         <li><a href="martyrs.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> শহীদ স্মরণ</a></li>
-                        <li><a href="international.html" class="text-body hover-text-danger small d-block py-1"><i
-                                    class="fas fa-chevron-right me-1 text-danger small-icon"></i> আন্তর্জাতিক</a></li>
                     </ul>
                 </div>
 
@@ -682,9 +1188,6 @@
                         <li><a href="join.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> যোগ দিন</a></li>
                         <li><a href="card-generator.html" class="text-body hover-text-danger small d-block py-1"><i class="fas fa-chevron-right me-1 text-danger small-icon"></i> কার্ড জেনারেটর (Card Generator)</a></li>
-                        <li><a href="links.html" class="text-body hover-text-danger small d-block py-1"><i
-                                    class="fas fa-chevron-right me-1 text-danger small-icon"></i> প্রাসঙ্গিক লিংক</a>
-                        </li>
                     </ul>
                 </div>
 
@@ -730,18 +1233,11 @@
     </footer><a class="scroll-top d-flex align-items-center justify-content-center bg-danger rounded text-white shadow"
         href="#" id="scroll-top"><i class="bi bi-arrow-up-short"></i></a>
     <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.js" integrity="sha384-T6qkM4ANslBL/pKcwNUeB0bpsiI6pkXXzwrl7Avc6FXEC/UZaXAeBpZZ2zQ3Zbez" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
-    <script>
+<script defer src="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.js" integrity="sha384-T6qkM4ANslBL/pKcwNUeB0bpsiI6pkXXzwrl7Avc6FXEC/UZaXAeBpZZ2zQ3Zbez" crossorigin="anonymous"></script>
+<script>
         document.addEventListener("DOMContentLoaded", function () {
             // AOS Init
-            AOS.init({
-                duration: 600,
-                easing: 'ease-in-out',
-                once: true,
-                mirror: false
-            });
+            if (typeof AOS !== "undefined") { if (typeof AOS !== "undefined") { if (typeof AOS !== "undefined") { if (typeof AOS !== "undefined") { AOS.init({ once: true }); } } } }
 
             // Mobile Nav Toggle
             const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
@@ -880,6 +1376,7 @@
     <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js" integrity="sha384-4gq9w/AGf72FXdNQ3Kn3EqWP7633NbCMjpYHt8YCZyXf23o2opcuAr4cif41tLrC" crossorigin="anonymous"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js" integrity="sha384-Qgqc/HETq5lqJnRDqWnV1AZGw3pgMYNUVaqLLN1W/55XuWK94epwbCQrOvdoh1Zo" crossorigin="anonymous"></script>
     <script defer src="forms_handler.js"></script>
+    <script defer src="motion.js?v=25"></script>
 </body>
 
 </html>

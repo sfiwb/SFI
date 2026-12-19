@@ -43,20 +43,20 @@
     <!-- Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=Noto+Serif+Bengali:wght@400;500;600;700;800&family=Outfit:wght@400;600;700;800&family=Poppins:wght@300;400;500;600;700;800;900&family=Roboto:wght@300;400;500;700;900&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Space+Grotesk:wght@500;600;700&family=Tiro+Bangla:ital@0;1&display=swap" rel="stylesheet" />
     
 
     <!-- Vendor CSS Files (CDN) -->
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" / integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
-    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" / integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
-    <link href="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.css" rel="stylesheet" / integrity="sha384-/rJKQnzOkEo+daG0jMjU1IwwY9unxt1NBw3Ef2fmOJ3PW/TfAg2KXVoWwMZQZtw9" crossorigin="anonymous">
-    <link href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css" rel="stylesheet" / integrity="sha384-eKrJLy2KlZuvuza/yNmSyFUE2Qb5aehRlXikp6XUOxXVw5pOQBb5n1C0UOcCnAJb" crossorigin="anonymous">
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" / integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet" integrity="sha384-XGjxtQfXaH2tnPFa9x+ruJTuLE3Aa6LhHSWRr1XeTyhezb4abCG4ccI5AkVDxqC+" crossorigin="anonymous">
+<link href="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.css" rel="stylesheet" integrity="sha384-eKrJLy2KlZuvuza/yNmSyFUE2Qb5aehRlXikp6XUOxXVw5pOQBb5n1C0UOcCnAJb" crossorigin="anonymous">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet" integrity="sha384-/o6I2CkkWC//PSjvWC/eYN7l3xM3tJm8ZzVkCOfp//W05QcE3mlGskpoHB6XqI+B" crossorigin="anonymous">
 
     <!-- Main Stylesheets -->
     <link href="style.css" rel="stylesheet" />
     <link href="home.css" rel="stylesheet" />
-    <style>
+    <link href="editorial.css?v=25" rel="stylesheet" />
+<style>
         .prog-hero {
             background: linear-gradient(135deg, #0c0d10 0%, #1a0a0a 100%);
             padding: 100px 0 60px;
@@ -291,196 +291,620 @@
     </script>
 
     <div class="pointer-glow" id="pointerGlow"></div>
-    <div class="topbar py-1">
-        <div class="container">
-            <div class="row align-items-center">
-                <div class="col-8 topbar-left">
-                    <span class="small text-white opacity-75 d-none d-md-inline"><i class="bi bi-info-circle me-1"></i>
-                        ভারতের ছাত্র ফেডারেশন (পশ্চিমবঙ্গ রাজ্য কমিটি) অফিসিয়াল ওয়েবসাইট</span>
+    <!-- SFI WB — Floating Glassmorphic Pill Navbar (sficec.in-inspired) -->
+    <nav id="sfNav" class="sf-nav" aria-label="Primary Navigation">
+        <div class="sf-nav-bar">
+            <!-- Brand Lockup -->
+            <a href="index.html" class="sf-brand" aria-label="SFI West Bengal Home">
+                <span class="sf-brand-mark" aria-hidden="true">
+                    <svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+                        <polygon points="50,14 60,39 87,39 65,55 73,81 50,65 27,81 35,55 13,39 40,39" />
+                    </svg>
+                </span>
+                <span class="sf-brand-text">
+                    <span class="sf-brand-title">SFI WEST BENGAL</span>
+                    <span class="sf-brand-sub">Students' Federation of India</span>
+                </span>
+            </a>
+
+            <!-- Desktop Center Navigation Links + Sliding Pill Highlight -->
+            <ul class="sf-nav-links" role="menubar">
+                <span class="sf-nl-hl" aria-hidden="true"></span>
+                <li class="sf-nav-item" role="none">
+                    <button type="button" class="sf-nav-link" data-sf-mega="org" aria-expanded="false" aria-controls="sfMegaPanelOrg">
+                        সংগঠন <i class="bi bi-chevron-down sf-nav-caret" aria-hidden="true"></i>
+                    </button>
+                </li>
+                <li class="sf-nav-item" role="none">
+                    <a href="press.html" class="sf-nav-link" role="menuitem">প্রেস বিবৃতি</a>
+                </li>
+                <li class="sf-nav-item" role="none">
+                    <button type="button" class="sf-nav-link" data-sf-mega="media" aria-expanded="false" aria-controls="sfMegaPanelMedia">
+                        মিডিয়া ও দস্তাবেজ <i class="bi bi-chevron-down sf-nav-caret" aria-hidden="true"></i>
+                    </button>
+                </li>
+                <li class="sf-nav-item" role="none">
+                    <a href="admission-helpdesk.html" class="sf-nav-link" role="menuitem">হেল্পডেস্ক</a>
+                </li>
+                <li class="sf-nav-item" role="none">
+                    <a href="donate.html" class="sf-nav-link" role="menuitem">অনুদান</a>
+                </li>
+                <li class="sf-nav-item" role="none">
+                    <a href="contact.html" class="sf-nav-link" role="menuitem">যোগাযোগ</a>
+                </li>
+            </ul>
+
+            <!-- Right Actions -->
+            <div class="sf-nav-actions">
+                <a href="search.html" class="sf-icon-btn" aria-label="Search" title="Search">
+                    <i class="bi bi-search" aria-hidden="true"></i>
+                </a>
+                <button type="button" id="themeToggle" class="sf-icon-btn" data-sf-theme-toggle aria-label="Toggle Theme" title="থিম পরিবর্তন করুন">
+                    <i class="bi bi-sun-fill" id="themeIcon" aria-hidden="true"></i>
+                </button>
+                <a href="join.html" class="sf-join-btn sf-join-desktop">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> যোগ দিন
+                </a>
+                <button type="button" id="sfBurger" class="sf-burger" aria-label="Open menu" aria-expanded="false" aria-controls="sfMobileMenu">
+                    <span></span>
+                    <span></span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Expanding Desktop Mega-Menu Panel -->
+        <div class="sf-mega-wrap">
+            <div class="sf-mega-clip">
+                <div class="sf-mega-inner">
+                    <!-- Organization Panel -->
+                    <div class="sf-mega-panel" id="sfMegaPanelOrg" data-sf-panel="org">
+                        <a href="about.html" class="sf-mega-link">
+                            <span class="sf-mega-num">01</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">আমাদের কথা</span>
+                                <span class="sf-mega-desc">ইতিহাস, আদর্শ ও সংগ্রামের ধারা</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="state-committee.html" class="sf-mega-link">
+                            <span class="sf-mega-num">02</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">রাজ্য কমিটি</span>
+                                <span class="sf-mega-desc">সদস্যদের পূর্ণাঙ্গ তালিকা</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="martyrs.html" class="sf-mega-link">
+                            <span class="sf-mega-num">03</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">শহীদ স্মরণ</span>
+                                <span class="sf-mega-desc">ছাত্র আন্দোলনের অমর শহীদরা</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                    <!-- Media & Documents Panel -->
+                    <div class="sf-mega-panel" id="sfMegaPanelMedia" data-sf-panel="media">
+                        <a href="programme.html" class="sf-mega-link">
+                            <span class="sf-mega-num">01</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">সংগঠনের কর্মসূচি</span>
+                                <span class="sf-mega-desc">Programme &amp; Policy</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="constitution.html" class="sf-mega-link">
+                            <span class="sf-mega-num">02</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">সংগঠনের গঠনতন্ত্র</span>
+                                <span class="sf-mega-desc">SFI Constitution</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="publications.html" class="sf-mega-link">
+                            <span class="sf-mega-num">03</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">প্রকাশনা ও ভাষ্য</span>
+                                <span class="sf-mega-desc">প্রবন্ধ, পত্রিকা ও দলিল</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                        <a href="gallery.html" class="sf-mega-link">
+                            <span class="sf-mega-num">04</span>
+                            <span class="sf-mega-meta">
+                                <span class="sf-mega-title">ফটো গ্যালারি</span>
+                                <span class="sf-mega-desc">রাজপথের মুহূর্তসমূহ</span>
+                            </span>
+                            <i class="bi bi-arrow-right sf-mega-arrow" aria-hidden="true"></i>
+                        </a>
+                    </div>
+
+                    <!-- Featured Promo Card -->
+                    <a href="https://chhatrasangram.org/" target="_blank" rel="noopener" class="sf-mega-promo">
+                        <img src="assets/images/conference.webp" alt="Chhatra Sangram" loading="lazy" decoding="async">
+                        <div class="sf-mega-promo-body">
+                            <span class="sf-mega-promo-tag">Featured Journal</span>
+                            <p class="sf-mega-promo-title">ছাত্রসংগ্রাম পত্রিকা পড়ুন ↗</p>
+                        </div>
+                    </a>
                 </div>
-                <div class="col-12 col-md-4 topbar-right text-end">
-                    <div class="social-links d-inline-block">
-                        <a aria-label="Search" class="text-white opacity-75 hover-opacity-100 me-3"
-                            href="search.html"><i class="bi bi-search"></i></a>
-                        <a aria-label="Facebook" class="text-white opacity-75 hover-opacity-100 me-3"
-                            href="https://www.facebook.com/sfiwb/" target="_blank"><i
-                                class="bi bi-facebook"></i></a>
-                        <a aria-label="Twitter" class="text-white opacity-75 hover-opacity-100 me-3"
-                            href="https://x.com/sfi_westbengal" target="_blank"><i
-                                class="bi bi-twitter-x"></i></a>
-                        <a aria-label="Instagram" class="text-white opacity-75 hover-opacity-100 me-3"
-                            href="https://www.instagram.com/sfiwb/" target="_blank"><i
-                                class="bi bi-instagram"></i></a>
-                        <a aria-label="YouTube" class="text-white opacity-75 hover-opacity-100"
-                            href="https://www.youtube.com/@sfiwestbengal" target="_blank"><i
-                                class="bi bi-youtube"></i></a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Full-Screen Numbered Mobile & Tablet Overlay Menu -->
+    <div id="sfMobileMenu" class="sf-mmenu" aria-hidden="true" role="dialog" aria-label="Mobile Navigation">
+        <ul class="sf-mmenu-list">
+            <li class="sf-mmenu-item">
+                <button type="button" class="sf-mmenu-row sf-mmenu-toggle">
+                    <span class="sf-mmenu-num">01</span>
+                    <span>সংগঠন</span>
+                    <span class="sf-mmenu-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="sf-mmenu-sub">
+                    <div class="sf-mmenu-sub-inner">
+                        <a href="about.html">আমাদের কথা</a>
+                        <a href="state-committee.html">পশ্চিমবঙ্গ রাজ্য কমিটি</a>
+                        <a href="martyrs.html">শহীদ স্মরণ</a>
                     </div>
                 </div>
+            </li>
+            <li class="sf-mmenu-item">
+                <a href="press.html" class="sf-mmenu-row">
+                    <span class="sf-mmenu-num">02</span>
+                    <span>প্রেস বিবৃতি</span>
+                </a>
+            </li>
+            <li class="sf-mmenu-item">
+                <button type="button" class="sf-mmenu-row sf-mmenu-toggle">
+                    <span class="sf-mmenu-num">03</span>
+                    <span>মিডিয়া ও দস্তাবেজ</span>
+                    <span class="sf-mmenu-plus" aria-hidden="true">+</span>
+                </button>
+                <div class="sf-mmenu-sub">
+                    <div class="sf-mmenu-sub-inner">
+                        <a href="programme.html">সংগঠনের কর্মসূচি</a>
+                        <a href="constitution.html">সংগঠনের গঠনতন্ত্র</a>
+                        <a href="publications.html">প্রকাশনা ও ভাষ্য</a>
+                        <a href="gallery.html">ফটো গ্যালারি</a>
+                    </div>
+                </div>
+            </li>
+            <li class="sf-mmenu-item">
+                <a href="admission-helpdesk.html" class="sf-mmenu-row">
+                    <span class="sf-mmenu-num">04</span>
+                    <span>ভর্তি হেল্পডেস্ক</span>
+                </a>
+            </li>
+            <li class="sf-mmenu-item">
+                <a href="donate.html" class="sf-mmenu-row">
+                    <span class="sf-mmenu-num">05</span>
+                    <span>অনুদান</span>
+                </a>
+            </li>
+            <li class="sf-mmenu-item">
+                <a href="contact.html" class="sf-mmenu-row">
+                    <span class="sf-mmenu-num">06</span>
+                    <span>যোগাযোগ</span>
+                </a>
+            </li>
+        </ul>
+
+        <div class="sf-mmenu-foot">
+            <div class="sf-mmenu-cta-row">
+                <a href="join.html" class="sf-join-btn justify-content-center">
+                    <i class="bi bi-star-fill" aria-hidden="true"></i> যোগ দিন
+                </a>
+                <a href="https://chhatrasangram.org/" target="_blank" rel="noopener" class="sf-mmenu-outline-btn">
+                    ছাত্রসংগ্রাম ↗
+                </a>
+            </div>
+            <div class="sf-mmenu-socials">
+                <div class="sf-mmenu-social-icons">
+                    <a href="https://www.facebook.com/sfiwb/" target="_blank" rel="noopener" aria-label="Facebook"><i class="bi bi-facebook"></i></a>
+                    <a href="https://x.com/sfi_westbengal" target="_blank" rel="noopener" aria-label="X"><i class="bi bi-twitter-x"></i></a>
+                    <a href="https://www.instagram.com/sfiwb/" target="_blank" rel="noopener" aria-label="Instagram"><i class="bi bi-instagram"></i></a>
+                    <a href="https://www.youtube.com/@sfiwestbengal" target="_blank" rel="noopener" aria-label="YouTube"><i class="bi bi-youtube"></i></a>
+                </div>
+                <span class="small" style="color: var(--sf-text-muted);">স্বাধীনতা • গণতন্ত্র • সমাজতন্ত্র</span>
             </div>
         </div>
     </div>
-    <header class="header d-flex align-items-center fixed-top" id="header">
-        <div class="container position-relative align-items-center justify-content-between">
-            <div class="row w-100 align-items-center">
-                <!-- Logo Image Toggler -->
-                <div class="col-10 col-xl-4">
-                    <a class="logo d-flex align-items-center me-auto" href="index.html">
-                        <img id="siteLogoImg" width="415" height="52" alt="SFI WB State Committee Logo" class="img-fluid logo-img" 
-                            src="assets/SFI-WB-WEB-LOGO-DARK.webp" />
-                    </a>
-                </div>
-                <!-- Navigation menu (Cleaned, simplified, and inline theme toggler) -->
-                <div class="col-2 col-xl-8 text-end p-0">
-                    <nav id="navmenu" class="navmenu" lang="bn">
-                        <ul>
-                            <li class="dropdown"><a href="about.html">সংগঠন <i
-                                        class="bi bi-chevron-down toggle-dropdown"></i></a>
-                                <ul>
-                                    <li><a href="about.html">আমাদের কথা</a></li>
-                                    <li><a href="state-secretariat.html">রাজ্য সম্পাদকমণ্ডলী</a></li>
-                                    <li><a href="state-committee.html">পশ্চিমবঙ্গ রাজ্য কমিটি সদস্যদের তালিকা</a></li>
-                                    <li class="dropdown"><a href="#">ডকুমেন্টস <i
-                                                class="bi bi-chevron-down toggle-dropdown"></i></a>
-                                        <ul>
-                                            <li><a href="programme.html">সংগঠনের কর্মসূচি</a></li>
-                                            <li><a href="constitution.html">সংগঠনের গঠনতন্ত্র</a></li>
-                                            <li><a href="booklets.html">সংগঠনের পুস্তিকা</a></li>
-                                        </ul>
-                                    </li>
-                                    <li><a href="gallery.html">ফটো গ্যালারি</a></li>
-                                    <li><a href="links.html">প্রাসঙ্গিক লিংক</a></li>
-                                </ul>
-                            </li>
-                            <li><a href="press.html">প্রেস বিবৃতি</a></li>
-                            <li class="dropdown"><a href="#">সোশ্যাল স্ট্রীম <i
-                                        class="bi bi-chevron-down toggle-dropdown"></i></a>
-                                <ul>
-                                    <li><a href="https://www.youtube.com/@sfiwestbengal" target="_blank">ইউটিউব
-                                            চ্যানেল</a></li>
-                                    <li><a href="https://www.facebook.com/sfiwb/" target="_blank">ফেসবুক
-                                            পেজ</a></li>
-                                    <li><a href="https://x.com/sfi_westbengal" target="_blank">এক্স (টুইটার)
-                                            হ্যান্ডেল</a></li>
-                                    <li><a href="https://www.instagram.com/sfiwb/" target="_blank">ইনস্টাগ্রাম
-                                            অ্যাকাউন্ট</a></li>
-                                </ul>
-                            </li>
-                            
-                            <li><a href="donate.html">অনুদান</a></li>
-                            <li><a href="contact.html">যোগাযোগ</a></li>
-                            <li><a href="https://chhatrasangram.org/" target="_blank" class="nav-highlight-cs">ছাত্রসংগ্রাম</a></li>
-                            <li><a href="admission-helpdesk.html" class="nav-highlight-helpdesk">ভর্তি হেল্পডেস্ক</a></li>
 
-                            <!-- Inline Theme Switcher inside the menu -->
-                            <li>
-                                <a href="#" id="themeToggle" class="nav-theme-toggle" aria-label="Toggle Theme">
-                                    <i class="fas fa-sun text-warning" id="themeIcon"></i>
-                                    <span class="theme-toggle-label d-xl-none" id="themeLabel">থিম পরিবর্তন করুন</span>
-                                </a>
-                            </li>
-                                                    <!-- Mobile Menu Footer (Social links & credits) -->
-                            <li class="mobile-menu-footer d-xl-none text-center mt-4 pt-4 border-top border-secondary border-opacity-25">
-                                <div class="mobile-social-links mb-3">
-                                    <a href="https://www.facebook.com/sfiwb/" target="_blank" class="mobile-social-icon facebook"><i class="bi bi-facebook"></i></a>
-                                    <a href="https://x.com/sfi_westbengal" target="_blank" class="mobile-social-icon twitter"><i class="bi bi-twitter-x"></i></a>
-                                    <a href="https://www.instagram.com/sfiwb/" target="_blank" class="mobile-social-icon instagram"><i class="bi bi-instagram"></i></a>
-                                    <a href="https://www.youtube.com/@sfiwestbengal" target="_blank" class="mobile-social-icon youtube"><i class="bi bi-youtube"></i></a>
-                                </div>
-                                <div class="mobile-credits small text-muted">
-                                    Made with ❤️ by <br>
-                                    <a href="https://sdepabitra.me" target="_blank" class="text-danger hover-underline fw-bold">Pabitra Banerjee</a> &amp; 
-                                    <a href="https://mbwebbers.dev" target="_blank" class="text-danger hover-underline fw-bold">MB WEBBER'S</a>
-                                </div>
-                            </li>
-                        </ul>
-                        <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
-                    </nav>
-                </div>
-            </div>
-        </div>
-    </header>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
     <!-- Particle Canvas -->
     <!-- Theme Toggle Floating -->
     <!-- Header / Navbar -->
-    <main>
-        <section class="prog-hero">
+            <main>
+        <section class="sf-doc-hero">
             <div class="container">
-                <h1>📜 এসএফআইয়ের কর্মসূচি</h1>
-                <p>আমাদের রাজনৈতিক আদর্শ ও কার্যক্রমের বিস্তারিত বিবরণ</p>
-            </div>
-        </section>
-        <section class="prog-section">
-            <div class="container">
-                <div class="prog-intro">
-                    <p>ভারতের ছাত্র ফেডারেশন (এসএফআই) স্বাধীনতা, গণতন্ত্র ও সমাজতন্ত্রের আদর্শে পরিচালিত। আমাদের
-                        কর্মসূচি ছাত্রসমাজের অধিকার রক্ষা, বৈজ্ঞানিক শিক্ষার প্রসার এবং সকল ধরনের শোষণ ও বৈষম্যের
-                        বিরুদ্ধে সংগ্রামের ভিত্তিতে গড়ে উঠেছে।</p>
-                </div>
-                <div class="prog-cards">
-                    <!-- শিক্ষা নীতি -->
-                    <div class="prog-card">
-                        <span class="prog-card-icon">📖</span>
-                        <h3>শিক্ষা নীতি</h3>
-                        <ul>
-                            <li>প্রাথমিক থেকে উচ্চশিক্ষা পর্যন্ত বিনামূল্যে শিক্ষার দাবি</li>
-                            <li>মেধাবী ও দরিদ্র ছাত্রছাত্রীদের জন্য পর্যাপ্ত ছাত্র বৃত্তি</li>
-                            <li>বেসরকারিকরণ ও বাণিজ্যিকীকরণের বিরুদ্ধে প্রতিরোধ</li>
-                            <li>বিজ্ঞানভিত্তিক ও ধর্মনিরপেক্ষ পাঠ্যক্রম নিশ্চিত করা</li>
-                            <li>প্রতিটি জেলায় কলেজ ও বিশ্ববিদ্যালয় প্রতিষ্ঠা</li>
-                        </ul>
+                <div class="sf-doc-hero-inner">
+                    <div class="sf-doc-eyebrow">কর্মসূচি ও গঠনতন্ত্র · প্রথম অংশ</div>
+                    <h1 class="sf-doc-h1">
+                        এসএফআইয়ের
+                        <span class="sf-red-accent">কর্মসূচি</span>
+                    </h1>
+                    <p class="sf-doc-lead">
+                        যে কর্মসূচির জন্য আমরা লড়াই করি। ১৯৭০ সালে তিরুবনন্তপুরমে গৃহীত, এবং ২০২২ সালে হায়দ্রাবাদ সর্বভারতীয় সম্মেলনে সর্বশেষ সংশোধিত ও হালনাগাদ।
+                    </p>
+                    <div class="sf-doc-actions">
+                        <a href="#programme-reader" class="sf-btn-primary">
+                            <i class="bi bi-book-half"></i> পড়া শুরু করুন
+                        </a>
+                        <a href="assets/programme.pdf" download class="sf-doc-btn-outline">
+                            <i class="bi bi-file-earmark-arrow-down text-danger"></i> কর্মসূচি পিডিএফ ডাউনলোড
+                        </a>
+                        <a href="constitution.html" class="sf-doc-btn-outline">
+                            <i class="bi bi-journal-text text-danger"></i> দ্বিতীয় অংশ: গঠনতন্ত্র →
+                        </a>
                     </div>
-                    <!-- গণতন্ত্র রক্ষা -->
-                    <div class="prog-card">
-                        <span class="prog-card-icon">🗳️</span>
-                        <h3>গণতন্ত্র রক্ষা</h3>
-                        <ul>
-                            <li>সকল শিক্ষা প্রতিষ্ঠানে ছাত্র সংসদ নির্বাচনের দাবি</li>
-                            <li>নিয়মিত ও নিরপেক্ষ ঘরোয়া নির্বাচন নিশ্চিত করা</li>
-                            <li>ছাত্রছাত্রীদের মতপ্রকাশের স্বাধীনতা রক্ষা</li>
-                            <li>শিক্ষা প্রতিষ্ঠানে ফ্যাসিবাদী হস্তক্ষেপের বিরোধিতা</li>
-                            <li>ছাত্র প্রতিনিধিত্ব ও জবাবদিহিতা নিশ্চিত করা</li>
-                        </ul>
+                    <div class="sf-doc-stats">
+                        <div>
+                            <span class="sf-doc-stat-label">অধ্যায়</span>
+                            <span class="sf-doc-stat-val">০৩</span>
+                        </div>
+                        <div>
+                            <span class="sf-doc-stat-label">মোট ধারা</span>
+                            <span class="sf-doc-stat-val">৪২</span>
+                        </div>
+                        <div>
+                            <span class="sf-doc-stat-label">পাঠের সময়</span>
+                            <span class="sf-doc-stat-val">২৪ মিনিট</span>
+                        </div>
                     </div>
-                    <!-- সমাজতন্ত্র -->
-                    <div class="prog-card">
-                        <span class="prog-card-icon">✊</span>
-                        <h3>সমাজতন্ত্র</h3>
-                        <ul>
-                            <li>ভারতের সামাজিক রূপান্তরের লক্ষ্যে ছাত্রদের ভূমিকা</li>
-                            <li>শ্রমিক-কৃষক ঐক্যের সাথে ছাত্র আন্দোলনের সংযোগ</li>
-                            <li>পুঁজিবাদী শোষণের বিরুদ্ধে সচেতনতা বৃদ্ধি</li>
-                            <li>মার্কসবাদী-লেনিনবাদী আদর্শে ছাত্রদের রাজনৈতিক শিক্ষা</li>
-                            <li>সামাজিক ন্যায়বিচার ও সমতার দাবিতে আন্দোলন</li>
-                        </ul>
-                    </div>
-                    <!-- সাম্প্রদায়িকতা বিরোধিতা -->
-                    <div class="prog-card">
-                        <span class="prog-card-icon">🕊️</span>
-                        <h3>সাম্প্রদায়িকতা বিরোধিতা</h3>
-                        <ul>
-                            <li>হিন্দু-মুসলিম-খ্রিষ্টান সকল ধর্মের ছাত্রদের ঐক্য</li>
-                            <li>ধর্মীয় উন্মাদনা ও বিদ্বেষের বিরুদ্ধে সক্রিয় প্রতিরোধ</li>
-                            <li>সংবিধানের ধর্মনিরপেক্ষ চরিত্র রক্ষার দাবি</li>
-                            <li>আরএসএস-বিজেপির সাম্প্রদায়িক এজেন্ডার বিরুদ্ধে লড়াই</li>
-                            <li>শিক্ষা প্রতিষ্ঠানে সাম্প্রদায়িক সম্প্রীতি বজায় রাখা</li>
-                        </ul>
-                    </div>
-                </div>
-                <div class="download-banner">
-                    <h3>📄 সম্পূর্ণ কর্মসূচি পড়ুন</h3>
-                    <p>এসএফআইয়ের পূর্ণাঙ্গ রাজনৈতিক কর্মসূচি পিডিএফ আকারে ডাউনলোড করুন।</p>
-                    <a class="btn-download" download="" href="assets/docs/sfi-programme.pdf">
-                        <svg fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round"
-                            stroke-width="2" viewbox="0 0 24 24">
-                            <path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path>
-                            <polyline points="7 10 12 15 17 10"></polyline>
-                            <line x1="12" x2="12" y1="15" y2="3"></line>
-                        </svg>
-                        কর্মসূচি পিডিএফ ডাউনলোড করুন
-                    </a>
                 </div>
             </div>
         </section>
+
+        <section id="programme-reader" class="sf-reader-section">
+            <div class="container">
+                <div class="sf-reader-layout">
+                    <aside class="sf-chapter-aside" aria-label="Programme Chapters">
+                        <span class="sf-aside-label">প্রথম অংশ · কর্মসূচি</span>
+                        <nav class="sf-aside-nav">
+                            <a href="#chap-01" class="sf-aside-link">
+                                <span class="sf-aside-num">০১</span>
+                                <span>আমাদের ঐতিহ্য</span>
+                            </a>
+                            <a href="#chap-02" class="sf-aside-link">
+                                <span class="sf-aside-num">০২</span>
+                                <span>আমাদের দৃষ্টিভঙ্গি</span>
+                            </a>
+                            <a href="#chap-03" class="sf-aside-link">
+                                <span class="sf-aside-num">০৩</span>
+                                <span>লক্ষ্য ও উদ্দেশ্য</span>
+                            </a>
+                        </nav>
+                        <div class="sf-aside-divider"></div>
+                        <span class="sf-aside-label">অন্যান্য অংশ ও দলিল</span>
+                        <nav class="sf-aside-nav">
+                            <a href="#doc-reader" class="sf-aside-link">
+                                <span class="sf-aside-num"><i class="bi bi-file-earmark-pdf"></i></span>
+                                <span>মূল পিডিএফ দেখুন</span>
+                            </a>
+                            <a href="constitution.html" class="sf-aside-link">
+                                <span class="sf-aside-num">০৪–১৩</span>
+                                <span>দ্বিতীয় অংশ: গঠনতন্ত্র →</span>
+                            </a>
+                        </nav>
+                    </aside>
+
+                    <div class="sf-article-stream">
+                        <article class="sf-chapter-block" id="chap-01">
+                            <div class="sf-chapter-head">
+                                <span class="sf-chapter-big-num">০১</span>
+                                <h2 class="sf-chapter-title">আমাদের ঐতিহ্য</h2>
+                                <div class="sf-chapter-submeta">অধ্যায় ১ / ৩ · ১১টি ধারা · ৬ মিনিট পাঠ</div>
+                            </div>
+                            <div class="sf-clauses">
+                                <div class="sf-clause-row" id="c1-1">
+                                    <a href="#c1-1" class="sf-clause-num">১.১</a>
+                                    <p class="sf-clause-text">ব্রিটিশ ঔপনিবেশিক শাসনের বিরুদ্ধে ভারতের জনগণের জাতীয় মুক্তি সংগ্রামের সাম্রাজ্যবাদ-বিরোধী, দেশপ্রেমিক, ধর্মনিরপেক্ষ, গণতান্ত্রিক ও প্রগতিশীল ঐতিহ্যকে ভারতের ছাত্র ফেডারেশন (এসএফআই) গর্বের সঙ্গে বহন করে। দেশের সেই প্রগতিশীল ছাত্র আন্দোলনের উত্তরাধিকারকে সে এগিয়ে নিয়ে চলেছে, যা সর্বদা নিজেকে বৃহত্তর সামাজিক রূপান্তরের সংগ্রামের অবিচ্ছেদ্য অংশ হিসেবে বিবেচনা করেছে। এই ঐতিহ্যকেই এসএফআই তার “স্বাধীনতা, গণতন্ত্র ও সমাজতন্ত্র!” স্লোগানে ঊর্ধ্বে তুলে ধরে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c1-2">
+                                    <a href="#c1-2" class="sf-clause-num">১.২</a>
+                                    <p class="sf-clause-text">এসএফআই এ কথা ভুলে যেতে পারে না যে, শতাব্দীর পর শতাব্দী ধরে আমাদের দেশকে ঔপনিবেশিক দাসত্ব এবং বিদেশি সাম্রাজ্যবাদ ও দেশীয় সামন্তবাদের নির্মম শোষণ সহ্য করতে হয়েছে। এর ফলে দেশের বিপুল সংখ্যাগরিষ্ঠ মানুষের জীবনে ব্যাপক দারিদ্র্য, ক্ষুধা, দুর্দশা ও সামাজিক কুপ্রথার প্রকোপ বেড়েছে এবং তাঁদের অমানবিক জীবনযাপনে বাধ্য হতে হয়েছে। সামাজিক কুসংস্কারের বিরুদ্ধে ক্রমবর্ধমান চেতনা থেকেই মহান যুক্তিবাদী চিন্তাবিদদের নেতৃত্বে সমাজ সংস্কার আন্দোলনের জন্ম হয়। ব্রিটিশ ঔপনিবেশিক শাসন ও সামন্তবাদের অবসান ঘটানোর গণসংগ্রামই স্বাধীনতার ঐতিহাসিক জাতীয় আন্দোলনের জন্ম দেয়, যেখানে ছাত্রসমাজ সক্রিয় ভূমিকা পালন করেছিল।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c1-3">
+                                    <a href="#c1-3" class="sf-clause-num">১.৩</a>
+                                    <p class="sf-clause-text">১৯৩৬ সালের ১২ আগস্ট অল ইন্ডিয়া স্টুডেন্টস ফেডারেশন (এআইএসএফ) গঠনের মধ্য দিয়ে ভারতের ছাত্রসমাজের প্রগতিশীল ও বৈপ্লবিক ধারাগুলি সংহত হয় এবং ভারতে সংগঠিত ছাত্র আন্দোলনের সূচনা ঘটে। রাজনৈতিক মতাদর্শ নির্বিশেষে সাম্রাজ্যবাদ-বিরোধিতার স্লোগানে ছাত্রসমাজকে ঐক্যবদ্ধ করার পদ্ধতিই ছিল এআইএসএফ-এর স্বতন্ত্র বৈশিষ্ট্য। পাশাপাশি, বিশ্বজুড়ে উন্নত পুঁজিবাদী দেশগুলির গভীর সংকটের বিপরীতে সোভিয়েত ইউনিয়নের দ্রুত অগ্রগতি ছাত্রদের বামপন্থী আদর্শের প্রতি আকৃষ্ট করেছিল।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c1-4">
+                                    <a href="#c1-4" class="sf-clause-num">১.৪</a>
+                                    <p class="sf-clause-text">এআইএসএফ-এর গঠনপর্বের বিতর্কগুলি দুটি মৌলিক ভিত্তিকে সুস্পষ্ট রূপ দেয়, যা পরবর্তীকালে প্রগতিশীল ছাত্র আন্দোলনকে পথ দেখিয়েছে। প্রথমটি হলো, ছাত্রদের অধিকার রক্ষায় এবং দেশের বিপুল সংখ্যাগরিষ্ঠ মানুষের প্রয়োজন মেটাতে সক্ষম একটি শিক্ষাব্যবস্থা গড়ে তোলার সংগ্রামে ছাত্রদের সংগঠিত হওয়ার অধিকার ও প্রয়োজনীয়তা। দ্বিতীয়টি হলো এই উপলব্ধি যে, এই সংগ্রাম কেবল তখনই সফল হতে পারে যখন তা সমাজের অন্যান্য অংশের বৃহত্তর গণসংগ্রামের সঙ্গে যুক্ত হয়।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c1-5">
+                                    <a href="#c1-5" class="sf-clause-num">১.৫</a>
+                                    <p class="sf-clause-text">দ্বিতীয় বিশ্বযুদ্ধ-পরবর্তী সময়ে ফ্যাসিবাদের চূড়ান্ত পরাজয়ের পাশাপাশি বিশ্বজুড়ে ঔপনিবেশিকতার বিরুদ্ধে ব্যাপক গণপ্রতিরোধ গড়ে ওঠে। এই পর্বে বিভিন্ন দেশে জাতীয় মুক্তি সংগ্রাম গতি পায় এবং ভারতও তার ব্যতিক্রম ছিল না। এআইএসএফ সেই গণসংগ্রামগুলির পাশে দাঁড়িয়েছিল এবং বহুক্ষেত্রে গুরুত্বপূর্ণ ভূমিকা পালন করেছিল। এই সংগ্রামগুলির চূড়ান্ত পরিণতিতে আমাদের দেশ রাজনৈতিক স্বাধীনতা অর্জন করে। তবে একই সময়ে ব্রিটিশদের মদতে সাম্প্রদায়িক বিভেদও গভীরতর হচ্ছিল, যার পরিণামে দেশভাগ ঘটে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c1-6">
+                                    <a href="#c1-6" class="sf-clause-num">১.৬</a>
+                                    <p class="sf-clause-text">১৯৪৭ সালের স্বাধীনতা এই আশা জাগিয়েছিল যে স্বাধীনতা সংগ্রামের প্রগতিশীল ও গণতান্ত্রিক আদর্শগুলি বাস্তবায়িত হবে। প্রথম কয়েক দশকে একটি গণতান্ত্রিক রাষ্ট্রকাঠামো গড়ে তোলা এবং অর্থনীতির ঔপনিবেশিক স্থবিরতা ভাঙার ক্ষেত্রে উল্লেখযোগ্য সাফল্য অর্জিত হয়েছিল। কিন্তু দেশের কোটি কোটি মানুষের প্রয়োজন মেটানোর তুলনায় তা ছিল অপর্যাপ্ত ও দ্বিধাগ্রস্ত। কারণ এই প্রক্রিয়ার কেন্দ্রে ছিল গভীর স্ববিরোধিতা—নতুন শাসকশ্রেণি জমিদারতন্ত্র ও সাম্রাজ্যবাদের সঙ্গে ঐতিহাসিক আপসের ভিত্তিতে পুঁজিবাদী বিকাশের পথ বেছে নিয়েছিল। ফলে সামন্ততান্ত্রিক ও আধা-সামন্তত্রিক সম্পর্কের শৃঙ্খল মূলত অক্ষতই থেকে যায়। এর ফলে অর্থনৈতিক প্রবৃদ্ধি কিংবা গণতন্ত্র—কোনোটিরই স্থায়ী ভিত্তি গড়ে ওঠেনি। শিক্ষাক্ষেত্রেও স্বাধীনতাপরবর্তীকালে কিছু অগ্রগতি হলেও তা মূলত এক শ্রেণির সুবিধাভোগীদের মধ্যেই সীমাবদ্ধ ছিল এবং সর্বজনীন ও বাধ্যতামূলক প্রাথমিক শিক্ষার সাংবিধানিক নির্দেশ মূলত অপূর্ণই থেকে যায়।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c1-7">
+                                    <a href="#c1-7" class="sf-clause-num">১.৭</a>
+                                    <p class="sf-clause-text">শাসকশ্রেণির নীতি সম্পর্কিত দৃষ্টিভঙ্গির পার্থক্য ছাত্র আন্দোলনে গুরুতর বিভাজন ডেকে আনে। নেতৃত্বের একটি অংশ তৎকালীন কংগ্রেস সরকারের নীতিকে সমর্থন করার ওপর জোর দেয়, যা ছাত্র আন্দোলনকে সরকারের নীতির লেজুড়বৃত্তিতে পরিণত করে। অপর অংশটি সরকারের গণবিরোধী নীতির বিরুদ্ধে ছাত্রসমাজকে সংগঠিত করার পক্ষে দাঁড়ায়। প্রথম মতাদর্শটির আধিপত্যের ফলে ষাটের দশকের মধ্যেই এআইএসএফ তৎকালীন কংগ্রেস সরকারের ছাত্রবিরোধী ও জনবিরোধী নীতির বিরুদ্ধে সংগ্রামের সক্ষমতা হারিয়ে ফেলে। এর ফলে বিভিন্ন রাজ্য সংগঠন স্বাধীনভাবে কাজ করতে বাধ্য হয়। এআইএসএফ-এর পূর্বতন উজ্জ্বল ঐতিহ্যে প্রোথিত একটি নতুন সংগ্রামী সংগঠন গড়ে তোলা অত্যাবশ্যক হয়ে ওঠে, যার ফলে ১৯৭০ সালের ২৭ থেকে ৩০ ডিসেম্বর তিরুবনন্তপুরমে অনুষ্ঠিত সর্বভারতীয় সম্মেলনে ভারতের ছাত্র ফেডারেশন (এসএফআই) গঠিত হয়।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c1-8">
+                                    <a href="#c1-8" class="sf-clause-num">১.৮</a>
+                                    <p class="sf-clause-text">প্রতিষ্ঠালগ্ন থেকেই এসএফআই ‘অধ্যয়ন ও সংগ্রাম’ (Study & Struggle) স্লোগানটিকে সফলভাবে তুলে ধরেছে এবং সামাজিক বিপ্লবের নেতৃত্ব ছাত্রসমাজের হাতে ন্যস্তকারী বিভ্রান্তিকর ‘ছাত্র শক্তি’ (Student Power) তত্ত্বকে কার্যকরভাবে প্রতিহত করেছে। গণতান্ত্রিক অধিকারের ওপর আক্রমণের বিরুদ্ধে এসএফআই দৃঢ়ভাবে রুখে দাঁড়িয়েছে এবং জরুরি অবস্থার বিরুদ্ধে সংগ্রাম করেছে। এর “সবার জন্য শিক্ষা, সবার জন্য কাজ” স্লোগান দেশের ছাত্রসমাজের মধ্যে ব্যাপক সাড়া ফেলে, যা তাদের আন্দোলন ও সংগঠনের পতাকাতলে সমবেত করে। এসএফআই ধারাবাহিকভাবে বিশ্বজুড়ে সাম্রাজ্যবাদ-বিরোধী জাতীয় মুক্তি আন্দোলনগুলির প্রতি সংহতি জানিয়ে এসেছে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c1-9">
+                                    <a href="#c1-9" class="sf-clause-num">১.৯</a>
+                                    <p class="sf-clause-text">১৯৮৬ সালে নতুন শিক্ষানীতি প্রবর্তনের মধ্য দিয়ে সরকারি শিক্ষাব্যবস্থার ওপর নতুন করে আক্রমণ নেমে আসে। সরকারি খাতে শিক্ষার পরিসর ব্যাপকভাবে সংকুচিত করার এই প্রস্তাবগুলির বিরুদ্ধে এসএফআই ঐক্যবদ্ধ সংগ্রামের সূচনা করে। মণ্ডল কমিশনের সুপারিশের বিরুদ্ধে সংরক্ষণ-বিরোধী আন্দোলনকেও এসএফআই তার নীতিগত অবস্থানের জোরে মোকাবিলা করতে সক্ষম হয়েছিল। দেশের ঐক্য ও সংহতি, সাম্প্রদায়িক সম্প্রীতি এবং সামাজিক ন্যায়বিচারের রক্ষায় এসএফআই সংগ্রাম করেছে এবং এই সংগ্রামগুলিতে বীরত্বপূর্ণ আত্মত্যাগ করেছে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c1-10">
+                                    <a href="#c1-10" class="sf-clause-num">১.১০</a>
+                                    <p class="sf-clause-text">এসএফআই সম্পূর্ণ সচেতন যে, আমাদের দেশের ওপর নয়া-উদারবাদী অর্থনৈতিক নীতি চাপিয়ে দেওয়া বিপুল সংখ্যাগরিষ্ঠ মানুষের জন্য বিপর্যয়কর, যা বৃহৎ সংখ্যক ছাত্রছাত্রীকে শিক্ষা ও কর্মসংস্থানের সুযোগ থেকে বঞ্চিত করছে। অন্যদিকে, দক্ষিণপন্থী সাম্প্রদায়িক শক্তিগুলি বিভিন্ন সম্প্রদায়ের মধ্যে বিভেদ সৃষ্টি করে তাদের ঘৃণা ও ধর্মীয় উন্মাদনার রাজনীতি প্রচারের লক্ষ্যে আমাদের শিক্ষাব্যবস্থার ন্যূনতম গণতান্ত্রিক ও ধর্মনিরপেক্ষ চরিত্রকেও সুপরিকল্পিতভাবে ধ্বংস করছে। ছাত্রদের অধিকার রক্ষায় এবং আমাদের প্রজাতন্ত্রের ধর্মনিরপেক্ষ, গণতান্ত্রিক চরিত্র ও সার্বভৌমত্ব সমুন্নত রাখতে এসএফআই এই দ্বিমুখী বিপদের বিরুদ্ধে সংগ্রামের অগ্রভাগে রয়েছে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c1-11">
+                                    <a href="#c1-11" class="sf-clause-num">১.১১</a>
+                                    <p class="sf-clause-text">পূর্ববর্তী প্রজন্মের ছাত্রসমাজ ব্রিটিশ শাসনের হাত থেকে রাজনৈতিক স্বাধীনতা অর্জনের সংগ্রামে তাদের গর্বিত ও গৌরবময় ভূমিকা পালন করেছে। তাদের দৃষ্টান্ত অনুসরণ করে পরাধীনতা, পশ্চাৎপদতা ও দারিদ্র্যের অভিশপ্ত উত্তরাধিকার দূর করা এবং দেশের মানুষের জন্য একটি প্রকৃত স্বাধীন, সমৃদ্ধ ও প্রগতিশীল ভবিষ্যতের ভিত্তি স্থাপনের সংগ্রামে সক্রিয় ভূমিকা নেওয়া আমাদের প্রজন্মের ছাত্রদের ঐতিহাসিক ও দেশপ্রেমিক কর্তব্য। এসএফআই ছাত্রসমাজের সামনে এমন একটি কর্মসূচি তুলে ধরছে, যা তাদের একটি গণতান্ত্রিক, বিজ্ঞানসম্মত ও প্রগতিশীল শিক্ষাব্যবস্থা অর্জনের পথ দেখায়। এবং সব ধরনের শোষণমুক্ত একটি সমাজতান্ত্রিক সমাজ প্রতিষ্ঠার আপোষহীন সংগ্রামকে এগিয়ে নিয়ে যাওয়ার অঙ্গীকার করছে।</p>
+                                </div>
+                            </div>
+                            <div class="sf-chapter-star" aria-hidden="true">★</div>
+                        </article>
+                        <article class="sf-chapter-block" id="chap-02">
+                            <div class="sf-chapter-head">
+                                <span class="sf-chapter-big-num">০২</span>
+                                <h2 class="sf-chapter-title">আমাদের দৃষ্টিভঙ্গি</h2>
+                                <div class="sf-chapter-submeta">অধ্যায় ২ / ৩ · ১৪টি ধারা · ৯ মিনিট পাঠ</div>
+                            </div>
+                            <div class="sf-clauses">
+                                <div class="sf-clause-row" id="c2-1">
+                                    <a href="#c2-1" class="sf-clause-num">২.১</a>
+                                    <p class="sf-clause-text">সবার জন্য শিক্ষা ও কাজ সুনিশ্চিত করতে একটি গণতান্ত্রিক, বিজ্ঞানসম্মত ও প্রগতিশীল শিক্ষাব্যবস্থা প্রতিষ্ঠার প্রয়াসে দেশের ছাত্রসমাজকে নেতৃত্ব দেওয়ার ঐতিহাসিক দায়িত্ব এসএফআই গ্রহণ করেছে। ছাত্রসমাজ সমাজেরই একটি অবিচ্ছেদ্য অংশ এবং তাদের জীবনযাত্রা ও শিক্ষার মানোন্নয়ন আমাদের সমাজের সার্বিক বিকাশের ওপর নির্ভরশীল ও তার দ্বারা নির্ধারিত। অতএব, দেশের আর্থ-সামাজিক, রাজনৈতিক ও সাংস্কৃতিক পরিস্থিতি এবং তার আমূল সার্বিক উন্নয়ন ও অগ্রগতির প্রতি তারা গভীর আগ্রহ না দেখিয়ে পারে না।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c2-2">
+                                    <a href="#c2-2" class="sf-clause-num">২.২</a>
+                                    <p class="sf-clause-text">শিক্ষা, কর্মসংস্থানের সুযোগ ও কাজের অধিকারের প্রতিটি দাবি, বাকস্বাধীনতা, সমবেত হওয়া ও সংগঠন করার মতো নাগরিক অধিকার রক্ষার প্রতিটি স্লোগান এবং যেকোনো অন্যায় বা নিপীড়নের বিরুদ্ধে প্রতিটি প্রতিবাদ অনিবার্যভাবেই রাষ্ট্রের নীতির সাথে যুক্ত হয়ে পড়ে এবং একটি রাজনৈতিক চরিত্র ধারণ করে। এই বাস্তবতার মুখোমুখি দাঁড়িয়ে ‘ছাত্রদের রাজনীতি থেকে দূরে থাকা উচিত’ এবং ‘শিক্ষা হওয়া উচিত অরাজনৈতিক’—এমন দেউলিয়া স্লোগানকে সমর্থন করা ভণ্ডামি মাত্র। এসএফআই মনে করে যে, এ ধরনের প্রতারণামূলক স্লোগানের পেছনে রাজনৈতিক উদ্দেশ্য হলো ছাত্রসমাজকে রাজনৈতিক অজ্ঞতায় আটকে রাখা, যাতে শাসকশ্রেণির জনবিরোধী নীতির কঠোর পরিণতি তাদের কাছে গোপন থাকে এবং রক্ষণশীল, শোষণমূলক সমাজব্যবস্থা টিকে থাকে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c2-3">
+                                    <a href="#c2-3" class="sf-clause-num">২.৩</a>
+                                    <p class="sf-clause-text">স্বাধীনতার পাঁচ দশকেরও বেশি সময় পেরিয়ে যাওয়ার পরও রাষ্ট্র সর্বজনীন প্রাথমিক শিক্ষা প্রদানে চরমভাবে ব্যর্থ হয়েছে। বিদ্যালয়ে যাওয়ার আগ্রহ থাকা সত্ত্বেও চরম দারিদ্র্যের কারণে লক্ষ লক্ষ শিশু শিশুশ্রমিক হিসেবে কাজ করতে বাধ্য হচ্ছে। তাদের আর্থ-সামাজিক অবস্থার আমূল পরিবর্তন ছাড়া যেমন শিশুশ্রমের ঘৃণ্য প্রথা বিলুপ্ত করা যাবে না, তেমনি সর্বজনীন প্রাথমিক শিক্ষার লক্ষ্যও অর্জন করা যাবে না। শিক্ষাপ্রতিষ্ঠানের সংখ্যায় যেটুকু প্রসার ঘটেছে তাও কেবল মুষ্টিমেয় কিছু সুবিধাভোগীর মধ্যেই সীমাবদ্ধ; প্রাক-প্রাথমিক থেকে বিশ্ববিদ্যালয় পর্যন্ত শিক্ষার সুযোগ থেকে শ্রমজীবী মানুষের বিশাল অংশ আজও বঞ্চিত। ব্যাপক বাণিজ্যিকীকরণ এবং শিক্ষায় অর্থায়নের দায়িত্ব থেকে রাষ্ট্রের সরে দাঁড়ানো সরকারি শিক্ষাব্যবস্থাকে রুদ্ধ করেছে এবং শিক্ষার মান ও প্রবেশাধিকারের দ্রুত অবনতি ঘটিয়েছে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c2-4">
+                                    <a href="#c2-4" class="sf-clause-num">২.৪</a>
+                                    <p class="sf-clause-text">এসএফআই মনে করে যে সবার জন্য শিক্ষা নিশ্চিত করা রাষ্ট্রের দায়িত্ব। গত শতাব্দীর শেষ দশকগুলি থেকে নয়া-উদারবাদী সংস্কারের গভীরতার সঙ্গে সঙ্গে দেশে শিক্ষা বিস্তারের দায়িত্ব থেকে রাষ্ট্র নিজেকে সরিয়ে নিয়েছে। রাষ্ট্রের এই ব্যর্থতার সুযোগে দেশজুড়ে বেসরকারি শিক্ষাপ্রতিষ্ঠান ব্যাঙের ছাতার মতো গজিয়ে উঠেছে, যার ফলে ফি বৃদ্ধি, ভর্তি নীতি এবং গণতান্ত্রিক অধিকারের ওপর বিপর্যয়কর প্রভাব পড়ছে। এই বাস্তবতার প্রেক্ষিতে এসএফআই দাবি করে যে রাষ্ট্রকে উচ্চশিক্ষা প্রদানের দায়িত্ব পালন করতে হবে এবং বেসরকারি শিক্ষাপ্রতিষ্ঠানগুলির ক্ষেত্রে—বিশেষত ভর্তি, ফি ও পাঠ্যক্রমের বিষয়ে—সামাজিক নিয়ন্ত্রণ সুনিশ্চিত করার ব্যবস্থা গড়ে তুলতে হবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c2-5">
+                                    <a href="#c2-5" class="sf-clause-num">২.৫</a>
+                                    <p class="sf-clause-text">বিদ্যমান শিক্ষাব্যবস্থা দেশের বিপুল প্রাকৃতিক ও মানবসম্পদের বিকাশ ঘটাতে এবং আমাদের দেশের বিশাল উন্নয়ন সম্ভাবনাকে কাজে লাগাতে অক্ষম হওয়ায় এসএফআই তার তীব্র সমালোচনা করে। শিক্ষার পাঠ্যক্রমে ঔপনিবেশিক প্রভাব এখনও প্রায় অপরিবর্তিত রয়েছে। কেন্দ্রীয় সরকার ক্রমাগত দেশের যুক্তরাষ্ট্রীয় চরিত্রকে ক্ষুণ্ণ করে চলেছে এবং শিক্ষানীতি প্রণয়নে মূল ক্ষমতা নিজের হাতে কুক্ষিগত করার চেষ্টা করছে। শিক্ষাজগতের, বিশেষত ছাত্রদের গণতান্ত্রিক অধিকারের ওপর আক্রমণ আজ নিত্যনৈমিত্তিক ঘটনায় পরিণত হয়েছে। সারাদেশে ছাত্রদের সংগঠন গড়া ও প্রতিনিধি নির্বাচনের মৌলিক অধিকার কেড়ে নেওয়া হচ্ছে এবং ছাত্র প্রতিরোধকে প্রায়শই নৃশংস দমনপীড়নের মুখে পড়তে হচ্ছে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c2-6">
+                                    <a href="#c2-6" class="sf-clause-num">২.৬</a>
+                                    <p class="sf-clause-text">দেশের ক্রমাবনতিশীল কর্মসংস্থান পরিস্থিতির কারণে যুবসমাজের ভবিষ্যৎ গভীর সংকটে। বেসরকারি শিল্প ও পরিষেবা খাতে গতিশীলতার অভাব এবং সরকারি খাতের সংকোচন কর্মসংস্থানের সুযোগকে সীমিত করে দিয়েছে। সাধারণভাবে এবং বিশেষত শিক্ষিত যুবকদের মধ্যে ক্রমবর্ধমান বেকারত্ব শিক্ষাক্ষেত্রে ব্যয়িত বিপুল সামাজিক ও আর্থিক বিনিয়োগকে অর্থহীন করে তুলছে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c2-7">
+                                    <a href="#c2-7" class="sf-clause-num">২.৭</a>
+                                    <p class="sf-clause-text">শিক্ষার সমস্যা ও তার বিকাশ কিংবা বেকারত্বের সংকটকে সামগ্রিক আর্থ-সামাজিক পরিস্থিতি থেকে বিচ্ছিন্ন করে বোঝা সম্ভব নয়। একদিকে সামন্ততান্ত্রিক ভূমি-সম্পর্ক এবং অন্যদিকে একচেটিয়া ও সাম্রাজ্যবাদী পুঁজির আধিপত্য আমাদের দেশের শিল্পায়নের গতিকে শৃঙ্খলিত করেছে। ব্যাপক ভূমি সংস্কারের অভাবে কৃষি আয় মুষ্টিমেয় কিছু মানুষের হাতে কেন্দ্রীভূত হয়ে রয়েছে। এর ফলে শিল্পপণ্যের জন্য বিস্তৃত ও কার্যকর চাহিদা সৃষ্টি হয়নি, যা শিল্পায়ন প্রক্রিয়াকে ত্বরান্বিত করতে পারত। একচেটিয়া ও বিদেশি পুঁজি অপেক্ষাকৃত ক্ষুদ্র দেশীয় শিল্পগুলিকে বন্ধ হতে বাধ্য করছে। এ ধরনের বাধার মুখে টেকসই শিল্পায়ন কখনোই গড়ে উঠতে পারেনি। এই ভারসাম্যহীন শিল্পায়ন কর্মসংস্থান এবং দক্ষ জনশক্তির কার্যকর চাহিদা সৃষ্টিতে ব্যর্থ হয়েছে। অর্থনীতিতে প্রশিক্ষিত ও শিক্ষিত শ্রমের পর্যাপ্ত চাহিদা না থাকায় শিক্ষার বিস্তার ও বিকাশের স্বাভাবিক প্রক্রিয়াও পিছিয়ে পড়েছে। পরিশেষে, প্রকৃত অর্থনীতির—শিল্প ও কৃষির—কার্যকর ও বাস্তব বিকাশই ব্যাপক কর্মসংস্থান, শিক্ষা এবং সার্বিক সমৃদ্ধির জন্য অপরিহার্য। এই উপলব্ধির আলোকে, দেশে ব্যাপক কর্মসংস্থান সৃষ্টি এবং তার সাথে সাথে শিক্ষার প্রসার ও বিকাশের লক্ষ্যে ভূমি সংস্কার এবং একচেটিয়া ও সাম্রাজ্যবাদী পুঁজির শৃঙ্খলমুক্তিই হলো কেন্দ্রীয় কর্তব্য।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c2-8">
+                                    <a href="#c2-8" class="sf-clause-num">২.৮</a>
+                                    <p class="sf-clause-text">উচ্চশিক্ষা প্রতিষ্ঠানগুলি একটি দেশের বৌদ্ধিক স্বনির্ভরতা গঠনে গুরুত্বপূর্ণ ভূমিকা পালন করে। শিক্ষার ওপর সাম্রাজ্যবাদী বিশ্বায়নের আক্রমণ আসলে তৃতীয় বিশ্বের ওপর তার আধিপত্য স্থায়ী করার সাম্রাজ্যবাদী কৌশলেরই অংশ—যাতে উচ্চশিক্ষা প্রতিষ্ঠানগুলিতে প্রাকৃতিক ও সমাজবিজ্ঞানে স্বাধীন চিন্তা ও গবেষণাকে ধ্বংস করা যায়, যা যেকোনো দেশের সার্বভৌমত্ব ও স্বনির্ভরতা রক্ষার জন্য অত্যন্ত জরুরি। এসএফআই বর্তমান শিক্ষাব্যবস্থার আমূল সংস্কারের জরুরি প্রয়োজনীয়তা অনুভব করে। শিক্ষার প্রতিটি স্তরে সমান সুযোগের প্রবেশাধিকার নিশ্চিত করতে হবে। এসএফআই এমন একটি বিজ্ঞানসম্মত ও গণতান্ত্রিক শিক্ষাব্যবস্থার দাবি জানায় যা ছাত্রদের সমস্ত সামর্থ্য ও বিশেষ মেধার বিকাশ ঘটাতে সক্ষম এবং আমাদের জনগণ ও দেশের দ্রুত উন্নয়নে সহায়ক হবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c2-9">
+                                    <a href="#c2-9" class="sf-clause-num">২.৯</a>
+                                    <p class="sf-clause-text">সোভিয়েত ইউনিয়ন ও পূর্ব ইউরোপের দেশগুলিতে সমাজতন্ত্রের বিপর্যয় মার্কিন-নেতৃত্বাধীন সাম্রাজ্যবাদের জন্য বিশ্বব্যাপী তার অর্থনৈতিক, রাজনৈতিক ও সামরিক শক্তি ব্যবহার করে আক্রমণাত্মকভাবে আধিপত্য প্রতিষ্ঠার পথ প্রশস্ত করেছে। বিশ্বায়নের নয়া অর্থনৈতিক সংস্কারের শোষণমূলক চরিত্র থেকে দৃষ্টি ঘোরানো এবং নিজের আধিপত্য বজায় রাখার জন্য সাম্রাজ্যবাদ লুণ্ঠনমূলক যুদ্ধের আশ্রয় নিয়েছে। বিপুল পারমাণবিক অস্ত্রভান্ডার নিয়ে যুক্তরাষ্ট্র ন্যূনতম আন্তর্জাতিক নীতি ও চুক্তিকেও অগ্রাহ্য করে এবং জাতিসংঘের মতো বহুপাক্ষিক বিশ্ব মঞ্চগুলিকে উপেক্ষা করে আগ্রাসী সামরিকবাদ প্রদর্শন করছে। এসএফআই বিশ্বশান্তি ও পারমাণবিক নিরস্ত্রীকরণের প্রতি তার গভীর অঙ্গীকার ঘোষণা করছে এবং সাম্রাজ্যবাদী আধিপত্যের বিরুদ্ধে স্বাধীনতা, গণতন্ত্র, আঞ্চলিক অখণ্ডতা, জাতীয় স্বাধীনতা ও সমাজতন্ত্রের জন্য সংগ্রামরত বিশ্বের সকল প্রগতিশীল শক্তির প্রতি সংহতি জানাচ্ছে। এসএফআই মার্কিন সাম্রাজ্যবাদকে মানবজাতির প্রধান শত্রু হিসেবে তীব্র নিন্দা জানায় এবং সাম্রাজ্যবাদকে চিরতরে নির্মূল করার সংগ্রামে বিশ্বের সকল প্রগতিশীল, সাম্রাজ্যবাদ-বিরোধী শক্তির সাথে হাত মেলানোর দৃঢ় প্রত্যয় ঘোষণা করে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c2-10">
+                                    <a href="#c2-10" class="sf-clause-num">২.১০</a>
+                                    <p class="sf-clause-text">সাম্রাজ্যবাদী বিশ্বায়নের ফলে সৃষ্ট অনিশ্চয়তা, অসম উন্নয়ন ও বঞ্চনা মৌলবাদী ও উগ্র প্রাদেশিক/জাতীয়তাবাদী শক্তিগুলির উত্থানের জন্য উর্বর ক্ষেত্র তৈরি করেছে। জনগণের ঐক্য বিনষ্ট করার ক্ষমতার কারণে এই শক্তিগুলি প্রায়শই সাম্রাজ্যবাদের মদত পেয়েছে। সাম্রাজ্যবাদী আগ্রাসন, যা আসলে রাষ্ট্রীয় সন্ত্রাসবাদ ছাড়া আর কিছুই নয়, এবং এই শক্তিগুলির হিংসা পরস্পরের অস্তিত্বের ন্যায্যতা খোঁজে। সর্বপ্রকার সন্ত্রাসবাদ ও মৌলবাদ আমাদের জাতীয় ঐক্য ও সংহতির প্রতি গুরুতর হুমকি। সন্ত্রাস দমনের নামে রাষ্ট্র কর্তৃক গণতান্ত্রিক অধিকার খর্ব করারও বিরোধী এসএফআই। এসএফআই দেশের ঐক্য ও সংহতি রক্ষা করে এবং বিশ্বাস করে যে কেবল ছাত্র ও অন্যান্য গণসমাবেশের মাধ্যমেই তা সুরক্ষিত রাখা সম্ভব।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c2-11">
+                                    <a href="#c2-11" class="sf-clause-num">২.১১</a>
+                                    <p class="sf-clause-text">আমাদের দেশে বিভেদকামী প্রবণতাগুলির সবচেয়ে বিপজ্জনক প্রকাশ হলো সঙ্ঘ পরিবারের সাম্প্রদায়িক ফ্যাসিবাদী নীতি। সাম্প্রদায়িক শক্তিগুলি নিজেদের কায়েমি স্বার্থ চরিতার্থ করতে শিক্ষাব্যবস্থাকে সাম্প্রদায়িক বিষ ছড়ানোর মাধ্যম হিসেবে ব্যবহার করছে। দেশের ধর্মনিরপেক্ষ কাঠামো ভেঙে ফেলার জন্য তারা তাদের হাতের সমস্ত উপায় ব্যবহার করছে। এই সংখ্যাগুরু সাম্প্রদায়িকতা পাল্টা সংখ্যালঘু সাম্প্রদায়িকতার জন্ম দেয় এবং বিপরীতক্রমে তা বৃদ্ধি পায়, যা জনগণের স্বার্থের জন্য চরম ক্ষতিকর।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c2-12">
+                                    <a href="#c2-12" class="sf-clause-num">২.১২</a>
+                                    <p class="sf-clause-text">উদারীকরণের এই পর্বটি জনগণের গণতান্ত্রিক অধিকারের ওপর ক্রমবর্ধমান আক্রমণেরও পর্ব। যে বিচারব্যবস্থাকে অধিকারের রক্ষক হিসেবে দেখা হয়, তা ক্রমশ এই নীতিগুলির দ্বারা প্রভাবিত হচ্ছে—যা একাধিক জনবিরোধী রায়ের মাধ্যমে স্পষ্ট। এর পাশাপাশি বিচারব্যবস্থার একটি অংশের দুর্নীতিগ্রস্ত কার্যকলাপ মানুষের আস্থা নষ্ট করছে। নীতিগতভাবে ধনী ও দরিদ্র উভয়েই আইনের চোখে সমান হলেও, বাস্তবে বিচারব্যবস্থা শোষক শ্রেণির স্বার্থই রক্ষা করে চলেছে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c2-13">
+                                    <a href="#c2-13" class="sf-clause-num">২.১৩</a>
+                                    <p class="sf-clause-text">ছাত্র আন্দোলন শ্রমিক, কৃষক ও অন্যান্য প্রগতিশীল শক্তির বৃহত্তর গণতান্ত্রিক আন্দোলনের একটি অবিচ্ছেদ্য অংশ। দেশের সকল প্রগতিশীল ও গণতান্ত্রিক শক্তির সম্মিলিত ও ঐক্যবদ্ধ প্রচেষ্টা ছাড়া এটি যেমন তার তাৎক্ষণিক দৈনন্দিন দাবি আদায় করতে পারে না, তেমনি তার লক্ষ্য ও উদ্দেশ্যও পূরণ করতে পারে না। ন্যায় ও সমতাভিত্তিক সমাজব্যবস্থার সংগ্রামে দেশের সকল গণতান্ত্রিক শক্তির ঐক্যের গুরুত্ব সম্পর্কে এসএফআই তার কর্মীদের নিরন্তর শিক্ষিত করবে এবং বৃহত্তর ছাত্রসমাজের মধ্যে তা প্রচার করবে। এই লক্ষ্যেই এটি শ্রমিক, কৃষক ও মধ্যবিত্ত শ্রেণির গণতান্ত্রিক আন্দোলনের সহযোগিতা ও সমর্থন কামনা করে এবং এই সমস্ত আন্দোলন ও তাদের আকাঙ্ক্ষার প্রতি পূর্ণ সহযোগিতা ও সমর্থন জানায়। এটি শ্রমিক, কৃষক, নারী, দলিত ও আদিবাসীদের ওপর সমস্ত শোষণ ও নিপীড়নের বিরুদ্ধে সোচ্চার হয়।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c2-14">
+                                    <a href="#c2-14" class="sf-clause-num">২.১৪</a>
+                                    <p class="sf-clause-text">একটি প্রগতিশীল দৃষ্টিভঙ্গিসম্পন্ন ছাত্র সংগঠন হিসেবে, এসএফআই বৈজ্ঞানিক সমাজতন্ত্র কী এবং তা অর্জনের সঠিক উপায় ও পদ্ধতি কী—সে বিষয়ে মুক্ত ও অকপট আলোচনাকে উৎসাহিত করতে আগ্রহী। ভারতের ছাত্র ফেডারেশন (এসএফআই) নিজেকে ছাত্রদের একটি ঐক্যবদ্ধ ও ব্যাপক গণসংগঠন হিসেবে ঘোষণা করে—কোনো রাজনৈতিক দল হিসেবে নয়; তবে এর মূল লক্ষ্য ছাত্রসমাজের উন্নতি ও কল্যাণ, এবং এটি সংগঠনের স্বাধীন, বিজ্ঞানসম্মত, প্রগতিশীল, গণতান্ত্রিক ও ধর্মনিরপেক্ষ চরিত্রকে পরম নিষ্ঠার সাথে রক্ষা করার অঙ্গীকার করে।</p>
+                                </div>
+                            </div>
+                            <div class="sf-chapter-star" aria-hidden="true">★</div>
+                        </article>
+                        <article class="sf-chapter-block" id="chap-03">
+                            <div class="sf-chapter-head">
+                                <span class="sf-chapter-big-num">০৩</span>
+                                <h2 class="sf-chapter-title">লক্ষ্য ও উদ্দেশ্য</h2>
+                                <div class="sf-chapter-submeta">অধ্যায় ৩ / ৩ · ১৭টি ধারা · ৯ মিনিট পাঠ</div>
+                            </div>
+                            <div class="sf-clauses">
+                                <div class="sf-clause-row" id="c3-1">
+                                    <a href="#c3-1" class="sf-clause-num">৩.১</a>
+                                    <p class="sf-clause-text">ছাত্রসমাজের উন্নতি ও কল্যাণের লক্ষ্যে একটি শক্তিশালী ও সুসংহত ছাত্র আন্দোলন গড়ে তুলতে দেশের বিদ্যালয়, মহাবিদ্যালয়, বিশ্ববিদ্যালয় ও অন্যান্য শিক্ষাপ্রতিষ্ঠানের ছাত্রছাত্রীদের এবং বিদেশে অধ্যয়নরত ভারতীয় ছাত্রছাত্রীদের নিজের পতাকাতলে সংগঠিত করার দায়িত্ব এসএফআই গ্রহণ করে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-2">
+                                    <a href="#c3-2" class="sf-clause-num">৩.২</a>
+                                    <p class="sf-clause-text">ব্যাপক ভূমি সংস্কার বাস্তবায়ন, আন্তর্জাতিক লগ্নী পুঁজি এবং দেশীয় একচেটিয়া পুঁজিবাদের নাগপাশ থেকে মুক্তির মাধ্যমে সবার জন্য শিক্ষা ও কাজ সুনিশ্চিত করে একটি গণতান্ত্রিক, বিজ্ঞানসম্মত, ধর্মনিরপেক্ষ ও প্রগতিশীল শিক্ষাব্যবস্থা প্রতিষ্ঠার লক্ষ্য পূরণের জন্য এসএফআই সংগ্রাম করে। শ্রমিক, কৃষক ও অন্যান্য প্রগতিশীল শক্তির বৃহত্তর গণতান্ত্রিক আন্দোলনের সংগ্রামে ছাত্রসমাজকে সংগঠিত করার মাধ্যমে এসএফআই এই লক্ষ্য অর্জন করতে চায়।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-3">
+                                    <a href="#c3-3" class="sf-clause-num">৩.৩</a>
+                                    <p class="sf-clause-text">একটি ভবিষ্যৎমুখী ও প্রগতিশীল ছাত্র সংগঠন হিসেবে এসএফআই তার পতাকায় “স্বাধীনতা, গণতন্ত্র ও সমাজতন্ত্র” খোদাই করবে। এই দৃষ্টিভঙ্গি নিয়েই এসএফআই সকল প্রকার শোষণমুক্ত একটি সমাজ গড়ে তোলার সংগ্রামে প্রতিশ্রুতিবদ্ধ। আমাদের জনগণ ও দেশের মুক্তির সংগ্রামে বাধা সৃষ্টিকারী সমস্ত বিজাতীয় প্রবণতা ও দৃষ্টিভঙ্গির বিরুদ্ধে এটি লড়াই করবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-4">
+                                    <a href="#c3-4" class="sf-clause-num">৩.৪</a>
+                                    <p class="sf-clause-text">একটি পরিপূর্ণ ও অর্থবহ শিক্ষার জন্য প্রয়োজনীয় সমস্ত সুযোগ-সুবিধা—হোস্টেল, গ্রন্থাগার ও পরীক্ষাগার, খেলাধুলা ও শরীরচর্চা, সংস্কৃতি ও বিনোদন এবং অন্যান্য শিক্ষামূলক ও সামাজিক কার্যক্রম—যাতে পর্যাপ্ত পরিমাণে এবং সকল শিক্ষার্থীর নাগালের মধ্যে থাকে, তা সুনিশ্চিত করতে এসএফআই নিরন্তর কাজ করবে। ছাত্রদের সমস্ত ন্যায্য ও গণতান্ত্রিক অধিকার অর্জনের জন্য এসএফআই অবিরাম সংগ্রাম করবে। এটি ছাত্রদের গণতান্ত্রিক ও স্বাধীন মতপ্রকাশ ও আচরণের অধিকার, ছাত্র সংসদ ও সংগঠন গড়ার অধিকার, সমবেত হওয়ার অধিকার এবং শিক্ষাপ্রতিষ্ঠানের পরিচালনায় ও ছাত্রজীবনের শিক্ষামূলক এবং অন্যান্য সমস্ত কার্যক্রমে অংশগ্রহণের অধিকার আদায়ের জন্য লড়াই ও কাজ করবে। ছাত্রদের মধ্যে জ্ঞানার্জনের আকাঙ্ক্ষা জাগ্রত করতে এবং স্বশিক্ষা ও আত্ম-শৃঙ্খলার চর্চা গড়ে তুলতে এসএফআই সচেষ্ট থাকবে। শিক্ষক, শিক্ষাকর্মী, অভিভাবক, ছাত্র এবং শিক্ষাজগতের অন্যান্য অংশের মধ্যে নিবিড় সম্পর্ক গড়ে তুলতে এবং পারস্পরিক শ্রদ্ধা ও সম্মানবোধ বিকাশে এসএফআই আরও সচেষ্ট হবে। ছাত্রসমাজ ও শিক্ষাজগতের বাকি অংশের মধ্যে বিভেদ সৃষ্টির যেকোনো অপচেষ্টাকে এসএফআই ক্লান্তিহীনভাবে প্রতিহত করবে। দেশের অন্যান্য গণতান্ত্রিক ও শ্রমজীবী অংশের থেকে ছাত্রসমাজকে বিচ্ছিন্ন করার সকল প্রচেষ্টারও এটি বিরোধিতা করবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-5">
+                                    <a href="#c3-5" class="sf-clause-num">৩.৫</a>
+                                    <p class="sf-clause-text">প্রয়োজনীয় জ্ঞান ও আলোকপ্রাপ্তির জন্য মানববিদ্যা ও বিজ্ঞানসমূহের নিষ্ঠাবান ও পরিশ্রমী অধ্যয়নের কর্তব্য ও প্রয়োজনীয়তার ওপর গুরুত্ব আরোপ করার পাশাপাশি, এসএফআই ছাত্রদের মধ্যে রাজনৈতিক ও সামাজিক জ্ঞান এবং চেতনার তৃষ্ণা জাগিয়ে তুলতে ও তা বিকশিত করতে সচেষ্ট থাকে। এর ফলে বিদ্যালয় বা মহাবিদ্যালয় ত্যাগের পর শিক্ষার্থীরা আমাদের দ্রুত পরিবর্তনশীল সমাজের সচেতন নাগরিক হিসেবে তাদের যথাযথ ভূমিকা পালনের জন্য উপযুক্তভাবে প্রস্তুত হয়ে উঠবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-6">
+                                    <a href="#c3-6" class="sf-clause-num">৩.৬</a>
+                                    <p class="sf-clause-text">ধর্ম, বর্ণ, লিঙ্গ, ভাষা ও জাতি নির্বিশেষে সবার সমতার জন্য সংগ্রাম করার অঙ্গীকার করে এসএফআই, এবং এই সংগ্রামের অংশ হিসেবে পিছিয়ে পড়া শ্রেণি, বর্ণ, উপজাতি ও সম্প্রদায়, নারী এবং সমাজের অন্যান্য প্রান্তিক অংশের ক্ষমতায়ন ও ভাষাগত, জাতিগত, ধর্মীয়, যৌন সংখ্যালঘু, অন্যান্য সংখ্যালঘু এবং প্রতিবন্ধীদের অধিকার রক্ষায় সংগ্রাম করতে প্রতিশ্রুতিবদ্ধ। দেশে সংখ্যালঘুদের শিক্ষাপ্রতিষ্ঠান পরিচালনা ও ব্যবস্থাপনার সাংবিধানিকভাবে স্বীকৃত অধিকারকে এসএফআই সমর্থন করে। তবে এটি নিশ্চিত করতে হবে যে এই প্রতিষ্ঠানগুলি যেন মুনাফা অর্জনের বাণিজ্যিক উদ্দেশ্যে পরিচালিত না হয় এবং যুক্তিহীন ও মৌলবাদী মতাদর্শ প্রচারের জন্য অপব্যবহৃত না হয়।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-7">
+                                    <a href="#c3-7" class="sf-clause-num">৩.৭</a>
+                                    <p class="sf-clause-text">এসএফআই ধর্মনিরপেক্ষতার—অর্থাৎ রাষ্ট্র ও রাজনীতিকে ধর্ম থেকে সম্পূর্ণ পৃথক রাখার—পক্ষে দৃঢ়ভাবে অবস্থান নেয়। এসএফআই সর্বপ্রকার ধর্মীয় মৌলবাদ, গোঁড়ামি ও সাম্প্রদায়িকতার বিরুদ্ধে তার আপোষহীন বিরোধিতা ঘোষণা করে এবং সকল ধরনের সাম্প্রদায়িক হিংসা, সন্ত্রাস এবং বিশেষত সাম্প্রদায়িক ফ্যাসিবাদের বিরুদ্ধে সংগ্রাম করার অঙ্গীকার করে। সাম্প্রদায়িক শক্তিগুলি ছাত্রসমাজকে বিভক্ত করে শিক্ষা ও কর্মসংস্থানের অধিকারের সংগ্রামকে দুর্বল করে দেয়। ধর্মীয় ও সাম্প্রদায়িক ভিত্তিতে ছাত্র ও বৃহত্তর জনগণের ঐক্য ধ্বংস করার সকল অপচেষ্টাকে এসএফআই নির্ভীকভাবে মোকাবিলা করে এবং সাম্প্রদায়িকতার দেশবিরোধী শক্তিগুলির বিরুদ্ধে জনগণের সাম্প্রদায়িক সম্প্রীতি ও দেশপ্রেমিক ঐক্য গড়ে তোলার কাজে অবিচল নিষ্ঠার সাথে আত্মনিয়োগ করে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-8">
+                                    <a href="#c3-8" class="sf-clause-num">৩.৮</a>
+                                    <p class="sf-clause-text">জীবনের প্রতিটি ক্ষেত্রে সর্বপ্রকার লিঙ্গ বৈষম্য ও নিপীড়নের তীব্র বিরোধী এসএফআই। সতীদাহ ও পণপ্রথার মতো প্রাচীন কুপ্রথাগুলির অস্তিত্ব আমাদের দেশে নারীদের শোচনীয় অবস্থারই প্রতিফলন। সামন্ততান্ত্রিক সম্পর্কের অবশেষ, সেকেলে চিন্তাভাবনা এবং পুঁজিবাদের অধীনে নারীকে পণ্যে পরিণত করার প্রবণতা থেকে উদ্ভূত সমস্ত পিতৃতান্ত্রিক মূল্যবোধ ও প্রথার বিরুদ্ধে সংগ্রাম করতে এসএফআই প্রতিশ্রুতিবদ্ধ। এসএফআই নারীমুক্তির জন্য লড়াই করবে এবং মেয়েদের জন্য শিক্ষার সমান সুযোগ দাবি করে। এসএফআই একটি প্রগতিশীল ও লিঙ্গ-সংবেদনশীল পরিবেশ ও পাঠ্যক্রমের পক্ষে দাঁড়ায় এবং তা গড়ে তুলতে সচেষ্ট হয়।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-9">
+                                    <a href="#c3-9" class="sf-clause-num">৩.৯</a>
+                                    <p class="sf-clause-text">এসএফআই সর্বপ্রকার জাতপাতভিত্তিক বৈষম্য ও নিপীড়নের তীব্র বিরোধী। অস্পৃশ্যতার অমানবিক প্রথা ও সর্বপ্রকার সামাজিক নিপীড়ন নির্মূল করতে এবং বর্ণপ্রথার অবসান ঘটাতে এসএফআই সংগ্রাম করে। এটি শিক্ষা ও কর্মসংস্থানের ক্ষেত্রে দলিত, আদিবাসী ও অন্যান্য অনগ্রসর শ্রেণি ও সম্প্রদায়ের জন্য সংরক্ষণকে সমর্থন করে এবং বেসরকারি ক্ষেত্রেও এর সম্প্রসারণ দাবি করে। এসএফআই মনে করে যে সংরক্ষণ প্রদানের ক্ষেত্রে অর্থনৈতিক, আঞ্চলিক ও লিঙ্গভিত্তিক পশ্চাৎপদতার মতো অন্যান্য বঞ্চনাগুলিকেও বিবেচনায় নেওয়া উচিত। এটি প্রচলিত সংরক্ষণ বিধিগুলির পূর্ণ বাস্তবায়ন এবং অন্যান্য সমস্ত অনগ্রসর শ্রেণির (শারীরিক প্রতিবন্ধী ইত্যাদি) জন্য প্রয়োজনীয় নতুন বিধান প্রবর্তনের দাবিতেও সোচ্চার হয়।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-10">
+                                    <a href="#c3-10" class="sf-clause-num">৩.১০</a>
+                                    <p class="sf-clause-text">ভাষাগত, প্রাদেশিক, আঞ্চলিক বা জাতিগত যেকোনো ধরনের সংকীর্ণ, বিচ্ছিন্নতাবাদী আঞ্চলিকতা ও উগ্র স্বাজাত্যবোধের তীব্র বিরোধিতা করে এসএফআই। জাতীয় ঐক্য রক্ষা ও সুষম উন্নয়ন সুনিশ্চিত করতে জাতির যুক্তরাষ্ট্রীয় চরিত্রকে শক্তিশালী করার লক্ষ্যে ক্ষমতার বিকেন্দ্রীকরণের ওপর গুরুত্ব দিয়ে কেন্দ্র ও রাজ্য সরকারগুলির মধ্যে ক্ষমতার গণতান্ত্রিক পুনর্বিন্যাসের জন্য এসএফআই প্রচেষ্টা চালায়। দেশের আঞ্চলিক অখণ্ডতার মধ্যে ভারতীয় ইউনিয়নের বিভিন্ন জাতিসত্তার বস্তুগত ও সাংস্কৃতিক বিকাশের আকাঙ্ক্ষাকে এসএফআই পূর্ণ সমর্থন করে এবং রাষ্ট্রের নিপীড়নমূলক ও স্বৈরাচারী নীতির বিরুদ্ধে তাদের ন্যায্য ও গণতান্ত্রিক সংগ্রামগুলিতে পূর্ণ সহযোগিতা প্রদান করে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-11">
+                                    <a href="#c3-11" class="sf-clause-num">৩.১১</a>
+                                    <p class="sf-clause-text">শুধুমাত্র বেপরোয়া মুনাফা অর্জনের লক্ষ্যে পরিচালিত সামাজিকভাবে অপরিকল্পিত ও অনিয়ন্ত্রিত পুঁজিবাদী বিকাশের পথ বিপজ্জনক পরিবেশগত অবক্ষয় ডেকে এনেছে। এসএফআই পরিবেশ-বান্ধব উন্নয়নের প্রতি প্রতিশ্রুতিবদ্ধ এবং পরিবেশ রক্ষা ও তার সুরক্ষার জন্য প্রগতিশীল গণআন্দোলনগুলির সাথে একযোগে সংগ্রাম করবে।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-12">
+                                    <a href="#c3-12" class="sf-clause-num">৩.১২</a>
+                                    <p class="sf-clause-text">আমাদের দেশের সাংস্কৃতিক বৈচিত্র্য বহুমুখী আক্রমণের সম্মুখীন। একদিকে বাজারমুখী ভোগবাদী মূল্যবোধের আগ্রাসন আমাদের সাংস্কৃতিক ভিত্তিকে বিকৃত করছে, অন্যদিকে আগ্রাসী সাম্প্রদায়িকতা ‘সাংস্কৃতিক জাতীয়তাবাদ’-এর নামে মনুবাদী সাংস্কৃতিক উচ্চ-নিচ ভেদ চাপিয়ে দিতে চাইছে। এসএফআই ঔপনিবেশিক-সামন্ততান্ত্রিক সংস্কৃতির প্রভাবকে দৃঢ়ভাবে প্রত্যাখ্যান করার পাশাপাশি আমাদের বৈচিত্র্যময় ও বহুত্ববাদী সংস্কৃতির বর্ণময় বুননকে বিকৃত করার সমস্ত অপচেষ্টাকে দৃঢ়ভাবে প্রতিহত করে। আধুনিক, বিজ্ঞানসম্মত, প্রগতিশীল ও মানবিক মূল্যবোধের ওপর ভিত্তি করে গণসংস্কৃতির বিকাশ ঘটানোর প্রতি এটি অবিচলভাবে প্রতিশ্রুতিবদ্ধ।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-13">
+                                    <a href="#c3-13" class="sf-clause-num">৩.১৩</a>
+                                    <p class="sf-clause-text">আদিবাসী ও জনজাতি সম্প্রদায়ের সার্বিক উন্নয়নের জন্য তাদের শোষণ ও উচ্ছেদের বিরুদ্ধে সংগ্রাম করার পাশাপাশি তাদের পরিচয়, ভাষা ও সংস্কৃতি রক্ষা করা এবং মূলধারার সামাজিক জীবনের সাথে তাদের একীভূত হতে সহায়তা করার লক্ষ্যে এসএফআই কাজ করে। একইসাথে, আদিবাসীদের অধিকার রক্ষার মাধ্যমে তাদের শিক্ষা, কল্যাণ ও সংহতির বিকাশের জন্য এসএফআই সংগ্রাম করে। বিশেষত সাম্রাজ্যবাদী বিশ্বায়নের ক্রমবর্ধমান আক্রমণের সময়ে ভারতের সংবিধানের পঞ্চম ও ষষ্ঠ তফসিল অনুযায়ী আদিবাসী জনগণের অধিকার সুরক্ষিত হওয়া উচিত।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-14">
+                                    <a href="#c3-14" class="sf-clause-num">৩.১৪</a>
+                                    <p class="sf-clause-text">জনগণের আর্থ-সামাজিক মুক্তির সংগ্রামকে এগিয়ে নিয়ে যাওয়ার জন্য আমাদের দেশের গণতান্ত্রিক গণআন্দোলনকে শক্তিশালী করতে এসএফআই প্রতিশ্রুতিবদ্ধ। অন্যান্য প্রগতিশীল শক্তির সাথে মিলে এসএফআই সামন্ততান্ত্রিক ও জাতপাতভিত্তিক মূল্যবোধ এবং আচার-অনুষ্ঠানের নাগপাশের বিরুদ্ধে লড়াই করতে প্রতিশ্রুতিবদ্ধ, যা জনগণের মধ্যে গণতান্ত্রিক চেতনার বিকাশকে মারাত্মকভাবে ব্যাহত করে। দেশের বিপুল শ্রমজীবী মানুষের মধ্যে গণতান্ত্রিক চেতনা গড়ে তুলতে অন্যান্য গণতান্ত্রিক ও প্রগতিশীল শক্তির সাথে মিলে সামন্ততান্ত্রিক ভূমি-সম্পর্কের বিরুদ্ধে লড়াইয়ের পাশাপাশি একটি আমূল সমাজ সংস্কার আন্দোলন এসএফআই-এর কর্মসূচির একটি গুরুত্বপূর্ণ অংশ।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-15">
+                                    <a href="#c3-15" class="sf-clause-num">৩.১৫</a>
+                                    <p class="sf-clause-text">সাম্রাজ্যবাদ-বিরোধী, গণতান্ত্রিক ও সমাজতান্ত্রিক আদর্শে উদ্বুদ্ধ একটি সংগঠন ও আন্দোলন হিসেবে এসএফআই ছাত্র ও জনজীবনের সর্বক্ষেত্রে সাম্রাজ্যবাদী বিশ্বায়ন ও আধিপত্যের আগ্রাসনের বিরুদ্ধে লড়াই করতে অঙ্গীকারবদ্ধ। একইসাথে এসএফআই সাম্প্রদায়িক ও বিচ্ছিন্নতাবাদী শক্তিগুলির আক্রমণ থেকে দেশের ঐক্য ও সংহতি রক্ষায় প্রতিশ্রুতিবদ্ধ। এটি সাম্রাজ্যবাদী আগ্রাসনের বিরুদ্ধে স্বাধীনতা, মুক্তি, আঞ্চলিক অখণ্ডতা, গণতন্ত্র ও সমাজতন্ত্রের জন্য সংগ্রামরত বিশ্বের সকল প্রগতিশীল শক্তির প্রতি সংহতি জানায়। সাম্রাজ্যবাদের বিরুদ্ধে বিশ্বশান্তি, স্বাধীনতা, গণতন্ত্র ও সমাজতন্ত্রের রক্ষায় একটি শক্তিশালী আন্তর্জাতিক ছাত্র আন্দোলন গড়ে তোলার লক্ষ্যে বিশ্বের সকল প্রগতিশীল, গণতান্ত্রিক ও সমাজতান্ত্রিক শক্তির সাথে নিবিড় সমন্বয় রেখে আন্তরিকভাবে কাজ করতে এসএফআই প্রতিশ্রুতিবদ্ধ।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-16">
+                                    <a href="#c3-16" class="sf-clause-num">৩.১৬</a>
+                                    <p class="sf-clause-text">স্বাধীনতা, ধর্মনিরপেক্ষতা, গণতন্ত্র, শান্তি ও সমাজতন্ত্রের জন্য কাজ করতে প্রতিশ্রুতিবদ্ধ ছাত্র, যুব ও শিক্ষাজগতের অন্যান্য সকল সংগঠন ও সমিতির সাথে এসএফআই উষ্ণ ও বন্ধুত্বপূর্ণ সম্পর্ক গড়ে তুলতে চায়। সুনির্দিষ্ট ইস্যু ও দাবির ভিত্তিতে যারা হাত মেলাতে আগ্রহী, তাদের সকলের সাথে ঐক্যবদ্ধ হতে এবং ছাত্রদের অভাব-অভিযোগ নিরসনে যৌথভাবে কাজ করতে এটি প্রস্তুত।</p>
+                                </div>
+                                <div class="sf-clause-row" id="c3-17">
+                                    <a href="#c3-17" class="sf-clause-num">৩.১৭</a>
+                                    <p class="sf-clause-text">এসএফআই ছাত্রসমাজের সামনে এই কর্মসূচি তুলে ধরছে এবং দেশের গণতান্ত্রিক অগ্রগতিতে আগ্রহী ছাত্র, যুব, নারী, মধ্যবিত্ত, কৃষক, শ্রমিক ও অন্যান্য সকল শক্তিকে এই কর্তব্যগুলি পালনে ঐক্যবদ্ধ হওয়ার এবং আমাদের সমস্ত মানুষের জন্য একটি সমৃদ্ধ জীবন গড়ে তুলতে হাত মেলানোর আহ্বান জানাচ্ছে।</p>
+                                </div>
+                            </div>
+                            <div class="sf-chapter-star" aria-hidden="true">★</div>
+                        </article>
+
+                        <div class="sf-part-switch-bar">
+                            <a href="index.html" class="sf-doc-btn-outline">
+                                <i class="bi bi-arrow-left"></i> মূল পাতায় ফিরুন
+                            </a>
+                            <a href="constitution.html" class="sf-btn-primary">
+                                পরবর্তী অংশ: গঠনতন্ত্র (০৪–১৩) <i class="bi bi-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <section id="doc-reader" class="sf-doc-reader-section">
+            <div class="container">
+                <div class="sf-doc-reader-card">
+                    <div class="sf-doc-reader-bar">
+                        <div>
+                            <span class="sf-doc-eyebrow mb-1" style="margin-bottom: 4px !important;">সরাসরি দলিল পাঠ</span>
+                            <h3 class="mb-0" style="font-size: 1.25rem;">এসএফআই রাজনৈতিক কর্মসূচি (সম্পূর্ণ পিডিএফ)</h3>
+                        </div>
+                        <div class="d-flex flex-wrap gap-2">
+                            <a href="assets/programme.pdf" target="_blank" class="sf-doc-btn-outline" style="padding: 9px 16px; font-size: 0.85rem;">
+                                <i class="bi bi-box-arrow-up-right"></i> নতুন ট্যাবে খুলুন
+                            </a>
+                            <a href="assets/programme.pdf" download class="sf-btn-primary" style="padding: 9px 18px; font-size: 0.85rem;">
+                                <i class="bi bi-download"></i> ডাউনলোড PDF
+                            </a>
+                        </div>
+                    </div>
+                    <iframe class="sf-doc-reader-frame" src="assets/programme.pdf#view=FitH" title="এসএফআই রাজনৈতিক কর্মসূচি পিডিএফ"></iframe>
+                </div>
+            </div>
+        </section>
+
+        <section class="sf-doc-timeline-sec">
+            <div class="container">
+                <div class="sf-doc-eyebrow">গ্রহণ ও সংশোধন</div>
+                <h2 style="font-size: clamp(1.9rem, 3.8vw, 3rem); margin-bottom: 14px;">
+                    সম্মেলনের মাধ্যমে রচিত,<br><span style="color: var(--sf-red-bright);">মুষ্টিমেয় কয়েকজনের দ্বারা নয়।</span>
+                </h2>
+                <p class="sf-doc-lead" style="margin-bottom: 0;">
+                    একমাত্র সর্বভারতীয় সম্মেলনই কর্মসূচি ও গঠনতন্ত্র পরিবর্তন করতে পারে, এবং তা কেবল প্রতিনিধিদের দুই-তৃতীয়াংশ সংখ্যাগরিষ্ঠতার মাধ্যমেই সম্ভব।
+                </p>
+
+                <div class="sf-doc-timeline-grid">
+                    <div class="sf-conf-node">
+                        <span class="sf-conf-year">১৯৭০</span>
+                        <div class="sf-conf-dot" aria-hidden="true"></div>
+                        <h4 class="sf-conf-city">তিরুবনন্তপুরম</h4>
+                        <span class="sf-conf-date">২৭–৩১ ডিসেম্বর ১৯৭০</span>
+                        <p class="sf-conf-desc">প্রথম সর্বভারতীয় সম্মেলনে কর্মসূচি ও গঠনতন্ত্র গৃহীত হয়</p>
+                    </div>
+                    <div class="sf-conf-node">
+                        <span class="sf-conf-year">২০০৪</span>
+                        <div class="sf-conf-dot" aria-hidden="true"></div>
+                        <h4 class="sf-conf-city">গুয়াহাটি</h4>
+                        <span class="sf-conf-date">৭–১০ ফেব্রুয়ারি ২০০৪</span>
+                        <p class="sf-conf-desc">কর্মসূচি ও গঠনতন্ত্র সংশোধিত ও হালনাগাদ করা হয়</p>
+                    </div>
+                    <div class="sf-conf-node">
+                        <span class="sf-conf-year">২০১৬</span>
+                        <div class="sf-conf-dot" aria-hidden="true"></div>
+                        <h4 class="sf-conf-city">সীকর</h4>
+                        <span class="sf-conf-date">২১–২৫ জানুয়ারি ২০১৬</span>
+                        <p class="sf-conf-desc">গঠনতন্ত্র সংশোধিত হয়</p>
+                    </div>
+                    <div class="sf-conf-node">
+                        <span class="sf-conf-year">২০১৮</span>
+                        <div class="sf-conf-dot" aria-hidden="true"></div>
+                        <h4 class="sf-conf-city">শিমলা</h4>
+                        <span class="sf-conf-date">৩০ অক্টোবর – ২ নভেম্বর ২০১৮</span>
+                        <p class="sf-conf-desc">গঠনতন্ত্র সংশোধিত হয়</p>
+                    </div>
+                    <div class="sf-conf-node">
+                        <span class="sf-conf-year">২০২২</span>
+                        <div class="sf-conf-dot" aria-hidden="true"></div>
+                        <h4 class="sf-conf-city">হায়দ্রাবাদ</h4>
+                        <span class="sf-conf-date">১৩–১৬ ডিসেম্বর ২০২২</span>
+                        <p class="sf-conf-desc">কর্মসূচি ও গঠনতন্ত্র সংশোধিত ও হালনাগাদ করা হয়</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <div class="sf-doc-slogan-strip">
+            স্বাধীনতা &nbsp;•&nbsp; গণতন্ত্র &nbsp;•&nbsp; সমাজতন্ত্র
+        </div>
     </main>
     <!-- ============================================================
        FOOTER - পাদটীকা
@@ -510,9 +934,6 @@
                     <ul class="list-unstyled footer-links mb-0">
                         <li><a href="about.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> আমাদের কথা</a></li>
-                        <li><a href="state-secretariat.html" class="text-body hover-text-danger small d-block py-1"><i
-                                    class="fas fa-chevron-right me-1 text-danger small-icon"></i> রাজ্য
-                                সম্পাদকমণ্ডলী</a></li>
                         <li><a href="state-committee.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> রাজ্য কমিটি</a></li>
                         <li><a href="programme.html" class="text-body hover-text-danger small d-block py-1"><i
@@ -520,8 +941,6 @@
                         </li>
                         <li><a href="constitution.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> গঠনতন্ত্র</a></li>
-                        <li><a href="booklets.html" class="text-body hover-text-danger small d-block py-1"><i
-                                    class="fas fa-chevron-right me-1 text-danger small-icon"></i> পুস্তিকা</a></li>
                     </ul>
                 </div>
 
@@ -530,8 +949,6 @@
                     <h5 class="fw-bold text-header border-bottom border-danger border-2 pb-2 mb-3">মিডিয়া ও প্রকাশনা
                     </h5>
                     <ul class="list-unstyled footer-links mb-0">
-                        <li><a href="news.html" class="text-body hover-text-danger small d-block py-1"><i
-                                    class="fas fa-chevron-right me-1 text-danger small-icon"></i> সংবাদ ও খবর</a></li>
                         <li><a href="press.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> প্রেস বিবৃতি</a></li>
                         <li><a href="publications.html" class="text-body hover-text-danger small d-block py-1"><i
@@ -542,8 +959,6 @@
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> ফটো গ্যালারি</a></li>
                         <li><a href="martyrs.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> শহীদ স্মরণ</a></li>
-                        <li><a href="international.html" class="text-body hover-text-danger small d-block py-1"><i
-                                    class="fas fa-chevron-right me-1 text-danger small-icon"></i> আন্তর্জাতিক</a></li>
                     </ul>
                 </div>
 
@@ -560,9 +975,6 @@
                         <li><a href="join.html" class="text-body hover-text-danger small d-block py-1"><i
                                     class="fas fa-chevron-right me-1 text-danger small-icon"></i> যোগ দিন</a></li>
                         <li><a href="card-generator.html" class="text-body hover-text-danger small d-block py-1"><i class="fas fa-chevron-right me-1 text-danger small-icon"></i> কার্ড জেনারেটর (Card Generator)</a></li>
-                        <li><a href="links.html" class="text-body hover-text-danger small d-block py-1"><i
-                                    class="fas fa-chevron-right me-1 text-danger small-icon"></i> প্রাসঙ্গিক লিংক</a>
-                        </li>
                     </ul>
                 </div>
 
@@ -608,18 +1020,11 @@
     </footer><a class="scroll-top d-flex align-items-center justify-content-center bg-danger rounded text-white shadow"
         href="#" id="scroll-top"><i class="bi bi-arrow-up-short"></i></a>
     <script defer src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/aos@2.3.4/dist/aos.js" integrity="sha384-n1AULnKdMJlK1oQCLNDL9qZsDgXtH6jRYFCpBtWFc+a9Yve0KSoMn575rk755NJZ" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.js" integrity="sha384-T6qkM4ANslBL/pKcwNUeB0bpsiI6pkXXzwrl7Avc6FXEC/UZaXAeBpZZ2zQ3Zbez" crossorigin="anonymous"></script>
-    <script defer src="https://cdn.jsdelivr.net/npm/jquery@3.6.0/dist/jquery.min.js" integrity="sha384-vtXRMe3mGCbOeY7l30aIg8H9p3GdeSe4IFlP6G8JMa7o7lXvnz3GFKzPxzJdPfGK" crossorigin="anonymous"></script>
-    <script>
+<script defer src="https://cdn.jsdelivr.net/npm/swiper@11.0.5/swiper-bundle.min.js" integrity="sha384-T6qkM4ANslBL/pKcwNUeB0bpsiI6pkXXzwrl7Avc6FXEC/UZaXAeBpZZ2zQ3Zbez" crossorigin="anonymous"></script>
+<script>
         document.addEventListener("DOMContentLoaded", function () {
             // AOS Init
-            AOS.init({
-                duration: 600,
-                easing: 'ease-in-out',
-                once: true,
-                mirror: false
-            });
+            if (typeof AOS !== "undefined") { if (typeof AOS !== "undefined") { if (typeof AOS !== "undefined") { if (typeof AOS !== "undefined") { AOS.init({ once: true }); } } } }
 
             // Mobile Nav Toggle
             const mobileNavToggleBtn = document.querySelector('.mobile-nav-toggle');
@@ -758,6 +1163,7 @@
     <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-app-compat.js" integrity="sha384-4gq9w/AGf72FXdNQ3Kn3EqWP7633NbCMjpYHt8YCZyXf23o2opcuAr4cif41tLrC" crossorigin="anonymous"></script>
     <script defer src="https://www.gstatic.com/firebasejs/10.8.0/firebase-firestore-compat.js" integrity="sha384-Qgqc/HETq5lqJnRDqWnV1AZGw3pgMYNUVaqLLN1W/55XuWK94epwbCQrOvdoh1Zo" crossorigin="anonymous"></script>
     <script defer src="forms_handler.js"></script>
+    <script defer src="motion.js?v=25"></script>
 </body>
 
 </html>

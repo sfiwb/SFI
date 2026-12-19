@@ -253,8 +253,8 @@
         // Store current static cards as fallback
         const fallbackHtml = container.innerHTML;
 
-        // API URL to fetch 4 latest posts with embedded media/author details
-        const apiUrl = 'https://chhatrasangram.org/wp-json/wp/v2/posts?per_page=4&_embed';
+        // API URL to fetch 10 latest posts with embedded media/author details
+        const apiUrl = 'https://chhatrasangram.org/wp-json/wp/v2/posts?per_page=10&_embed';
 
         fetch(apiUrl)
             .then(response => {
@@ -271,6 +271,17 @@
                 // Clear the container
                 container.innerHTML = '';
 
+                const decodeHtmlEntities = (value) => {
+                    let result = String(value);
+                    const el = document.createElement('textarea');
+                    for (let i = 0; i < 2; i++) {
+                        el.innerHTML = result;
+                        if (el.value === result) break;
+                        result = el.value;
+                    }
+                    return result;
+                };
+
                 const escapeHtml = (value) => String(value)
                     .replace(/&/g, '&amp;')
                     .replace(/</g, '&lt;')
@@ -279,7 +290,7 @@
                     .replace(/'/g, '&#39;');
 
                 posts.forEach((post, index) => {
-                    const title = post.title && post.title.rendered ? post.title.rendered : 'নিবন্ধ';
+                    const title = decodeHtmlEntities(post.title && post.title.rendered ? post.title.rendered : 'নিবন্ধ');
                     const link = post.link || 'https://chhatrasangram.org';
                     const imageUrl = getFeaturedImage(post);
                     const author = getAuthor(post);
@@ -297,9 +308,7 @@
 
                     // Create the article card element
                     const cardCol = document.createElement('div');
-                    cardCol.className = 'col-md-4 col-lg-3';
-                    cardCol.setAttribute('data-aos', 'fade-up');
-                    cardCol.setAttribute('data-aos-delay', (index + 1) * 100);
+                    cardCol.className = 'sf-comm-item';
 
                     cardCol.innerHTML = `
                         <div class="testimonial-item glass-card p-3 h-100 d-flex flex-column justify-content-between">
@@ -309,16 +318,16 @@
                                         <img src="${safeImageUrl}" alt="${safeTitle}" class="img-fluid object-fit-cover w-100 h-100" loading="lazy">
                                     </div>
                                 </a>
-                                <h5 class="fw-bold text-header mb-2">
+                                <h5 class="fw-bold text-header mb-2 sf-comm-card-title">
                                     <a href="${safeLink}" class="text-header hover-text-danger decoration-none article-trigger">${safeTitle}</a>
                                 </h5>
-                                <p class="text-body small mb-3">${safeExcerpt}</p>
+                                <p class="text-body small mb-3 sf-comm-card-excerpt">${safeExcerpt}</p>
                             </div>
                             <div class="testimonial-footer border-top border-secondary border-opacity-25 pt-2">
                                 <div class="testimonial-author d-flex align-items-center">
                                     <img src="${safeAuthorAvatar}" alt="${safeAuthor}"
                                          class="img-fluid rounded-circle me-2 border border-2 border-danger"
-                                         style="width: 40px; height: 40px; object-fit: cover;">
+                                         style="width: 38px; height: 38px; object-fit: cover;">
                                     <div>
                                         <h6 class="fw-bold text-header mb-0 fs-6">${safeAuthor}</h6>
                                         <span class="small text-muted">${safeDateFormatted}</span>
@@ -343,15 +352,23 @@
                     }
                 });
 
-                // Refresh AOS to animate the newly inserted elements
+                // Reveal newly inserted cards cleanly (replaces AOS.refresh)
+                container.querySelectorAll('[data-aos], [data-reveal], .sf-reveal').forEach((el) => {
+                    el.classList.add('sf-in');
+                });
+                window.dispatchEvent(new CustomEvent('sf:commentary-updated', { detail: { count: posts.length } }));
                 if (window.AOS) {
                     window.AOS.refresh();
                 }
             })
             .catch(error => {
                 console.warn('Failed to fetch live commentary, falling back to static cards:', error);
-                // Restore fallback cards
+                // Restore fallback cards and ensure they are visible
                 container.innerHTML = fallbackHtml;
+                container.querySelectorAll('[data-aos], [data-reveal], .sf-reveal').forEach((el) => {
+                    el.classList.add('sf-in');
+                });
+                window.dispatchEvent(new CustomEvent('sf:commentary-updated', { detail: { count: container.querySelectorAll('.sf-comm-item').length } }));
             });
     });
 

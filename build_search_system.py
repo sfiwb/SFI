@@ -4,7 +4,7 @@ import json
 from html.parser import HTMLParser
 from html.entities import name2codepoint
 
-backup_dir = r"c:\Users\rocks\OneDrive\Desktop\SFI\backup_original_code"
+backup_dir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "backup_original_code")
 
 # HTML parser to extract clean textual content, headings, description, and title
 class HTMLSearchIndexer(HTMLParser):

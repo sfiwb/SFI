@@ -1,4 +1,34 @@
 const pressData = [
+    {
+        "id": 25,
+        "pdf": null,
+        "externalUrl": "https://www.facebook.com/sfiwb/posts/pfbid02uJDXow1nxYpHG3MQMvzhv4WhCN1M1Ee9ED2reBo8uJ7SLTAXGb8aVbrRTGW6tXd8l",
+        "title": "বিধানসভায় ছাত্রছাত্রীদের দাবিদাওয়া ও বিকাশ ভবন অভিযানের প্রশ্নপত্র পেশ",
+        "date": "১৬ ডিসেম্বর, ২০২৬",
+        "tags": ["বিধানসভা", "বিকাশ-ভবন-অভিযান"],
+        "intro": "গোটা রাজ্যের ছাত্রছাত্রীদের দাবিদাওয়া ও বিকাশ ভবন অভিযানের প্রশ্নপত্র নিয়ে এসএফআই-এর প্রতিনিধি দলের সাথে আলোচনা করলেন বামপন্থী বিধায়ক ও এসএফআই-এর প্রাক্তন নেতৃত্ব মোস্তাফিজুর রহমান রানা। বিধানসভার অভ্যন্তরে লেখাপড়ার ইস্যুকে মূল এজেন্ডায় তুলে আনার আশ্বাস দেওয়া হয়েছে।",
+        "image": "assets/images/fb/mla-delegation.webp"
+    },
+    {
+        "id": 24,
+        "pdf": null,
+        "externalUrl": "https://www.facebook.com/sfiwb/posts/pfbid0Ag2fbqFvZrewEmEnZKjv8HoTk5Hs1SesyucVaj8c45HYxhQ44tp7Q6xKmhzY5GqSl",
+        "title": "পাঁচ দফা দাবিতে এসএফআই পশ্চিমবঙ্গ রাজ্য কমিটির বিকাশ ভবন অভিযান",
+        "date": "১৫ ডিসেম্বর, ২০২৬",
+        "tags": ["বিকাশ-ভবন", "পাঁচ-দফা-দাবি"],
+        "intro": "ক্লাসরুমে ছাত্র ফেরানো, নিয়মিত ছাত্র সংসদ নির্বাচন ও পাঁচ দফা দাবিতে এসএফআই পশ্চিমবঙ্গ রাজ্য কমিটির ডাকে ঐতিহাসিক বিকাশ ভবন অভিযান। মিছিল, ব্যারিকেড প্রতিবাদ এবং ছাত্রদের মুখরিত স্লোগানে মুখরিত হলো বিধাননগর।",
+        "image": "assets/images/fb/bikash-bhavan-march.webp"
+    },
+    {
+        "id": 23,
+        "pdf": null,
+        "externalUrl": "https://www.facebook.com/sfiwb/posts/pfbid08LwFdu1cLQo4BnNrrSyk4xZjkn6VWj76eptKYbUYiXpvhPoPVYNrK9b6ZFoUvpNMl",
+        "title": "নদীয়ার কল্যাণী বইমেলায় ছাত্রসংগ্রামের স্টল ও ‘সংকেত’ প্রকাশ",
+        "date": "১৮ ডিসেম্বর, ২০২৬",
+        "tags": ["কল্যাণী-বইমেলা", "ছাত্রসংগ্রাম"],
+        "intro": "নদীয়ার কল্যাণী বইমেলায় শুরু হলো এসএফআই-এর মুখপত্র ছাত্রসংগ্রামের স্টল। উদ্বোধনী সন্ধ্যায় প্রকাশিত হলো ‘সংকেত’ পত্রিকা — প্রগতিশীল ছাত্র আন্দোলনের বই ও দলিল নিয়ে সকলকে যুক্ত হওয়ার আহ্বান।",
+        "image": "assets/images/fb/kalyani-book-fair-sanket.webp"
+    },
         {
         "id": 22,
         "pdf": "assets/press-release/press-release-22.pdf",

@@ -414,11 +414,35 @@ document.addEventListener('DOMContentLoaded', () => {
             });
         }
 
-        // Setup PDF references
-        // In local setups, #toolbar=0 prevents standard browser toolbar from cluttering
-        iframe.src = `${item.pdf}#toolbar=0`;
-        downloadBtn.href = item.pdf;
-        mobileOpenBtn.href = item.pdf;
+        // Setup PDF or Photo references
+        const pdfPanel = iframe.parentElement;
+        const existingPhoto = pdfPanel && pdfPanel.querySelector('.press-modal-photo');
+        if (existingPhoto) existingPhoto.remove();
+
+        if (item.pdf) {
+            iframe.style.display = '';
+            iframe.src = `${item.pdf}#toolbar=0`;
+            downloadBtn.href = item.pdf;
+            downloadBtn.innerHTML = '<i class="fa-solid fa-file-pdf"></i> PDF ডাউনলোড / সম্পূর্ণ স্ক্রিনে দেখুন';
+            mobileOpenBtn.href = item.pdf;
+            mobileOpenBtn.textContent = 'ওপেন PDF';
+        } else {
+            iframe.style.display = 'none';
+            iframe.src = '';
+            if (pdfPanel && item.image) {
+                const img = document.createElement('img');
+                img.className = 'press-modal-photo';
+                img.src = item.image;
+                img.alt = item.title || 'Press Statement';
+                img.style.cssText = 'width:100%;height:100%;object-fit:cover;display:block;';
+                pdfPanel.appendChild(img);
+            }
+            const targetUrl = item.externalUrl || item.image || '#';
+            downloadBtn.href = targetUrl;
+            downloadBtn.innerHTML = '<i class="bi bi-box-arrow-up-right"></i> মূল ফেসবুক পোস্ট দেখুন';
+            mobileOpenBtn.href = targetUrl;
+            mobileOpenBtn.textContent = 'পোস্ট দেখুন';
+        }
 
         // Close mobile nav menu if open
         const bodyElement = document.querySelector('body');

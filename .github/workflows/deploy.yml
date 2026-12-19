@@ -26,17 +26,17 @@ jobs:
         with:
           python-version: '3.x'
 
-      - name: Run Obfuscation Build
+      - name: Run Clean Static Site Build
         run: |
-          python obfuscator.py
+          python build_site.py
 
-      - name: Clean Sensitive Source Files for Deployment
+      - name: Clean Developer-Only Files for Deployment
         run: |
-          # Remove original unobfuscated source code folder
-          rm -rf backup_original_code
-          # Remove developer scripts and local configurations
-          rm -rf obfuscator.py recover.py update_all.py build_search_system.py
-          rm -rf inspect_js.py inspect_sticky.py inspect_zindex.py inspect_header_css.py
+          # Remove source backup and developer tooling
+          rm -rf backup_original_code docs scratch
+          rm -f build_site.py obfuscator.py recover.py update_all.py update_social_links.py build_search_system.py
+          rm -f inspect_js.py inspect_sticky.py inspect_zindex.py inspect_header_css.py
+          rm -f youtube_thumb.jpg youtube_thumb_maxres.jpg .gitignore
           rm -rf .git .github .vscode
           # Remove development documentation
           rm -rf README.md CONTRIBUTING.md CODE_OF_CONDUCT.md LICENSE SECURITY.md

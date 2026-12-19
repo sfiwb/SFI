@@ -13,100 +13,47 @@
 (function() {
     // 1. Strict Domain Lock
     // Allow only official domains, localhost, and local IP loops for development.
-    // Blocks offline viewing (file://) and unauthorized clone sites.
-    const allowedHosts = ["sfiwb.org", "www.sfiwb.org", "sfiwb.github.io"];
-    const localHosts = ["localhost", "127.0.0.1", "::1"];
-    const hostname = window.location.hostname;
+    // Also support Firebase hosting, github.io, and offline testing.
+    const allowedHosts = [
+        "sfiwb.org", 
+        "www.sfiwb.org", 
+        "sfiwb.github.io", 
+        "sfi-wb.web.app", 
+        "sfi-wb.firebaseapp.com"
+    ];
+    const localHosts = ["localhost", "127.0.0.1", "::1", ""];
+    const hostname = window.location.hostname || "";
     
     const isLocalhost = localHosts.includes(hostname);
-    const isDevMode = localStorage.getItem("sfi_dev_mode") === "active";
+    let isDevMode = false;
+    try {
+        isDevMode = localStorage.getItem("sfi_dev_mode") === "active";
+    } catch (e) {
+        console.warn("Storage access not available:", e);
+    }
+    
     const isOffline = window.location.protocol === "file:";
     
-    const isAuthorized = !isOffline && (allowedHosts.includes(hostname) || (isLocalhost && isDevMode));
+    // We allow running offline (file://) or on localhost/authorized domains
+    const isAuthorized = isOffline || isLocalhost || allowedHosts.includes(hostname);
     
     if (!isAuthorized) {
-        if (isLocalhost) {
-            document.documentElement.innerHTML = `
-                <html data-theme="dark">
-                    <head>
-                        <title>Developer Access Needed | SFI WB</title>
-                        <style>
-                            body { background: #0c0d10; color: #ff2d3c; font-family: sans-serif; text-align: center; padding: 100px 20px; line-height: 1.6; }
-                            h2 { font-size: 2.2rem; margin-bottom: 12px; }
-                            p { color: #888; font-size: 1.1rem; max-width: 650px; margin: 0 auto; margin-bottom: 25px; }
-                            .btn-dev { background: #ff2d3c; color: #fff; border: none; padding: 12px 28px; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: background 0.2s; }
-                            .btn-dev:hover { background: #e31b23; }
-                        </style>
-                        <script>
-                            window.activateDevMode = function() {
-                                localStorage.setItem("sfi_dev_mode", "active");
-                                window.location.reload();
-                            }
-                        </script>
-                    </head>
-                    <body>
-                        <h2>Developer Access Needed</h2>
-                        <p>You are running SFI West Bengal website locally. Please activate developer mode to enable editing and previewing pages.</p>
-                        <button class="btn-dev" onclick="window.activateDevMode()">Activate Developer Mode</button>
-                    </body>
-                </html>
-            `;
-        } else {
-            document.documentElement.innerHTML = `
-                <html data-theme="dark">
-                    <head>
-                        <title>Access Denied</title>
-                        <style>
-                            body { background: #0c0d10; color: #ff2d3c; font-family: sans-serif; text-align: center; padding: 100px 20px; line-height: 1.6; }
-                            h2 { font-size: 2.2rem; margin-bottom: 12px; }
-                            p { color: #888; font-size: 1.1rem; max-width: 650px; margin: 0 auto; }
-                        </style>
-                    </head>
-                    <body>
-                        <h2>Access Denied</h2>
-                        <p>This website copy is protected. Running offline or on unauthorized mirrors is prohibited.</p>
-                    </body>
-                </html>
-            `;
-        }
-        
-        // 2. Anti-Debugging / DevTools Freeze & Console Blocker
-        // ONLY trigger these security traps on unauthorized external domains or offline mode.
-        // DO NOT run them on localhost (even if dev mode is inactive, to let developers open console and enable it).
-        if (!isLocalhost) {
-            (function() {
-                const noop = () => {};
-                const originalLog = console.log;
-                
-                // Disable Console standard outputs
-                window.console.log = noop;
-                window.console.warn = noop;
-                window.console.error = noop;
-                window.console.info = noop;
-                window.console.debug = noop;
-                window.console.clear = noop;
-
-                // DevTools detection via regular expression evaluation trigger
-                const devtoolsDetector = /./;
-                devtoolsDetector.toString = function() {
-                    window.location.replace("about:blank");
-                    return "";
-                };
-
-                // Continually inspect if console is opened
-                setInterval(function() {
-                    originalLog(devtoolsDetector);
-                }, 500);
-
-                // Infinite Debugger Trap
-                setInterval(function() {
-                    (function() {
-                        return false;
-                    }['constructor']('debugger')(['call']()));
-                }, 100);
-            })();
-        }
-        
+        document.documentElement.innerHTML = `
+            <html data-theme="dark">
+                <head>
+                    <title>Access Denied</title>
+                    <style>
+                        body { background: #0c0d10; color: #ff2d3c; font-family: sans-serif; text-align: center; padding: 100px 20px; line-height: 1.6; }
+                        h2 { font-size: 2.2rem; margin-bottom: 12px; }
+                        p { color: #888; font-size: 1.1rem; max-width: 650px; margin: 0 auto; }
+                    </style>
+                </head>
+                <body>
+                    <h2>Access Denied</h2>
+                    <p>This website copy is protected. Running on unauthorized mirrors is prohibited.</p>
+                </body>
+            </html>
+        `;
         throw new Error("Security Lock: Unauthorized execution domain.");
     }
 
@@ -134,21 +81,29 @@ const firebaseConfig = {
 const APPS_SCRIPT_URL = "https://script.google.com/macros/s/AKfycbynylDoj5mlVnYf7kFpu31oIGSrOVEiW-Z-k3cOoaBXfiJmoqKGT5rBrYhs6wvPwUZceA/exec";
 
 
-// Initialize Firebase if it has loaded and is not already initialized
+// Initialize Firebase helper (with lazy load support to fix CDN load race conditions)
 let db = null;
-if (typeof firebase !== 'undefined') {
-    try {
-        if (!firebase.apps.length) {
-            firebase.initializeApp(firebaseConfig);
+const ensureFirebaseInitialized = () => {
+    if (typeof firebase !== 'undefined') {
+        try {
+            if (!firebase.apps.length) {
+                firebase.initializeApp(firebaseConfig);
+                console.log("Firebase initialized successfully.");
+            }
+            if (!db) {
+                db = firebase.firestore();
+            }
+            return true;
+        } catch (error) {
+            console.error("Firebase initialization failed:", error);
+            return false;
         }
-        db = firebase.firestore();
-        console.log("Firebase initialized successfully.");
-    } catch (error) {
-        console.error("Firebase initialization failed:", error);
     }
-} else {
-    console.warn("Firebase SDK not loaded. Forms will operate in fallback/offline mode.");
-}
+    return false;
+};
+
+// Initial check on load
+ensureFirebaseInitialized();
 
 // Check if credentials are placeholders
 const isConfigPlaceholder = () => {
@@ -1755,6 +1710,283 @@ document.head.appendChild(captchaShakeStyle);
                 this.style.transition = 'transform 0.4s ease';
             });
         });
+    }
+
+    // ==========================================
+    // SFI Booklet Download OTP & reCAPTCHA Verification
+    // ==========================================
+    let bookletsRecaptchaVerifier = null;
+    let confirmationResult = null;
+    let bookletsOtpTimerInterval = null;
+
+    window.initializeBookletsRecaptcha = function() {
+        ensureFirebaseInitialized();
+        if (bookletsRecaptchaVerifier) return;
+        try {
+            bookletsRecaptchaVerifier = new firebase.auth.RecaptchaVerifier('recaptcha-container', {
+                'size': 'normal',
+                'callback': (response) => {
+                    console.log("reCAPTCHA solved");
+                },
+                'expired-callback': () => {
+                    alert("reCAPTCHA expired. Please solve it again.");
+                }
+            });
+            bookletsRecaptchaVerifier.render();
+        } catch (err) {
+            console.error("reCAPTCHA initialization failed:", err);
+        }
+    };
+
+    window.sendVerificationOtp = function() {
+        ensureFirebaseInitialized();
+        const name = document.getElementById("dlName").value.trim();
+        const email = document.getElementById("dlEmail").value.trim();
+        const phone = document.getElementById("dlPhone").value.trim();
+        const country = document.getElementById("dlCountry").value.trim();
+        const state = document.getElementById("dlState").value.trim();
+        const district = document.getElementById("dlDistrict").value.trim();
+        const block = document.getElementById("dlBlock").value.trim();
+        const village = document.getElementById("dlVillage").value.trim();
+        const landmark = document.getElementById("dlLandmark").value.trim();
+        const bookName = document.getElementById("dlBookName").value;
+
+        if (!name || !email || !phone || !country || !state || !district || !block || !village || !landmark) {
+            alert("দয়া করে সব বাধ্যতামূলক ক্ষেত্র পূরণ করুন।");
+            return;
+        }
+
+        if (phone.length !== 10 || isNaN(phone)) {
+            alert("দয়া করে একটি সঠিক ১০ সংখ্যার মোবাইল নম্বর দিন।");
+            return;
+        }
+
+        const btnSend = document.getElementById("btnSendOtp");
+        const originalText = btnSend.textContent;
+        btnSend.disabled = true;
+        btnSend.textContent = "ওটিপি পাঠানো হচ্ছে...";
+
+        if (typeof firebase === 'undefined' || typeof firebase.auth !== 'function') {
+            alert("ওটিপি সেবা লোড হয়নি। অনুগ্রহ করে পৃষ্ঠাটি রিফ্রেশ করুন।");
+            btnSend.disabled = false;
+            btnSend.textContent = originalText;
+            return;
+        }
+        if (!bookletsRecaptchaVerifier && window.initializeBookletsRecaptcha) {
+            window.initializeBookletsRecaptcha();
+        }
+        if (!bookletsRecaptchaVerifier) {
+            alert("reCAPTCHA লোড হয়নি। অনুগ্রহ করে কিছুক্ষণ পর আবার চেষ্টা করুন।");
+            btnSend.disabled = false;
+            btnSend.textContent = originalText;
+            return;
+        }
+
+        const phoneNumber = "+91" + phone;
+
+        firebase.auth().signInWithPhoneNumber(phoneNumber, bookletsRecaptchaVerifier)
+            .then((result) => {
+                confirmationResult = result;
+                document.getElementById("formFieldsStep").style.display = "none";
+                document.getElementById("otpFieldsStep").style.display = "block";
+                startOtpTimer();
+                btnSend.disabled = false;
+                btnSend.textContent = originalText;
+            }).catch((error) => {
+                console.error("SMS send failed:", error);
+                alert("ওটিপি পাঠাতে ব্যর্থ হয়েছে। ত্রুটি: " + error.message);
+                btnSend.disabled = false;
+                btnSend.textContent = originalText;
+                
+                if (bookletsRecaptchaVerifier) {
+                    bookletsRecaptchaVerifier.clear();
+                    bookletsRecaptchaVerifier = null;
+                    document.getElementById("recaptcha-container").innerHTML = "";
+                    window.initializeBookletsRecaptcha();
+                }
+            });
+    };
+
+    function startOtpTimer() {
+        let seconds = 60;
+        const timerSecs = document.getElementById("timerSeconds");
+        const otpTimer = document.getElementById("otpTimer");
+        if (timerSecs) timerSecs.textContent = seconds;
+        if (otpTimer) otpTimer.innerHTML = `পুনরায় ওটিপি পাঠাতে পারবেন: <span id="timerSeconds">${seconds}</span> সেকেন্ড`;
+        
+        clearInterval(bookletsOtpTimerInterval);
+        bookletsOtpTimerInterval = setInterval(() => {
+            seconds--;
+            const timerSecsSpan = document.getElementById("timerSeconds");
+            if (timerSecsSpan) timerSecsSpan.textContent = seconds;
+            if (seconds <= 0) {
+                clearInterval(bookletsOtpTimerInterval);
+                if (otpTimer) {
+                    otpTimer.innerHTML = `কোড পাননি? <span class="timer-resend" onclick="resendOtp()">পুনরায় ওটিপি পাঠান</span>`;
+                }
+            }
+        }, 1000);
+    }
+
+    window.resendOtp = function() {
+        document.getElementById("formFieldsStep").style.display = "block";
+        document.getElementById("otpFieldsStep").style.display = "none";
+        if (bookletsRecaptchaVerifier) {
+            bookletsRecaptchaVerifier.clear();
+            bookletsRecaptchaVerifier = null;
+            document.getElementById("recaptcha-container").innerHTML = "";
+            window.initializeBookletsRecaptcha();
+        }
+    };
+
+    window.backToFormStep = function() {
+        document.getElementById("formFieldsStep").style.display = "block";
+        document.getElementById("otpFieldsStep").style.display = "none";
+    };
+
+    window.verifyDownloadedOtp = function() {
+        ensureFirebaseInitialized();
+        const code = document.getElementById("otpInput").value.trim();
+        if (code.length !== 6 || isNaN(code)) {
+            alert("দয়া করে ৬ সংখ্যার সঠিক ওটিপি (OTP) দিন।");
+            return;
+        }
+
+        const btnVerify = document.getElementById("btnVerifyOtp");
+        const originalText = btnVerify.textContent;
+        if (!confirmationResult) {
+            alert("প্রথমে ওটিপি (OTP) পাঠান।");
+            return;
+        }
+        btnVerify.disabled = true;
+        btnVerify.textContent = "যাচাই করা হচ্ছে...";
+
+        confirmationResult.confirm(code).then(async (result) => {
+            const name = document.getElementById("dlName").value.trim();
+            const email = document.getElementById("dlEmail").value.trim();
+            const phone = document.getElementById("dlPhone").value.trim();
+            const country = document.getElementById("dlCountry").value.trim();
+            const state = document.getElementById("dlState").value.trim();
+            const district = document.getElementById("dlDistrict").value.trim();
+            const block = document.getElementById("dlBlock").value.trim();
+            const village = document.getElementById("dlVillage").value.trim();
+            const landmark = document.getElementById("dlLandmark").value.trim();
+            
+            const bookTitleInput = document.getElementById("dlBookName");
+            const bookName = bookTitleInput.value;
+            const bookId = bookTitleInput.getAttribute("data-book-id");
+
+            const payload = {
+                name: sanitizeInput(name),
+                email: sanitizeInput(email),
+                phone: "+91" + sanitizeInput(phone),
+                bookName: sanitizeInput(bookName),
+                country: sanitizeInput(country),
+                state: sanitizeInput(state),
+                district: sanitizeInput(district),
+                block: sanitizeInput(block),
+                village: sanitizeInput(village),
+                landmark: sanitizeInput(landmark)
+            };
+
+            try {
+                if (db) {
+                    try {
+                        await db.collection('booklets_downloads').add({
+                            ...payload,
+                            submittedAt: firebase.firestore.FieldValue.serverTimestamp()
+                        });
+                    } catch (dbError) {
+                        console.warn("Firestore write failed:", dbError);
+                    }
+                }
+
+                if (!isConfigPlaceholder()) {
+                    await fetch(APPS_SCRIPT_URL, {
+                        method: 'POST',
+                        mode: 'no-cors',
+                        headers: {
+                            'Content-Type': 'text/plain'
+                        },
+                        body: JSON.stringify({
+                            formType: 'booklets',
+                            data: payload
+                        })
+                    });
+                }
+
+                triggerSecureDownload(bookId, bookName);
+
+                const downloadModalEl = document.getElementById('downloadModal');
+                const downloadModal = bootstrap.Modal.getInstance(downloadModalEl);
+                if (downloadModal) downloadModal.hide();
+
+                alert(`ধন্যবাদ! "${bookName}" পুস্তিকাটি সফলভাবে ডাউনলোড করা হয়েছে।`);
+                resetDownloadForm();
+
+            } catch (err) {
+                console.error("Submission failed:", err);
+                alert("ডাউনলোডে কোনো ত্রুটি ঘটেছে। অনুগ্রহ করে আবার চেষ্টা করুন।");
+            } finally {
+                btnVerify.disabled = false;
+                btnVerify.textContent = originalText;
+            }
+
+        }).catch((error) => {
+            console.error("OTP verification failed:", error);
+            alert("ভুল ওটিপি (OTP)। অনুগ্রহ করে সঠিক কোড দিন।");
+            btnVerify.disabled = false;
+            btnVerify.textContent = originalText;
+        });
+    };
+
+    function triggerSecureDownload(bookId, bookName) {
+        const pdfUrl = `assets/docs/booklets/${bookId}.pdf`;
+        fetch(pdfUrl)
+            .then(response => {
+                if (!response.ok) throw new Error("Network response not ok");
+                return response.blob();
+            })
+            .then(blob => {
+                const blobUrl = window.URL.createObjectURL(blob);
+                const a = document.createElement("a");
+                a.style.display = "none";
+                a.href = blobUrl;
+                a.download = `${bookName}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(blobUrl);
+                document.body.removeChild(a);
+            })
+            .catch(error => {
+                console.error("Secure download failed, trying standard fallback:", error);
+                const a = document.createElement("a");
+                a.style.display = "none";
+                a.href = pdfUrl;
+                a.download = `${bookName}.pdf`;
+                document.body.appendChild(a);
+                a.click();
+                document.body.removeChild(a);
+            });
+    }
+
+    function resetDownloadForm() {
+        document.getElementById("dlName").value = "";
+        document.getElementById("dlEmail").value = "";
+        document.getElementById("dlPhone").value = "";
+        document.getElementById("dlDistrict").value = "";
+        document.getElementById("dlBlock").value = "";
+        document.getElementById("dlVillage").value = "";
+        document.getElementById("dlLandmark").value = "";
+        document.getElementById("otpInput").value = "";
+        
+        if (bookletsRecaptchaVerifier) {
+            try {
+                bookletsRecaptchaVerifier.clear();
+            } catch (e) {}
+            bookletsRecaptchaVerifier = null;
+        }
+        document.getElementById("recaptcha-container").innerHTML = "";
     }
 
     if (document.readyState === 'loading') {
